@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  
+  "title": {
+    "text": "Wales High-Risk Reservoirs by Local Authority",
+    "anchor": "start",
+    "subtitle": "Number of large raised reservoirs designated high-risk",
+    "subtitleColor": "grey",
+    "subtitleFontSize": 11
+  },
+  "width": 320,
+  "height": 380,
+  "projection": {
+    "type": "mercator"
+  },"layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_WLS_2026_05.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "mark": {"type": "geoshape", "fill": "#E3E3E3", "stroke": "white", "strokeWidth": 0.8},
+      "encoding": {
+        "tooltip": [
+          {"field": "properties.name", "title": "Local authority"}
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/wales_nrw_large_raised_reservoirs_registered_information.csv"
+      },
+
+      "transform": [
+        {
+        "calculate": "({'Isle of Anglesey County Council': 'Isle of Anglesey', 'Anglesey County Council': 'Isle of Anglesey', 'Gwynedd Council': 'Gwynedd', 'Conwy County Borough Council': 'Conwy', 'Denbighshire County Council': 'Denbighshire', 'Flintshire County Council': 'Flintshire', 'Wrexham County Borough Council': 'Wrexham', 'Ceredigion County Council': 'Ceredigion', 'Pembrokeshire County Council': 'Pembrokeshire', 'Carmarthenshire County Council': 'Carmarthenshire', 'City and County of Swansea': 'Swansea', 'Neath Port Talbot County Borough Council': 'Neath Port Talbot', 'Bridgend County Borough Council': 'Bridgend', 'Vale of Glamorgan Council': 'Vale of Glamorgan', 'Cardiff Council': 'Cardiff', 'Rhondda Cynon Taff County Borough Council': 'Rhondda Cynon Taf', 'Caerphilly County Borough Council': 'Caerphilly', 'Blaenau Gwent County Borough Council': 'Blaenau Gwent', 'Torfaen County Borough Council': 'Torfaen', 'Monmouthshire County Council': 'Monmouthshire', 'Newport City Council': 'Newport', 'Powys County Council': 'Powys', 'Merthyr Tydfil County Borough Council': 'Merthyr Tydfil'})[trim(datum.local_authority)] || trim(datum.local_authority)",
+        "as": "local_authority"
+      },
+        {"filter": "datum.dam_high_risk === 'Yes'"},
+        {
+          "aggregate": [{"op": "count", "as": "high_risk"}],
+          "groupby": ["local_authority"]
+        },
+        {
+          "lookup": "local_authority",
+          "from": {
+            "data": {"url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/LAD_WLS_2026_05.json", "format": {"type": "topojson", "feature": "geog"}},
+            "key": "properties.name"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8},
+      "encoding": {
+        "shape": {"field": "geo", "type": "geojson"},
+        "color": {
+          "field": "high_risk",
+          "type": "quantitative",
+          "title": "High-Risk Reservoir",
+          "scale": {"type": "threshold", "domain": [5, 10, 15, 20], "range": ["#FCE0D6", "#F5A98F", "#E5694F", "#B8321F", "#7A1A10"]}
+        },
+        "tooltip": [
+          {"field": "local_authority", "title": "Local authority"},
+          {"field": "high_risk", "title": "High-Risk Reservoirs", "type": "quantitative"}
+        ]
+      }
+    }
+  ]
+}
