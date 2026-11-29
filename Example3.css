@@ -23,9 +23,9 @@ body {
   line-height: 1.65;
   color: var(--text);
   background-color: var(--background);
-  max-width: 960px;
+  /* max-width: 960px; */
   margin: 0 auto;
-  padding: 64px 24px;
+  padding: 64px 200px;
 }
  
 header {
@@ -44,6 +44,7 @@ h1, h2 {
 h1 {
   font-size: clamp(2.4rem, 6vw, 3.8rem);
 }
+h1 { margin: 48px 0 8px; }
  
 h2 {
   font-size: 1.9rem;
@@ -76,12 +77,18 @@ section {
   width: 100%;
 } */
 /* Charts sit directly on the page */
-figure {
+/* figure {
   margin: 32px 0 12px 0;
   min-width: 300px;
-  max-width: 720px;   /* keeps charts from getting too big for the page */
-  width: 100% !important;
+  max-width: 720px;   
+  width: "container";
   height: auto !important;
+} */
+
+figure {
+  margin: 32px 0 12px 0;
+  width: 100%;
+  max-width: 720px;
 }
 
 /* Make every chart the full width of its space (but not the "..." menu) */
@@ -165,3 +172,175 @@ footer {
   background-color: var(--card, #8EC9CC);
   color: var(--text, #2A211C);
 }
+
+/* Back button */
+.back-link {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background-color: var(--background);
+  border: 1px solid var(--sea);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.back-link:hover {
+  background-color: var(--sea);
+}
+
+.chart-image {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+}
+
+code {
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+html { scroll-behavior: smooth; overflow-x: clip; }
+section { scroll-margin-top: 80px; }
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 12px clamp(20px, 4vw, 48px);
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--background);
+  border-bottom: 1px solid var(--sea);
+}
+
+/* Shared sizing so the button and tabs are exactly the same height */
+
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 999px;
+  box-sizing: border-box;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+
+.back-link {
+  position: static !important;
+  flex: none;
+  border: 1px solid var(--sea);
+}
+
+.section-nav {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  border-left: 1px solid var(--sea);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.section-nav::-webkit-scrollbar { display: none; }
+
+.section-nav a { flex: none; }
+.section-nav a:hover { background-color: var(--surface); }
+.section-nav a.active { background-color: var(--accent); color: var(--on-accent); }
+
+
+/* .chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.chart-grid figure { margin: 0; }
+
+@media (max-width: 900px) {
+  .chart-grid { grid-template-columns: 1fr; }
+} */
+
+
+.site-title {
+  /* box-sizing: border-box; */
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);       /* stretch to the window's left edge, like the bar */
+  padding: 1px clamp(20px, 4vw, 48px) 12px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--heading);
+}
+
+.chart-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.chart-grid figure {
+  margin: 0;
+}
+
+
+.chart-card {
+  width: fit-content;          /* card hugs its chart */
+  max-width: 100%;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E6DED2;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(42, 33, 28, 0.06);
+  overflow-x: auto;
+}
+
+.chart-card figure { margin: 0; } */
+
+.chart-note {
+  width: 0;
+  min-width: 100%;             /* note wraps to the chart's width instead of stretching the card */
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #E6DED2;
+  font-size: 0.85rem;
+  color: #6B5E55;
+}
+
+/* Hide the "…" menu and the space it reserves */
+.vega-embed details { display: none; }
+.vega-embed.has-actions { padding-right: 0 !important; }
+/* 
+section > h2 {
+  box-sizing: border-box;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 clamp(20px, 4vw, 48px);
+} */

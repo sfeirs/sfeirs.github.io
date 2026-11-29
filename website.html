@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="Example3.css">
     <title>My Portfolio</title>
-
+   
     <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
@@ -13,24 +13,58 @@
 
 
 <body>
-     <h1>My Portfolio</h1>
-    <section>
+    <h1 class="site-title">Portfolio Tasks</h1>
+    <header class="top-bar">
+        <a class="back-link" href="index.html">← Home</a>
+        <nav class="section-nav" aria-label="Sections">
+            <a href="#all">All Tasks</a>
+            <a href="#cc1">CC1 Hosting</a>
+            <a href="#cc2">CC2 Building</a>
+            <a href="#cc3">CC3 Policy debate</a>
+            <a href="#cc4">CC4 Replication</a>
+            <a href="#cc5">CC5 Data access</a>
+            <a href="#cc6">CC6 Loops</a>
+            <a href="#cc7">CC7 Maps</a>
+            <a href="#cc8">CC8 Big Data</a>
+        </nav>
+
+    </header>
+
+     
+     <section id="cc1">
+    
         <h2>CC1: Hosting. Display charts in your own site.</h2>
-        <figure id="Location1"></figure>
-        <figure id="Location2"></figure>
-        <figure id="Location3"></figure>
+        <div class="chart-grid">
+            <!-- <article class="chart-card featured">
+                <figure id="Location1"></figure>
+            </article> -->
+            <article class="chart-card">
+                <figure id="Location2"></figure>
+            </article>
+             <article class="chart-card">
+                <figure id="Location3"></figure>
+            </article>
+        </div>
     </section>
  
  
-    <section>
+    <section id = "cc2">
         <h2>CC2. Building. Creating your own visualisations</h2>
-        <figure id="Location4"></figure>
-        <figure id="Location5"></figure>
+        <div class="chart-grid">
+            <article class="chart-card">
+                <figure id="Location4"></figure>
+            </article>
+            <article class="chart-card">
+                  <figure id="Location5"></figure>
+            </article>
+      
+        </div>
     </section>
  
  
-    <section>
+    <section id = "cc3">
         <h2>CC3. Policy debate. Use a visualisation in policy commentary</h2>
+        
         <p>Policy debate topic: Road Safety for cyclists in London.</p>
         <p>
             Data sourced from: <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-statistics-data-tables#geographical-breakdowns-ras04">UK Road Safety Statistics</a>,
@@ -44,7 +78,7 @@
     </section>
  
  
-    <section>
+    <section id ="cc4">
         <h2>CC4. Replication. Recreate, then improve, someone else's chart</h2>
         <p>Original chart:</p>
         <img src="oecd.jpg" width="700" height="500"> 
@@ -55,7 +89,7 @@
         <figure id="Location9"></figure>
     </section>
 
-    <section>
+    <section id = "cc5">
         <h2>CC5. Accessing data: (1) API, (2) Scraper</h2>
         <h3>API TASK:</h3>
         <figure id="Location10"></figure>
@@ -94,7 +128,7 @@
     </section>
 
 
-      <section>
+      <section id = "cc6">
         <h2>CC6. Loops. Build a UK devolution dashboard </h2>
         <p></p>
         
@@ -105,12 +139,26 @@
         
     </section>
 
-    <section>
+    <section id = "cc7">
         <h2> CC7. Maps. Base maps and choropleths</h2>
-        <p>Coordinates map:</p>
-        <figure id = "Location12"> </figure>
-        <p>Chloropleth map:</p>
-        <figure id = "Location13"> </figure>
+        <div class="chart-grid">
+            <article class="chart-card">
+                <figure id="Location12"></figure>
+            </article>
+            <article class="chart-card">
+                <figure id="Location13"></figure>
+            </article>
+        </div>
+
+       
+  
+    </section>
+
+    <section id = "cc8">
+        <h2> CC8. Big Data. Extracting a story from millions of prices</h2>
+        
+    </div>
+  
     </section>
  
     
@@ -138,6 +186,17 @@
         vegaEmbed('#Location11', "cc5map.json");
         vegaEmbed('#Location12', "RaisedReservoirsWales.json");
         vegaEmbed('#Location13', "RaisedReservoirsWales_Chloropleth.json")
+
+
+        function showSection() {
+        const id = location.hash.slice(1) || "all";
+        document.querySelectorAll("section[id]").forEach(s => s.hidden = id !== "all" && s.id !== id);
+        document.querySelectorAll(".section-nav a").forEach(a => a.classList.toggle("active", a.hash === "#" + id));
+        window.scrollTo(0, 0);
+    }
+
+        window.addEventListener("hashchange", showSection);
+        showSection();
     </script>
  
 </body>
