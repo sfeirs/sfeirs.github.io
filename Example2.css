@@ -1,29 +1,417 @@
-/* Richard Davies */
-/* Data Science */
-
-/* This is a comment in CSS */
-
-/* This is a 
-multi line comment */
-
-/* CSS files can be used to access e.g. fonts */
-@import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@900&display=swap');
+/* =============================================================
+   Policy data story: baseline styles
+   Sections: 1 colours & type · 2 page & text · 3 header
+             4 charts · 5 key number · 6 scrolly section
+             7 notes & footer · 8 small screens
+   ============================================================= */
 
 
-/* Format my paragraph */
-p {
-	font-size: 18px;
-	margin: 5px 5px;
-	line-height: 22.4px;
-	color: #323232;
+/* ---------- 1. Colours & type ---------- */
+:root {
+  /* Page */
+  --bg:        #F1F5F4;   /* pale sea-grey paper */
+  --ink:       #1B2A30;   /* deep blue-black text */
+  --ink-soft:  #4D5E63;   /* captions, notes */
+  --rule:      #CBD8D7;   /* thin dividing lines */
+
+  /* Data colours (match these in the chart theme in index.html) */
+  --focus:     #B8321F;   /* paprika: the one thing to notice */
+  --aegean:    #1E4D6B;   /* main data colour */
+  --sea:       #8EC9CC;   /* background data, comparisons */
+  --saffron:   #E3A23B;   /* annotations, the active step */
+
+  /* Type */
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans:  'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Widths */
+  --text-width:  680px;   /* comfortable reading column */
+  --wide-width:  980px;   /* charts break out wider than the text */
 }
 
-/* Format my heading */
+
+/* ---------- 2. Page & text ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+
+/* Text sits in a narrow column; .wide elements break out of it */
+main > * {
+  max-width: var(--text-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+main > .wide {
+  max-width: var(--wide-width);
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-top: 0;
+  margin-bottom: 0.5em;
+}
+
+/* "Part 1", "Part 2"... above each chapter heading */
+.part {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--focus);
+  margin: 96px auto 4px;
+}
+
+a {
+  color: var(--aegean);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--focus);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* Reading progress bar along the top of the screen */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background-color: var(--focus);
+  z-index: 20;
+}
+
+
+/* ---------- 3. Header ---------- */
+header {
+  padding-top: 88px;
+}
+
 h1 {
-	font-family: "Catamaran";
-	font-variant: small-caps;
-	font-size: 60px;
-	color: #320064;
-	font-weight: 900;
-	margin: 0px 0px 30px 0px;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+}
+
+/* header { #top line!! 
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--sea);
+} */
+ 
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 16px 0;
+  margin: 0 0 0 calc(50% - 50vw);       /* stretch to the window's left edge, like the bar */
+  padding: 1px clamp(20px, 4vw, 48px) 12px;
+  font-family: 'Fraunces', Georgia, serif;
+  color: var(--heading);
+  
+}
+
+
+ 
+
+/* The one-paragraph summary under the headline */
+.standfirst {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+}
+
+.byline {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+
+
+/* ---------- 4. Charts ---------- */
+
+/* One chart: a takeaway title, the chart, and its source */
+.chart-block {
+  margin-top: 48px;
+  margin-bottom: 56px;
+}
+
+.chart-block h3 {
+  font-size: 1.35rem;
+  margin: 0 0 4px;
+}
+
+/* Says what the chart measures, under the title */
+.chart-sub {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+/* The space the chart draws into: every chart gets the same height */
+.chart {
+  height: clamp(300px, 50vh, 440px);
+}
+
+.chart.tall {
+  height: clamp(380px, 65vh, 600px);
+}
+
+/* Vega adds its own class to the chart box; make sure it still fills the space */
+.chart.vega-embed {
+  display: block;
+  width: 100%;
+}
+
+/* Source line under each chart */
+.source {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+  margin: 12px 0 0;
+}
+
+/* Shown in place of a chart that can't load */
+.chart-error {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  color: var(--focus);
+}
+
+
+/* ---------- 5. Key number ---------- */
+
+/* A single striking figure, set into the text */
+.key-number {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border-left: 4px solid var(--focus);
+}
+
+.key-number p {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.key-number .figure {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--focus);
+}
+
+.key-number .meaning {
+  font-size: 1.15rem;
+  margin-top: 8px;
+}
+
+
+/* ---------- 6. Scrolly section: the chart stays put while the story moves ---------- */
+
+.scrolly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 48px;
+  margin-top: 48px;
+}
+
+/* Steps on the left, chart on the right (the chart comes first in the HTML for phones) */
+.steps {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* The pinned chart */
+.scrolly-chart {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 12vh;
+  height: 76vh;
+  align-self: start;
+}
+
+/* All the scrolly charts sit in the same spot; the active one shows */
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.frame.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.frame h3 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.frame .chart {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+/* The story steps, scrolling past the chart */
+.step {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+
+.step p {
+  margin: 0;
+  padding: 20px 24px;
+  background-color: var(--bg);
+  border-left: 4px solid var(--rule);
+  transition: border-color 0.3s ease;
+}
+
+/* The step you're reading */
+.step.active p {
+  border-left-color: var(--saffron);
+}
+
+.step:last-child {
+  margin-bottom: 20vh;
+}
+
+
+/* ---------- 7. Notes & footer ---------- */
+
+/* "About this data" drop-down */
+details {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 24px;
+  margin-top: 64px;
+}
+
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+details p {
+  color: var(--ink-soft);
+}
+
+footer {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+
+/* ---------- 8. Small screens ---------- */
+@media (max-width: 760px) {
+  body {
+    font-size: 1.1rem;
+  }
+
+  /* The scrolly chart pins to the top half; steps scroll over it */
+  .scrolly {
+    display: block;
+  }
+
+  .scrolly-chart {
+    top: 8px;
+    height: 50vh;
+    z-index: 1;
+  }
+
+  .step {
+    position: relative;
+    z-index: 2;
+    min-height: 70vh;
+    align-items: flex-end;
+  }
+
+  .step p {
+    border: 1px solid var(--rule);
+    border-left-width: 4px;
+  }
+}
+
+/* People who turn off animations get instant changes */
+@media (prefers-reduced-motion: reduce) {
+  .frame,
+  .step p {
+    transition: none;
+  }
+}
+
+/* Back button */
+.back-link {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  background-color: var(--background);
+  border: 1px solid var(--sea);
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.back-link:hover {
+  background-color: var(--sea);
+}
+
+.site-title {
+  /* box-sizing: border-box; */
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);       /* stretch to the window's left edge, like the bar */
+  padding: 1px clamp(20px, 4vw, 48px) 12px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--heading);
 }
