@@ -1,0 +1,38 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 600,
+  "height": 700,
+  "title": "England and Wales Water Company Supply Areas",
+  "projection": {"type": "mercator", "center": [-2.35, 52.85],
+  "scale": 4200},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/CTRY_UK.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {"type": "geoshape", "fill": "#eee", "stroke": "#999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/water_companies_areaserved.json",
+        "format": {"type": "topojson", "feature": "water_companies"}
+      },
+      "transform": [{"filter": "!test(/new entrant|NAV/i, datum.properties.CoType)"}],
+      "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8, "opacity": 0.85},
+      "encoding": {
+        "color": {"field": "properties.COMPANY", "type": "nominal", "title": "Company", "legend": null, "scale": {"scheme": "category20b"}},
+        "tooltip": [
+          {"field": "properties.COMPANY", "type": "nominal", "title": "Company"},
+          {"field": "properties.CoType", "type": "nominal", "title": "Type"},
+          {"field":"properties.AreaServed", "type": "nominal", "title": "AreaServed"}
+
+        ]
+      }
+    }
+  ]
+}
