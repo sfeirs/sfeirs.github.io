@@ -29,11 +29,25 @@
 
  <h1 class="site-title">UK WATER INFRASTRUCTURE</h1>
  <br>
+ <h2>Policy Issue/Description</h2>
  <h2>Water Company Boundaries in England and Wales</h2>
+ <p>Description here</p>
     
-            <article class="chart-card">
-                <figure id="Location1"></figure>
-            </article>
+    <section>
+        <article class="chart-card">
+                    <figure id="Location1"></figure>
+                </article>
+    </section>
+                
+
+
+    <section>
+         <figure id="Location2"></figure>
+            <figcaption>Note: Year = start of financial year, i.e. 2024 = 2024-2025". Source: Ofwat 2025</figcaption>
+
+    </section>
+               
+           
             
       
 
@@ -42,7 +56,7 @@
         // vegaEmbed
 
         vegaEmbed("#Location1", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/Water_Company_Map.json");
-        
+        vegaEmbed("#Location2", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/ofwat_leakage_interactivedata.json")
     </script>
  
  </body>

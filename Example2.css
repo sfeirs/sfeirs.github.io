@@ -1,15 +1,7 @@
-/* =============================================================
-   Policy data story: baseline styles
-   Sections: 1 colours & type · 2 page & text · 3 header
-             4 charts · 5 key number · 6 scrolly section
-             7 notes & footer · 8 small screens
-   ============================================================= */
-
-
 /* ---------- 1. Colours & type ---------- */
 :root {
   /* Page */
-  --bg:        #F1F5F4;   /* pale sea-grey paper */
+  --bg:        #E6F3F2;   /* pale sea-grey paper */
   --ink:       #1B2A30;   /* deep blue-black text */
   --ink-soft:  #4D5E63;   /* captions, notes */
   --rule:      #CBD8D7;   /* thin dividing lines */
@@ -123,7 +115,7 @@ h1 {
 } */
  
 
-h1, h2, h3 {
+h1, h2, h3, p {
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
   line-height: 1.15;
