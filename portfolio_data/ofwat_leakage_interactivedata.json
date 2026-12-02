@@ -1,0 +1,61 @@
+
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 650,
+  "height": 800,
+  "title": {
+    "text": "Thames Water continues to leak the most water in England and Wales",
+    "subtitle": ["Annual average leakage megalitres per day (Ml/d). Use the slider to change the year."],
+    "anchor": "start"
+  },
+  "params": [
+    {
+      "name": "yr",
+      "value": 2024,
+      "bind": {"input": "range", "min": 1992, "max": 2024, "step": 1, "name": "Year: "}
+    }
+  ],
+  "projection": {"type": "mercator", "center": [-2.35, 52.85],
+  "scale": 4200},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/CTRY_UK.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {"type": "geoshape", "fill": "#D9D9D9", "stroke": "#999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/water_companies_areaserved.json",
+        "format": {"type": "topojson", "feature": "water_companies"}
+      },"transform": [
+      {"filter": "datum.properties && !test(/new entrant|NAV/i, datum.properties.CoType)"},
+      {"lookup": "properties.Acronym",
+       "from": {"data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/leakage_wide.csv"},
+                "key": "Company",
+                "fields": ["leak_1992", "leak_1993", "leak_1994", "leak_1995", "leak_1996", "leak_1997", "leak_1998", "leak_1999", "leak_2000", "leak_2001", "leak_2002", "leak_2003", "leak_2004", "leak_2005", "leak_2006", "leak_2007", "leak_2008", "leak_2009", "leak_2010", "leak_2011", "leak_2012", "leak_2013", "leak_2014", "leak_2015", "leak_2016", "leak_2017", "leak_2018", "leak_2019", "leak_2020", "leak_2021", "leak_2022", "leak_2023", "leak_2024"]}},
+      {"calculate": "datum['leak_' + yr]", "as": "leakage"},
+      {"calculate": "!isValid(datum.leakage) ? null : datum.leakage < 25 ? 'Under 25' : datum.leakage < 50 ? '25–50' : datum.leakage < 100 ? '50–100' : datum.leakage < 200 ? '100–200' : datum.leakage < 400 ? '200–400' : '400+'", "as": "band"}
+      
+    ],
+    "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8},
+    "encoding": {
+      "color": {"field": "band","type": "ordinal",
+      "title": "Leakage (Ml/d)",
+      "scale": {"domain": ["Under 25", "25–50", "50–100", "100–200", "200–400", "400+"],
+      "range": ["#FEE0C8", "#FDB08A", "#F57B51", "#DE4A2E", "#B22417", "#7A0E0B"]},
+  "legend": {"symbolType": "square", "symbolSize": 200}
+},
+  
+      "tooltip": [
+        {"field": "properties.COMPANY", "type": "nominal", "title": "Company"},
+        {"field": "leakage", "type": "quantitative", "format": ".1f", "title": "Leakage (Ml/d)"}
+      ]
+    }
+  }
+]
+}
