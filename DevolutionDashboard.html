@@ -21,6 +21,8 @@
 
 <div class="dashboard"></div>
 <h1>Devolution Dashboard</h1>
+<h3>Greenhouse Gas Emissions Per Capita, 2005–2024</h3>
+<h4>Tonnes of CO2 equivalent (tCO2e) per capita, Includes territorial emissions of carbon dioxide (CO2), methane (CH4) and nitrous oxide (N2O)</h4>
 <p>Code was done in: <a href = "https://colab.research.google.com/drive/1ED4PxAJwMNUpDzAAf9oBqSdzkJfLBFqn?usp=sharing">Devolution Google Colab</a> </p>
 <div id="charts"></div>
 </div>
@@ -38,9 +40,6 @@
     for (const file of files) {
       const div = document.createElement("div");
       document.getElementById("charts").appendChild(div);
-      vegaEmbed(div, file + ".json", {actions: false});
+      vegaEmbed(div, "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/devolution_dashboard/"+ file + ".json", {actions: false});
     }
-
-  
-
 </script>
