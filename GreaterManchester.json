@@ -1,11 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Greater Manchester: Greenhouse Gas Emissions Per Capita, 2005–2024",
-    "subtitle": [
-  "Tonnes of CO2 equivalent (tCO2e) per capita",
-  "Includes territorial emissions of carbon dioxide (CO2), methane (CH4) and nitrous oxide (N2O)"
-]
+    "text": "Greater Manchester"
   },
   "width": 500,
   "height": 300,
