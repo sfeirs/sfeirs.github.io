@@ -1,0 +1,483 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Are companies achieving leakage performance targets?",
+    "subtitle": "Leakage performance since 2019-20 (3-year average). See below to select the company.",
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "subtitleColor": "#718096",
+    "color": "#1a202c",
+    "offset": 30
+  },
+  "params": [
+    {
+      "name": "company",
+      "value": "Anglian Water",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Affinity Water",
+          "Anglian Water",
+          "Dŵr Cymru",
+          "Hafren Dyfrdwy",
+          "Northumbrian Water (Northern region)",
+          "Portsmouth Water",
+          "SES Water",
+          "Severn Trent Water",
+          "South East Water",
+          "South Staffs Water (Cambridge region)",
+          "South Staffs Water (South Staffordshire region)",
+          "South West Water (Bristol region)",
+          "South West Water (South West region)",
+          "Southern Water",
+          "Thames Water",
+          "United Utilities",
+          "Wessex Water",
+          "Yorkshire Water"
+        ],
+        "name": "Company: "
+      }
+    }
+  ],
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_data/leakage_targets.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "reduction": "number"
+      }
+    }
+  },
+  "vconcat": [
+    {
+      "width": 620,
+      "height": 330,
+      "transform": [],
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.7,
+              2030
+            ]
+          },
+          "axis": {
+            "title": null,
+            "values": [
+              2019,
+              2022,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029
+            ],
+            "grid": false,
+            "labelExpr": "datum.value + '-' + substring(toString(datum.value + 1), 2)",
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "reduction",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -20,
+              45
+            ]
+          },
+          "axis": {
+            "title": null,
+            "titleColor": "#718096",
+            "titleFontWeight": "normal",
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'",
+            "gridColor": "#edf2f7"
+          }
+        }
+      },
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "x": 2025,
+                "x2": 2030
+              }
+            ]
+          },
+          "mark": {
+            "type": "rect",
+            "color": "#f7fafc"
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "x2": {
+              "field": "x2"
+            },
+            "y": null
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "x": 2025.15,
+                "t": "TARGETS"
+              }
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "dy": 6,
+            "fontSize": 10,
+            "fontWeight": "bold",
+            "color": "#a0aec0",
+            "letterSpacing": 1
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "value": 0
+            },
+            "text": {
+              "field": "t"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "x": 2018.85,
+                "t": "ACTUAL"
+              }
+            ]
+          },
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "dy": 6,
+            "fontSize": 10,
+            "fontWeight": "bold",
+            "color": "#a0aec0",
+            "letterSpacing": 1
+          },
+          "encoding": {
+            "x": {
+              "field": "x",
+              "type": "quantitative"
+            },
+            "y": {
+              "value": 0
+            },
+            "text": {
+              "field": "t"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "mark": {
+            "type": "rule",
+            "color": "#a0aec0"
+          },
+          "encoding": {
+            "y": {
+              "datum": 0
+            },
+            "x": null
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.type === 'Actual' && !(datum.company === company)"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "color": "#e2e8f0",
+            "strokeWidth": 1.2
+          },
+          "encoding": {
+            "detail": {
+              "field": "company"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.company === company"
+            },
+            {
+              "filter": "datum.year === 2025"
+            },
+            {
+              "pivot": "type",
+              "value": "reduction",
+              "groupby": [
+                "company",
+                "year"
+              ]
+            },
+            {
+              "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+            },
+            {
+              "calculate": "datum.Target - datum.Actual",
+              "as": "gap"
+            },
+            {
+              "calculate": "datum.gap > 0 ? 'In 2025-26: ' + format(datum.gap, '.1f') + ' percentage points behind target' : 'In 2025-26: ' + format(-datum.gap, '.1f') + ' percentage points ahead of target'",
+              "as": "gap_label"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "rule",
+                "strokeWidth": 8,
+                "opacity": 0.3
+              },
+              "encoding": {
+                "y": {
+                  "field": "Actual",
+                  "type": "quantitative"
+                },
+                "y2": {
+                  "field": "Target"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.gap > 0",
+                    "value": "#c53030"
+                  },
+                  "value": "#2f855a"
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "top",
+                "fontSize": 13,
+                "fontWeight": "bold"
+              },
+              "encoding": {
+                "y": {
+                  "value": -14
+                },
+                "text": {
+                  "field": "gap_label"
+                },
+                "color": {
+                  "condition": {
+                    "test": "datum.gap > 0",
+                    "value": "#c53030"
+                  },
+                  "value": "#0f766e"
+                },
+                "x": {
+                  "value": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.company === company && datum.type === 'Target'"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "color": "#a0aec0",
+            "strokeDash": [
+              5,
+              4
+            ],
+            "strokeWidth": 2,
+            "point": {
+              "size": 36,
+              "color": "#a0aec0"
+            }
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "year_label",
+                "title": "Year"
+              },
+              {
+                "field": "reduction",
+                "title": "Target reduction (%)"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.company === company && datum.type === 'Target' && datum.year === 2029"
+            },
+            {
+              "calculate": "'Target ' + (datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
+              "as": "lab"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "fontSize": 11,
+            "color": "#4a5568"
+          },
+          "encoding": {
+            "text": {
+              "field": "lab"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.company === company && datum.type === 'Actual'"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "color": "#1E4D6B",
+            "strokeWidth": 3.5,
+            "point": {
+              "size": 70,
+              "color": "#1E4D6B",
+              "filled": true
+            }
+          },
+          "encoding": {
+            "tooltip": [
+              {
+                "field": "year_label",
+                "title": "Year"
+              },
+              {
+                "field": "reduction",
+                "title": "Actual reduction (%)"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.company === company && datum.type === 'Actual' && datum.year > 2019"
+            },
+            {
+              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
+              "as": "lab"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "dy": -13,
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "color": "#1E4D6B"
+          },
+          "encoding": {
+            "text": {
+              "field": "lab"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "data": {
+        "values": [
+         
+          {
+            "line": "Each point is a 3-year average (2025-26 = average of 2023-24, 2024-25 and 2025-26)",
+            "i": 1
+          },
+          {
+            "line": "The report shows the % reduction in leakage performance from 2019-20 (the baseline), i.e. 2019-20 is 0% .",
+            "i": 2
+          },
+          {
+            "line": "Above 0 = less leakage compared to 2019-20; Below 0 = more. Gray lines represent other companies for comparison.",
+            "i": 3
+          },
+          {
+            "line": "Source: Ofwat, Water Company Operational Performance Report 2025-26 (data report).",
+            "i": 4
+          }
+        ]
+      },
+      "transform": [],
+      "width": 620,
+      "height": 80,
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11,
+        "color": "#2d3748"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "field": "i",
+          "type": "ordinal",
+          "axis": null
+        },
+        "text": {
+          "field": "line"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.i === 4",
+            "value": "#a0aec0"
+          },
+          "value": "#4a5568"
+        }
+      }
+    }
+  ],
+  "spacing": 28,
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Helvetica, Arial, sans-serif",
+    "axis": {
+      "labelColor": "#a0aec0",
+      "gridColor": "#edf2f7",
+      "domainColor": "#cbd5e0",
+      "tickColor": "#cbd5e0"
+    }
+  }
+}
