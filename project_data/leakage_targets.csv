@@ -1,0 +1,172 @@
+company,year,type,reduction,year_label
+Anglian Water,2019,Actual,0.0,2019-20
+Anglian Water,2022,Actual,6.2,2022-23
+Anglian Water,2024,Actual,3.9,2024-25
+Anglian Water,2025,Actual,-0.4,2025-26
+Anglian Water,2025,Target,5.2,2025-26
+Anglian Water,2026,Target,5.6,2026-27
+Anglian Water,2027,Target,7.5,2027-28
+Anglian Water,2028,Target,9.5,2028-29
+Anglian Water,2029,Target,11.4,2029-30
+Dŵr Cymru,2019,Actual,0.0,2019-20
+Dŵr Cymru,2022,Actual,-11.5,2022-23
+Dŵr Cymru,2024,Actual,-15.0,2024-25
+Dŵr Cymru,2025,Actual,-11.9,2025-26
+Dŵr Cymru,2025,Target,-8.6,2025-26
+Dŵr Cymru,2026,Target,-0.1,2026-27
+Dŵr Cymru,2027,Target,5.1,2027-28
+Dŵr Cymru,2028,Target,10.2,2028-29
+Dŵr Cymru,2029,Target,15.3,2029-30
+Hafren Dyfrdwy,2019,Actual,0.0,2019-20
+Hafren Dyfrdwy,2022,Actual,4.0,2022-23
+Hafren Dyfrdwy,2024,Actual,10.4,2024-25
+Hafren Dyfrdwy,2025,Actual,10.9,2025-26
+Hafren Dyfrdwy,2025,Target,19.1,2025-26
+Hafren Dyfrdwy,2026,Target,24.3,2026-27
+Hafren Dyfrdwy,2027,Target,24.9,2027-28
+Hafren Dyfrdwy,2028,Target,25.4,2028-29
+Hafren Dyfrdwy,2029,Target,25.4,2029-30
+Northumbrian Water (Northern region),2019,Actual,0.0,2019-20
+Northumbrian Water (Northern region),2022,Actual,3.7,2022-23
+Northumbrian Water (Northern region),2024,Actual,12.0,2024-25
+Northumbrian Water (Northern region),2025,Actual,14.2,2025-26
+Northumbrian Water (Northern region),2025,Target,14.1,2025-26
+Northumbrian Water (Northern region),2026,Target,16.4,2026-27
+Northumbrian Water (Northern region),2027,Target,17.7,2027-28
+Northumbrian Water (Northern region),2028,Target,19.1,2028-29
+Northumbrian Water (Northern region),2029,Target,20.5,2029-30
+Northumbrian Water (Essex & Suffolk region),2019,Actual,0.0,2019-20
+Northumbrian Water (Essex & Suffolk region),2022,Actual,7.5,2022-23
+Northumbrian Water (Essex & Suffolk region),2024,Actual,17.6,2024-25
+Northumbrian Water (Essex & Suffolk region),2025,Actual,19.7,2025-26
+Northumbrian Water (Essex & Suffolk region),2025,Target,19.3,2025-26
+Northumbrian Water (Essex & Suffolk region),2026,Target,18.4,2026-27
+Northumbrian Water (Essex & Suffolk region),2027,Target,19.2,2027-28
+Northumbrian Water (Essex & Suffolk region),2028,Target,19.9,2028-29
+Northumbrian Water (Essex & Suffolk region),2029,Target,20.9,2029-30
+Severn Trent Water,2019,Actual,0.0,2019-20
+Severn Trent Water,2022,Actual,9.3,2022-23
+Severn Trent Water,2024,Actual,16.8,2024-25
+Severn Trent Water,2025,Actual,23.3,2025-26
+Severn Trent Water,2025,Target,21.0,2025-26
+Severn Trent Water,2026,Target,25.0,2026-27
+Severn Trent Water,2027,Target,27.1,2027-28
+Severn Trent Water,2028,Target,28.8,2028-29
+Severn Trent Water,2029,Target,31.6,2029-30
+South West Water (South West region),2019,Actual,0.0,2019-20
+South West Water (South West region),2022,Actual,9.1,2022-23
+South West Water (South West region),2024,Actual,9.2,2024-25
+South West Water (South West region),2025,Actual,8.8,2025-26
+South West Water (South West region),2025,Target,15.9,2025-26
+South West Water (South West region),2026,Target,22.9,2026-27
+South West Water (South West region),2027,Target,25.4,2027-28
+South West Water (South West region),2028,Target,28.0,2028-29
+South West Water (South West region),2029,Target,30.8,2029-30
+Southern Water,2019,Actual,0.0,2019-20
+Southern Water,2022,Actual,0.0,2022-23
+Southern Water,2024,Actual,-4.5,2024-25
+Southern Water,2025,Actual,3.9,2025-26
+Southern Water,2025,Target,2.9,2025-26
+Southern Water,2026,Target,10.8,2026-27
+Southern Water,2027,Target,17.4,2027-28
+Southern Water,2028,Target,24.0,2028-29
+Southern Water,2029,Target,30.5,2029-30
+Thames Water,2019,Actual,0.0,2019-20
+Thames Water,2022,Actual,11.1,2022-23
+Thames Water,2024,Actual,13.2,2024-25
+Thames Water,2025,Actual,15.1,2025-26
+Thames Water,2025,Target,21.3,2025-26
+Thames Water,2026,Target,26.2,2026-27
+Thames Water,2027,Target,30.0,2027-28
+Thames Water,2028,Target,33.5,2028-29
+Thames Water,2029,Target,36.7,2029-30
+United Utilities,2019,Actual,0.0,2019-20
+United Utilities,2022,Actual,5.9,2022-23
+United Utilities,2024,Actual,7.3,2024-25
+United Utilities,2025,Actual,9.4,2025-26
+United Utilities,2025,Target,13.9,2025-26
+United Utilities,2026,Target,17.6,2026-27
+United Utilities,2027,Target,19.7,2027-28
+United Utilities,2028,Target,21.8,2028-29
+United Utilities,2029,Target,23.9,2029-30
+Wessex Water,2019,Actual,0.0,2019-20
+Wessex Water,2022,Actual,9.3,2022-23
+Wessex Water,2024,Actual,4.5,2024-25
+Wessex Water,2025,Actual,1.8,2025-26
+Wessex Water,2025,Target,8.6,2025-26
+Wessex Water,2026,Target,12.1,2026-27
+Wessex Water,2027,Target,15.3,2027-28
+Wessex Water,2028,Target,17.9,2028-29
+Wessex Water,2029,Target,19.8,2029-30
+Yorkshire Water,2019,Actual,0.0,2019-20
+Yorkshire Water,2022,Actual,9.5,2022-23
+Yorkshire Water,2024,Actual,15.1,2024-25
+Yorkshire Water,2025,Actual,18.5,2025-26
+Yorkshire Water,2025,Target,18.4,2025-26
+Yorkshire Water,2026,Target,20.2,2026-27
+Yorkshire Water,2027,Target,22.7,2027-28
+Yorkshire Water,2028,Target,25.1,2028-29
+Yorkshire Water,2029,Target,27.2,2029-30
+Affinity Water,2019,Actual,0.0,2019-20
+Affinity Water,2022,Actual,15.8,2022-23
+Affinity Water,2024,Actual,19.4,2024-25
+Affinity Water,2025,Actual,19.7,2025-26
+Affinity Water,2025,Target,21.3,2025-26
+Affinity Water,2026,Target,24.5,2026-27
+Affinity Water,2027,Target,26.8,2027-28
+Affinity Water,2028,Target,29.3,2028-29
+Affinity Water,2029,Target,31.0,2029-30
+South West Water (Bristol region),2019,Actual,0.0,2019-20
+South West Water (Bristol region),2022,Actual,8.6,2022-23
+South West Water (Bristol region),2024,Actual,5.4,2024-25
+South West Water (Bristol region),2025,Actual,10.8,2025-26
+South West Water (Bristol region),2025,Target,14.0,2025-26
+South West Water (Bristol region),2026,Target,19.9,2026-27
+South West Water (Bristol region),2027,Target,23.6,2027-28
+South West Water (Bristol region),2028,Target,25.1,2028-29
+South West Water (Bristol region),2029,Target,26.5,2029-30
+Portsmouth Water,2019,Actual,0.0,2019-20
+Portsmouth Water,2022,Actual,1.1,2022-23
+Portsmouth Water,2024,Actual,1.2,2024-25
+Portsmouth Water,2025,Actual,4.0,2025-26
+Portsmouth Water,2025,Target,13.0,2025-26
+Portsmouth Water,2026,Target,19.8,2026-27
+Portsmouth Water,2027,Target,22.3,2027-28
+Portsmouth Water,2028,Target,23.2,2028-29
+Portsmouth Water,2029,Target,25.7,2029-30
+South East Water,2019,Actual,0.0,2019-20
+South East Water,2022,Actual,0.6,2022-23
+South East Water,2024,Actual,-8.0,2024-25
+South East Water,2025,Actual,-7.7,2025-26
+South East Water,2025,Target,-6.6,2025-26
+South East Water,2026,Target,-2.9,2026-27
+South East Water,2027,Target,4.2,2027-28
+South East Water,2028,Target,11.5,2028-29
+South East Water,2029,Target,18.6,2029-30
+South Staffs Water (South Staffordshire region),2019,Actual,0.0,2019-20
+South Staffs Water (South Staffordshire region),2022,Actual,9.0,2022-23
+South Staffs Water (South Staffordshire region),2024,Actual,13.9,2024-25
+South Staffs Water (South Staffordshire region),2025,Actual,18.2,2025-26
+South Staffs Water (South Staffordshire region),2025,Target,16.4,2025-26
+South Staffs Water (South Staffordshire region),2026,Target,20.1,2026-27
+South Staffs Water (South Staffordshire region),2027,Target,23.0,2027-28
+South Staffs Water (South Staffordshire region),2028,Target,25.3,2028-29
+South Staffs Water (South Staffordshire region),2029,Target,27.8,2029-30
+South Staffs Water (Cambridge region),2019,Actual,0.0,2019-20
+South Staffs Water (Cambridge region),2022,Actual,16.7,2022-23
+South Staffs Water (Cambridge region),2024,Actual,21.8,2024-25
+South Staffs Water (Cambridge region),2025,Actual,23.7,2025-26
+South Staffs Water (Cambridge region),2025,Target,18.6,2025-26
+South Staffs Water (Cambridge region),2026,Target,18.6,2026-27
+South Staffs Water (Cambridge region),2027,Target,21.8,2027-28
+South Staffs Water (Cambridge region),2028,Target,25.0,2028-29
+South Staffs Water (Cambridge region),2029,Target,28.2,2029-30
+SES Water,2019,Actual,0.0,2019-20
+SES Water,2022,Actual,8.7,2022-23
+SES Water,2024,Actual,15.9,2024-25
+SES Water,2025,Actual,15.1,2025-26
+SES Water,2025,Target,17.1,2025-26
+SES Water,2026,Target,18.3,2026-27
+SES Water,2027,Target,21.0,2027-28
+SES Water,2028,Target,23.8,2028-29
+SES Water,2029,Target,26.6,2029-30
