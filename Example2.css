@@ -514,46 +514,29 @@ footer {
 
 /* Your name and profile links at the bottom of the page */
 .footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
   margin-top: 28px;
   padding-top: 24px;
   border-top: 1px solid var(--rule);
 }
 
-.footer-name {
-  width: 100%;
+.footer-links p {
   margin: 0 0 4px;
+}
+
+.footer-name {
   font-size: 1rem;
   font-weight: 700;
   color: var(--ink);
 }
 
-.profile-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  font-size: 0.95rem;
-  font-weight: 600;
+.footer-links a {
   color: var(--aegean);
-  text-decoration: none;
-  border: 1px solid var(--sea);
-  border-radius: 999px;
-  transition: background-color 0.2s, color 0.2s;
+  font-weight: 600;
 }
 
-.profile-link svg {
-  width: 18px;
-  height: 18px;
-}
-
-.profile-link:hover {
-  background-color: var(--aegean);
-  color: var(--bg);
+.link-sep {
+  margin: 0 8px;
+  color: var(--ink-soft);
 }
 
 
@@ -590,8 +573,7 @@ footer {
   }
 
   .term .tip,
-  .back-link,
-  .profile-link {
+  .back-link {
     transition: none;
   }
 }
