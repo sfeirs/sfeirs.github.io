@@ -40,9 +40,9 @@ body {
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 1.3rem;
-  font-weight: 600;                  /* bold body text */
-  line-height: 1.55;
+  font-size: 1.2rem;
+  font-weight: 400;                  /* regular body text; headings stay bold */
+  line-height: 1.65;
 }
 
 h1, h2, h3 {
@@ -178,37 +178,68 @@ header {
 
 
 /* ---------- 6. Sections ---------- */
+/* Each section is one column; charts use its full width */
 .band {
-  padding: 36px 0 40px;          /* space between sections */
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 36px 24px 40px;           /* space between sections */
 }
 
-/* Everything in a section sits in the centred column */
+/* Headings and text share one centred column, the same width as the page title,
+   so every section starts exactly where the title starts. The script in the HTML
+   measures the title and sets --title-width; 760px is used until it does. */
 .band > * {
-  max-width: var(--text-width);
+  max-width: var(--title-width, 760px);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
 }
 
 .band > .chart-feature,
 .band > .chart-pair {
-  max-width: var(--column);
+  max-width: none;
   margin-top: 28px;
 }
 
-/* Section heading, centred */
+/* Section heading: left-aligned */
 .band > h2 {
-  margin: 0 auto 0.5em;
-  font-size: 2.3rem;
-  text-align: center;
+  margin: 0 auto 0.6em;              /* "auto" keeps it in the same column as the text */
+  font-size: 2.1rem;
+  text-align: left;
 }
 
-/* Paragraph introducing a section: centred under its heading.
-   For a long paragraph, remove "section-intro" from its class to left-align it. */
+
+/* Paragraph introducing a section: sits straight under the heading */
 .section-intro {
-  max-width: 620px;
-  text-align: center;
+  text-align: left;
+}
+
+
+/* Longer written sections (Aims, Data, Tools, Conclusions): left-aligned for easy reading */
+.prose {
+  text-align: left;
+}
+
+.prose h3 {
+  margin: 28px 0 8px;
+  font-size: 1.35rem;
+  color: var(--aegean);
+}
+
+.prose ul {
+  margin: 0 0 1em;
+  padding-left: 1.3em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+.prose li::marker {
+  color: var(--aegean);
+}
+
+.prose strong {
+  font-weight: 700;
 }
 
 
@@ -273,7 +304,7 @@ header {
 
 .chart-card h3 {
   margin: 0 0 4px;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   text-align: center;
 }
 
@@ -285,24 +316,17 @@ header {
   text-align: center;
 }
 
-/* Description: centred between the chart title and the chart, with a short gold line above */
+/* Description: between the chart title and the chart, with a gold bar on the left.
+   It uses the same column as the section text, so it lines up with the heading. */
 .chart-note {
-  max-width: 620px;
-  margin: 0 auto 22px;
+  max-width: var(--title-width, 760px);
+  margin: 0 auto 20px;
+  padding-left: 14px;
   font-size: 1rem;
   font-style: italic;
   line-height: 1.6;
-  text-align: center;
-}
-
-.chart-note::before {
-  content: "";
-  display: block;
-  width: 28px;
-  height: 3px;
-  margin: 0 auto 10px;
-  border-radius: 2px;
-  background-color: var(--saffron);
+  text-align: left;
+  border-left: 3px solid var(--saffron);
 }
 
 /* The space a chart draws into: the chart, and any menu or slider under it, stack in the centre */
@@ -334,7 +358,9 @@ figure.chart.vega-embed {
 
 /* A wide pair: breaks out of the column so each chart gets about 650px on a large screen */
 .band > .chart-pair.wide {
-  max-width: 1400px;
+  width: min(1400px, 100vw - 48px);
+  max-width: none;
+  margin-left: calc(50% - min(700px, 50vw - 24px));
 }
 
 /* A description inside one card of a pair */
@@ -350,8 +376,8 @@ figure.chart.vega-embed {
 }
 
 /* Side-by-side cards share the row equally and never grow wider than their half.
-   Each card is a column, so a shorter chart is centred in its space and both
-   source lines line up along the bottom. */
+   Each card is a column: both charts start at the top, and both source lines
+   line up along the bottom. */
 .pair-grid {
   align-items: stretch;
 }
@@ -365,11 +391,11 @@ figure.chart.vega-embed {
 
 .pair-grid .chart {
   flex: 1;
-  justify-content: center;
+  justify-content: flex-start;       /* both charts start at the top of their card */
 }
 
 .pair-grid figure.chart.vega-embed {
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 /* Vega-Lite's dropdown menus and sliders: centred under the chart, in the page font */
@@ -486,6 +512,51 @@ footer {
 }
 
 
+/* Your name and profile links at the bottom of the page */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-name {
+  width: 100%;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--aegean);
+  text-decoration: none;
+  border: 1px solid var(--sea);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.profile-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.profile-link:hover {
+  background-color: var(--aegean);
+  color: var(--bg);
+}
+
+
 /* ---------- 11. Small screens: everything stacks into one column ---------- */
 @media (max-width: 760px) {
   body {
@@ -493,7 +564,11 @@ footer {
   }
 
   .band > h2 {
-    font-size: 1.9rem;
+    font-size: 1.8rem;
+  }
+
+  .band {
+    padding: 28px 18px 32px;
   }
 
   .pair-grid {
@@ -515,7 +590,8 @@ footer {
   }
 
   .term .tip,
-  .back-link {
+  .back-link,
+  .profile-link {
     transition: none;
   }
 }

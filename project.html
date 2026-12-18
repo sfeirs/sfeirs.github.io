@@ -35,6 +35,15 @@
     <!-- <p class="intro placeholder-text">Insert text here.</p> -->
 
 
+    <!-- ============ AIMS ============ -->
+    <section class="band">
+      <h2 id="aims">Aims</h2>
+      <div class="prose">
+        <p class="placeholder-text">Insert text here.</p>
+      </div>
+    </section>
+
+
     <!-- ============ SECTION 1: rainfall ============ -->
     <section class="band">
       <h2 id="section-1">Insert heading here</h2>
@@ -94,23 +103,22 @@
       <p class="section-intro placeholder-text">Insert text here. Example of an explained term:
         <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p>
 
-      <!-- The leakage map and the leakage line chart side by side (a wide pair) -->
-      <div class="chart-pair wide">
-        <p class="chart-note placeholder-text">Insert text here.</p>
-        <div class="pair-grid">
-          <article class="chart-card">
-            <!-- <h3>Thames Water leaks the most water in England and Wales</h3>
-            <p class="chart-sub">Annual average leakage, megalitres per day (Ml/d). Use the slider to change the year.</p> -->
-            <figure class="chart" id="chart-leakage-time"></figure>
-            <p class="source">Year = start of financial year, i.e. 2024 = 2024-25. Source: Ofwat</p>
-          </article>
-          <article class="chart-card">
-            <!-- <h3>Leakage by water company</h3>
-            <p class="chart-sub">Leakage in megalitres per day (Ml/d), 1992–2024. Click a line or a name to add or remove a company.</p> -->
-            <figure class="chart" id="chart-company-c"></figure>
-            <p class="source">Year = start of financial year. Source: Ofwat</p>
-          </article>
-        </div>
+      <!-- The leakage map: one main chart -->
+      <div class="chart-feature">
+        <article class="chart-card">
+          <p class="chart-note placeholder-text">Insert text here.</p>
+          <figure class="chart" id="chart-leakage-time"></figure>
+          <p class="source">Year = start of financial year, i.e. 2024 = 2024-25. Source: Ofwat</p>
+        </article>
+      </div>
+
+      <!-- Leakage over time by company: one main chart, below the map -->
+      <div class="chart-feature">
+        <article class="chart-card">
+          <p class="chart-note placeholder-text">Insert text here.</p>
+          <figure class="chart" id="chart-company-c"></figure>
+          <p class="source">Year = start of financial year. Source: Ofwat</p>
+        </article>
       </div>
 
       <!-- Leakage targets: one main chart -->
@@ -126,7 +134,7 @@
     </section>
 
 
-    <!-- ============ SECTION 4 (placeholder) ============ -->
+    <!-- ============ SECTION 4 (burst repairs) ============ -->
     <section class="band">
       <h2 id="section-4">Insert heading here</h2>
       <p class="section-intro placeholder-text">Insert text here.</p>
@@ -137,7 +145,7 @@
           <p class="chart-sub">Insert subtitle here.</p>
           <p class="chart-note placeholder-text">Insert text here.</p>
           <figure class="chart" id="chart-5"></figure>
-          <p class="source">Source: insert source here</p>
+          <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
         </article>
       </div>
     </section>
@@ -168,10 +176,44 @@
     </section>
 
 
-    <!-- ============ WHAT NEXT ============ -->
+    <!-- ============ DATA ============ -->
     <section class="band">
-      <h2 id="what-next">Insert heading here</h2>
-      <p class="section-intro placeholder-text">Insert text here.</p>
+      <h2 id="data">Data</h2>
+      <div class="prose">
+        <h3>Sources</h3>
+        <p class="placeholder-text">Insert text here.</p>
+
+        <h3>How the data was accessed</h3>
+        <p class="placeholder-text">Insert text here.</p>
+
+        <h3>Automation and replication</h3>
+        <p class="placeholder-text">Insert text here.</p>
+      </div>
+    </section>
+
+
+    <!-- ============ TOOLS ============ -->
+    <section class="band">
+      <h2 id="tools">Tools</h2>
+      <div class="prose">
+        <h3>Approach and tools</h3>
+        <p class="placeholder-text">Insert text here.</p>
+
+        <h3>Challenges and how I overcame them</h3>
+        <p class="placeholder-text">Insert text here.</p>
+      </div>
+    </section>
+
+
+    <!-- ============ CONCLUSIONS ============ -->
+    <section class="band">
+      <h2 id="conclusions">Conclusions</h2>
+      <div class="prose">
+        <p class="placeholder-text">Insert text here.</p>
+
+        <h3>Limitations and next steps</h3>
+        <p class="placeholder-text">Insert text here.</p>
+      </div>
 
       <details class="about">
         <summary>About this data</summary>
@@ -183,6 +225,19 @@
 
   <footer>
     <p>Insert sources here.</p>
+
+    <!-- Your links: replace the two web addresses with your own profiles -->
+    <div class="footer-links">
+      <p class="footer-name">Insert name here</p>
+      <a class="profile-link" href="https://www.linkedin.com/in/YOUR-PROFILE" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        LinkedIn
+      </a>
+      <a class="profile-link" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3"/></svg>
+        GitHub
+      </a>
+    </div>
   </footer>
 
 
@@ -199,8 +254,8 @@
       "chart-company-c":       "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/watercompanies_lineinteractive.json",
       "chart-leakage-targets": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_data/leakage_target_chart.json",
       "chart-5":               null,
-      "chart-6":               null,
-      "chart-7":               null,
+      "chart-6":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_bursts/burst_repairs.json",
+      "chart-7":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/water_si/wsi_chart.json",
     };
 
     // One look for every chart, matching the page: transparent background,
@@ -223,6 +278,33 @@
       text: { font: "Georgia, serif", color: "#1B2A30" }
     };
 
+    // A chart can be drawn to match the height of another chart beside it.
+    // The map keeps its own size (so nothing is cut off); the line chart is then
+    // drawn to fill its card's width and to match the map's height.
+    // (Not used at the moment. Example: "chart-company-c": "chart-leakage-time")
+    const matchHeight = {};
+
+    const embedded = {};   // each chart's drawing, once it has loaded
+
+    async function drawChart(id, file) {
+      let spec = file;
+      const partner = matchHeight[id];
+      if (partner) {
+        spec = await (await fetch(file)).json();
+        if (!(spec.vconcat || spec.hconcat || spec.concat || spec.facet || spec.repeat)) {
+          let height = 440;
+          try {
+            const other = await embedded[partner];
+            height = other.view.height() || height;      // the map's plot height
+          } catch (e) { /* if the partner fails, use 440 */ }
+          spec.width = "container";
+          spec.height = height;
+          spec.autosize = { type: "fit-x", contains: "padding" };
+        }
+      }
+      return vegaEmbed("#" + id, spec, { actions: false, renderer: "svg", config: pageTheme });
+    }
+
     let number = 1;
     for (const [id, file] of Object.entries(charts)) {
       const box = document.getElementById(id);
@@ -230,12 +312,40 @@
       if (file === null) {
         box.innerHTML = '<div class="chart-placeholder">Chart ' + number + ' placeholder</div>';
       } else {
-        vegaEmbed("#" + id, file, { actions: false, renderer: "svg", config: pageTheme }).catch(() => {
+        embedded[id] = drawChart(id, file);
+        embedded[id].catch(() => {
           box.innerHTML = '<p class="chart-error">This chart could not be loaded. Check the file name: ' + file + '</p>';
         });
       }
       number++;
     }
+
+    // ---------- Line sections up with the title ----------
+    // Every section heading and its text start exactly where the title starts.
+    // Choose what to line up with:
+    //   "title"    = under the E of "Every Drop Counts"
+    //   "subtitle" = under the D of "Diving into Water Infrastructure…"
+    const ALIGN_WITH = "subtitle";
+
+    function matchTitle() {
+      const el = ALIGN_WITH === "subtitle"
+        ? document.querySelector(".title-scope").firstChild
+        : document.querySelector(".site-title").firstChild;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rects = range.getClientRects();
+      if (!rects.length) return;
+      // the left edge of the first letter, and the widest line of the text
+      const left = Math.min(...[...rects].map(r => r.left));
+      const right = Math.max(...[...rects].map(r => r.right));
+      const width = right - left;
+      if (width > 0) {
+        document.documentElement.style.setProperty("--title-width", Math.round(width) + "px");
+      }
+    }
+    matchTitle();
+    window.addEventListener("resize", matchTitle);
+    if (document.fonts) document.fonts.ready.then(matchTitle);
 
     // ---------- Progress bar: how far down the page you are ----------
     const bar = document.getElementById("progress");
