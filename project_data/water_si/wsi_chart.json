@@ -1,0 +1,368 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Ten out of 17 Companies Missed Their Water Supply Interruption (WSI) Target",
+    "subtitle": [
+  "Shown as minutes:seconds over (+) or under (−) each company’s target."
+],
+    "anchor": "start",
+    "fontSize": 17,
+    "fontWeight": "bold",
+    "color": "#1B2A30",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#4D5E63",
+    "subtitlePadding": 6,
+    "offset": 16,
+    "font": "Georgia, serif",
+    "subtitleFont": "Georgia, serif",
+    "frame": "bounds"
+  },
+  "background": null,
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/water_si/supply_interruptions_2025_26_final.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "actual_minutes_2025_26": "number",
+        "target_minutes_2025_26": "number",
+        "gap_minutes_2025_26": "number",
+        "actual_minutes_2024_25": "number",
+        "actual_minutes_2019_20": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.company === 'South West Water (South West region)' ? 'South West Water' : (datum.company === 'South West Water (Bristol region)' ? 'South West Water (Bristol)' : datum.company)",
+      "as": "company_label"
+    },
+    {
+      "calculate": "datum.categorisation_2025_26 === 'Y' ? 'Met target' : 'Missed target'",
+      "as": "status"
+    }
+  ],
+  "width": 620,
+  "height": {
+    "step": 26
+  },
+  "encoding": {
+    "y": {
+      "field": "company_label",
+      "type": "nominal",
+      "sort": {
+        "field": "gap_minutes_2025_26",
+        "op": "max",
+        "order": "descending"
+      },
+      "axis": {
+        "title": null,
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 13,
+        "labelPadding": 8,
+        "labelLimit": 260
+      }
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "hoverRow",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "fields": [
+              "company_label"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "color": "#1E4D6B",
+        "cursor": "default"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "x2": {
+          "value": "width"
+        },
+        "fillOpacity": {
+          "condition": {
+            "param": "hoverRow",
+            "empty": false,
+            "value": 0.07
+          },
+          "value": 0.001
+        },
+        "tooltip": [
+          {
+            "field": "company_label",
+            "title": "Company"
+          },
+          {
+            "field": "actual_label",
+            "title": "Actual 2025-26"
+          },
+          {
+            "field": "target_label",
+            "title": "Target 2025-26"
+          },
+          {
+            "field": "gap_label",
+            "title": "Over (+) or under (−) target"
+          },
+          {
+            "field": "last_year_label",
+            "title": "Actual 2024-25"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.62
+        },
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "gap_minutes_2025_26",
+          "type": "quantitative",
+          "scale": {
+            "type": "symlog",
+            "constant": 5,
+            "domain": [
+              -10,
+              300
+            ]
+          },
+          "axis": {
+            "title": "Time over (+) or under (−) the target per property, minutes:seconds",
+            "values": [
+              -5,
+              0,
+              5,
+              15,
+              30,
+              60,
+              120,
+              240
+            ],
+            "labelExpr": "datum.value == 0 ? 'On target' : (datum.value > 0 ? '+' : '−') + (abs(datum.value) >= 60 ? (abs(datum.value) / 60) + ':00:00' : abs(datum.value) + ':00')",
+            "grid": true
+          }
+        },
+        "color": {
+          "field": "status",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Missed target",
+              "Met target"
+            ],
+            "range": [
+              "#B8321F",
+              "#1E4D6B"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "company_label",
+            "title": "Company"
+          },
+          {
+            "field": "actual_label",
+            "title": "Actual 2025-26"
+          },
+          {
+            "field": "target_label",
+            "title": "Target 2025-26"
+          },
+          {
+            "field": "gap_label",
+            "title": "Over (+) or under (−) target"
+          },
+          {
+            "field": "last_year_label",
+            "title": "Actual 2024-25"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "v": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#1B2A30",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "v",
+          "type": "quantitative"
+        },
+        "y": null
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.gap_minutes_2025_26 >= 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#B8321F"
+      },
+      "encoding": {
+        "x": {
+          "field": "gap_minutes_2025_26",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "gap_label"
+        },
+        "tooltip": [
+          {
+            "field": "company_label",
+            "title": "Company"
+          },
+          {
+            "field": "actual_label",
+            "title": "Actual 2025-26"
+          },
+          {
+            "field": "target_label",
+            "title": "Target 2025-26"
+          },
+          {
+            "field": "gap_label",
+            "title": "Over (+) or under (−) target"
+          },
+          {
+            "field": "last_year_label",
+            "title": "Actual 2024-25"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.gap_minutes_2025_26 < 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -5,
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#1E4D6B"
+      },
+      "encoding": {
+        "x": {
+          "field": "gap_minutes_2025_26",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "gap_label"
+        },
+        "tooltip": [
+          {
+            "field": "company_label",
+            "title": "Company"
+          },
+          {
+            "field": "actual_label",
+            "title": "Actual 2025-26"
+          },
+          {
+            "field": "target_label",
+            "title": "Target 2025-26"
+          },
+          {
+            "field": "gap_label",
+            "title": "Over (+) or under (−) target"
+          },
+          {
+            "field": "last_year_label",
+            "title": "Actual 2024-25"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": "Ofwat WSI Definition: The length of time customers are without water because of supply interruptions lasting at least three hours. | Measured as the annual average number of minutes lost per customer.| Source: Ofwat, Water Company Operational Performance Report 2025-26 (data report)."
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 11,
+        "color": "#5F7479",
+        "lineBreak": "|",
+        "lineHeight": 14
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": {
+            "expr": "height + 78"
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, serif",
+    "axis": {
+      "labelColor": "#33454B",
+      "gridColor": "#CFE0DF",
+      "domainColor": "#6B7F84",
+      "tickColor": "#6B7F84",
+      "titleColor": "#33454B",
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1B2A30",
+      "labelFontSize": 12
+    }
+  }
+}
