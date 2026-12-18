@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Every Drop Counts: Diving into Water Infrastructure in England and Wales</title>
+
+  <!-- Page styles -->
+  <link rel="stylesheet" type="text/css" href="Example2.css">
+
+  <!-- Vega-Lite, used to draw the charts -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body>
+
+  <!-- Thin dark blue bar along the top that fills as you scroll -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Home button: sits at the top of the page and scrolls away -->
+  <a class="back-link" href="index.html">← Home</a>
+
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <h1 class="site-title">Every Drop Counts<span class="title-scope">Diving into Water Infrastructure in England and Wales</span></h1>
+    <!-- <p class="byline">Insert name and date here.</p> -->
+  </header>
+
+
+  <main>
+
+    <!-- <p class="intro placeholder-text">Insert text here.</p> -->
+
+
+    <!-- ============ SECTION 1: rainfall ============ -->
+    <section class="band">
+      <h2 id="section-1">Insert heading here</h2>
+      <p class="section-intro placeholder-text">Insert text here.</p>
+
+      <div class="chart-feature">
+        <article class="chart-card">
+          <h3>Insert chart title here</h3>
+          <p class="chart-sub">Insert subtitle here.</p>
+          <p class="chart-note placeholder-text">Insert text here.</p>
+          <figure class="chart" id="chart-1"></figure>
+          <p class="source">Source: Met Office</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ============ SECTION 2: water company boundaries ============ -->
+    <section class="band">
+      <h2 id="section-2">Water company boundaries in England and Wales</h2>
+      <p class="section-intro placeholder-text">Insert text here.</p>
+
+      <div class="chart-feature">
+        <article class="chart-card">
+          <h3>Who supplies water where</h3>
+          <p class="chart-sub">Water supply areas of the main water companies</p>
+          <p class="chart-note placeholder-text">Insert text here.</p>
+          <figure class="chart" id="chart-company-map"></figure>
+          <p class="source">Source: insert source here</p>
+        </article>
+      </div>
+
+      <!-- Two charts side by side (placeholders) -->
+      <div class="chart-pair">
+        <p class="chart-note placeholder-text">Insert text here.</p>
+        <div class="pair-grid">
+          <article class="chart-card">
+            <h3>Insert chart title here</h3>
+            <p class="chart-sub">Insert subtitle here.</p>
+            <figure class="chart" id="chart-company-a"></figure>
+            <p class="source">Source: insert source here</p>
+          </article>
+          <article class="chart-card">
+            <h3>Insert chart title here</h3>
+            <p class="chart-sub">Insert subtitle here.</p>
+            <figure class="chart" id="chart-company-b"></figure>
+            <p class="source">Source: insert source here</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ SECTION 3: leakage ============ -->
+    <section class="band">
+      <h2 id="section-3">Leakage</h2>
+      <p class="section-intro placeholder-text">Insert text here. Example of an explained term:
+        <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p>
+
+      <!-- The leakage map and the leakage line chart side by side (a wide pair) -->
+      <div class="chart-pair wide">
+        <p class="chart-note placeholder-text">Insert text here.</p>
+        <div class="pair-grid">
+          <article class="chart-card">
+            <!-- <h3>Thames Water leaks the most water in England and Wales</h3>
+            <p class="chart-sub">Annual average leakage, megalitres per day (Ml/d). Use the slider to change the year.</p> -->
+            <figure class="chart" id="chart-leakage-time"></figure>
+            <p class="source">Year = start of financial year, i.e. 2024 = 2024-25. Source: Ofwat</p>
+          </article>
+          <article class="chart-card">
+            <!-- <h3>Leakage by water company</h3>
+            <p class="chart-sub">Leakage in megalitres per day (Ml/d), 1992–2024. Click a line or a name to add or remove a company.</p> -->
+            <figure class="chart" id="chart-company-c"></figure>
+            <p class="source">Year = start of financial year. Source: Ofwat</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Leakage targets: one main chart -->
+      <div class="chart-feature">
+        <article class="chart-card">
+          <h3>Are companies achieving their leakage targets?</h3>
+          <p class="chart-sub">Leakage reduction since 2019-20 (3-year average). Choose a company from the menu.</p>
+          <p class="chart-note placeholder-text">Insert text here.</p>
+          <figure class="chart" id="chart-leakage-targets"></figure>
+          <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ============ SECTION 4 (placeholder) ============ -->
+    <section class="band">
+      <h2 id="section-4">Insert heading here</h2>
+      <p class="section-intro placeholder-text">Insert text here.</p>
+
+      <div class="chart-feature">
+        <article class="chart-card">
+          <h3>Insert chart title here</h3>
+          <p class="chart-sub">Insert subtitle here.</p>
+          <p class="chart-note placeholder-text">Insert text here.</p>
+          <figure class="chart" id="chart-5"></figure>
+          <p class="source">Source: insert source here</p>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- ============ SECTION 5 (placeholders, two side by side) ============ -->
+    <section class="band">
+      <h2 id="section-5">Insert heading here</h2>
+      <p class="section-intro placeholder-text">Insert text here.</p>
+
+      <div class="chart-pair">
+        <p class="chart-note placeholder-text">Insert text here.</p>
+        <div class="pair-grid">
+          <article class="chart-card">
+            <h3>Insert chart title here</h3>
+            <p class="chart-sub">Insert subtitle here.</p>
+            <figure class="chart" id="chart-6"></figure>
+            <p class="source">Source: insert source here</p>
+          </article>
+          <article class="chart-card">
+            <h3>Insert chart title here</h3>
+            <p class="chart-sub">Insert subtitle here.</p>
+            <figure class="chart" id="chart-7"></figure>
+            <p class="source">Source: insert source here</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============ WHAT NEXT ============ -->
+    <section class="band">
+      <h2 id="what-next">Insert heading here</h2>
+      <p class="section-intro placeholder-text">Insert text here.</p>
+
+      <details class="about">
+        <summary>About this data</summary>
+        <p>Insert text here.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Insert sources here.</p>
+  </footer>
+
+
+  <script>
+    // ---------- Charts ----------
+    // Which chart goes in which box: "box id": "spec file".
+    // A box set to null shows a placeholder. When a chart is ready, replace null with its file name.
+    const charts = {
+      "chart-1":               "rainfall_heatmap.json",
+      "chart-company-map":     "Water_Company_Map.json",
+      "chart-company-a":       null,
+      "chart-company-b":       null,
+      "chart-leakage-time":    "ofwat_leakage_interactivedata.json",
+      "chart-company-c":       "watercompanies_lineinteractive.json",
+      "chart-leakage-targets": "leakage_target_chart.json",
+      "chart-5":               null,
+      "chart-6":               null,
+      "chart-7":               null,
+    };
+
+    // One look for every chart, matching the page: transparent background,
+    // Georgia, and gridlines, axes and text in the page's colours.
+    const pageTheme = {
+      background: null,
+      font: "Georgia, serif",
+      view: { stroke: null },
+      axis: {
+        labelColor: "#4D5E63",
+        labelFontSize: 12,
+        titleColor: "#4D5E63",
+        titleFontWeight: "normal",
+        gridColor: "#CFE0DF",
+        domainColor: "#B5CACA",
+        tickColor: "#B5CACA"
+      },
+      legend: { labelColor: "#1B2A30", titleColor: "#4D5E63", labelFontSize: 12 },
+      title: { color: "#1B2A30", subtitleColor: "#4D5E63", font: "Georgia, serif" },
+      text: { font: "Georgia, serif", color: "#1B2A30" }
+    };
+
+    let number = 1;
+    for (const [id, file] of Object.entries(charts)) {
+      const box = document.getElementById(id);
+      if (!box) { console.warn("No box on the page with id:", id); continue; }
+      if (file === null) {
+        box.innerHTML = '<div class="chart-placeholder">Chart ' + number + ' placeholder</div>';
+      } else {
+        vegaEmbed("#" + id, file, { actions: false, renderer: "svg", config: pageTheme }).catch(() => {
+          box.innerHTML = '<p class="chart-error">This chart could not be loaded. Check the file name: ' + file + '</p>';
+        });
+      }
+      number++;
+    }
+
+    // ---------- Progress bar: how far down the page you are ----------
+    const bar = document.getElementById("progress");
+    function onScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+
+    // ---------- Explained terms: tap to open on touch screens, tap elsewhere to close ----------
+    document.querySelectorAll(".term").forEach(term => {
+      term.addEventListener("click", e => {
+        e.stopPropagation();
+        const wasOpen = term.classList.contains("open");
+        document.querySelectorAll(".term.open").forEach(t => t.classList.remove("open"));
+        if (!wasOpen) term.classList.add("open");
+      });
+    });
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".term.open").forEach(t => t.classList.remove("open"));
+    });
+  </script>
+
+</body>
+</html>

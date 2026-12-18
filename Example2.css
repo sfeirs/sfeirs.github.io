@@ -1,74 +1,58 @@
-/* ---------- 1. Colours & type ---------- */
+/* =========================================================
+   Every drop counts: page styles
+   ========================================================= */
+
+/* ---------- 1. Colours, font and widths ---------- */
 :root {
   /* Page */
-  --bg:        #E6F3F2;   /* pale sea-grey paper */
-  --ink:       #1B2A30;   /* deep blue-black text */
-  --ink-soft:  #4D5E63;   /* captions, notes */
-  --rule:      #CBD8D7;   /* thin dividing lines */
+  --bg:        #E6F3F2;   /* pale sea-grey background */
+  --ink:       #1B2A30;   /* main text */
+  --ink-soft:  #4D5E63;   /* captions, notes, placeholders */
+  --rule:      #CBD8D7;   /* thin lines and placeholder outlines */
 
-  /* Data colours (match these in the chart theme in index.html) */
-  --focus:     #B8321F;   /* paprika: the one thing to notice */
-  --aegean:    #1E4D6B;   /* main data colour */
-  --sea:       #8EC9CC;   /* background data, comparisons */
-  --saffron:   #E3A23B;   /* annotations, the active step */
+  /* Accent colours (match these in your Vega-Lite charts) */
+  --focus:     #B8321F;   /* paprika: water drops above headings */
+  --aegean:    #1E4D6B;   /* dark blue: progress bar, links, subtitle */
+  --sea:       #8EC9CC;   /* light sea blue: wave, borders, hover */
+  --saffron:   #E3A23B;   /* short line above descriptions, keyboard focus */
 
-  /* Type */
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --sans:  'Public Sans', 'Helvetica Neue', Arial, sans-serif;
+  /* One font for the whole page (built into almost every computer) */
+  --font: Georgia, 'Times New Roman', serif;
 
   /* Widths */
-  --text-width:  680px;   /* comfortable reading column */
-  --wide-width:  980px;   /* charts break out wider than the text */
+  --text-width: 680px;    /* reading column for paragraphs */
+  --column:     1100px;   /* the centred column charts sit in */
 }
 
 
-/* ---------- 2. Page & text ---------- */
-* {
+/* ---------- 2. Page and text ---------- */
+*, *::before, *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 24px;
 }
 
 body {
   margin: 0;
+  position: relative;                /* so the home button sits at the top of the page */
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  line-height: 1.7;
-}
-
-
-/* Text sits in a narrow column; .wide elements break out of it */
-main > * {
-  max-width: var(--text-width);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
-}
-
-main > .wide {
-  max-width: var(--wide-width);
+  font-family: var(--font);
+  font-size: 1.3rem;
+  font-weight: 600;                  /* bold body text */
+  line-height: 1.55;
 }
 
 h1, h2, h3 {
-  font-family: var(--serif);
+  font-family: var(--font);
+  font-weight: 700;
   line-height: 1.15;
-  font-weight: 600;
 }
 
-h2 {
-  font-size: 2rem;
-  margin-top: 0;
-  margin-bottom: 0.5em;
-}
-
-/* "Part 1", "Part 2"... above each chapter heading */
-.part {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--focus);
-  margin: 96px auto 4px;
+p {
+  margin: 0 0 1em;
 }
 
 a {
@@ -81,313 +65,58 @@ a:hover {
 }
 
 a:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--saffron);
   outline-offset: 2px;
 }
 
-/* Reading progress bar along the top of the screen */
+/* Small supporting text stays lighter, so it doesn't compete with the story */
+.byline,
+.chart-sub,
+.source,
+.chart-note,
+.term .tip,
+details.about p,
+footer {
+  font-weight: 400;
+}
+
+/* Text still to be written */
+.placeholder-text {
+  color: var(--ink-soft);
+}
+
+
+/* ---------- 3. Reading progress bar ---------- */
 .progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 4px;
-  width: 0;
-  background-color: var(--focus);
-  z-index: 20;
-}
-
-
-/* ---------- 3. Header ---------- */
-header {
-  padding-top: 88px;
-}
-
-h1 {
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  letter-spacing: -0.015em;
-  margin: 0 0 20px;
-}
-
-/* header { #top line!! 
-  padding-bottom: 40px;
-  border-bottom: 1px solid var(--sea);
-} */
- 
-
-h1, h2, h3, p {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 600;
-  line-height: 1.15;
-  margin: 0 0 16px 0;
-  margin: 0 0 0 calc(50% - 50vw);       /* stretch to the window's left edge, like the bar */
-  padding: 1px clamp(20px, 4vw, 48px) 12px;
-  font-family: 'Fraunces', Georgia, serif;
-  color: var(--heading);
-  
-}
-
-
- 
-
-/* The one-paragraph summary under the headline */
-.standfirst {
-  font-size: 1.4rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
-  margin: 0 0 24px;
-}
-
-.byline {
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--rule);
-}
-
-
-/* ---------- 4. Charts ---------- */
-
-/* One chart: a takeaway title, the chart, and its source */
-.chart-block {
-  margin-top: 48px;
-  margin-bottom: 56px;
-}
-
-.chart-block h3 {
-  font-size: 1.35rem;
-  margin: 0 0 4px;
-}
-
-/* Says what the chart measures, under the title */
-.chart-sub {
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  margin: 0 0 16px;
-}
-
-/* The space the chart draws into: every chart gets the same height */
-.chart {
-  height: clamp(300px, 50vh, 440px);
-}
-
-.chart.tall {
-  height: clamp(380px, 65vh, 600px);
-}
-
-/* Vega adds its own class to the chart box; make sure it still fills the space */
-.chart.vega-embed {
-  display: block;
+  z-index: 40;
   width: 100%;
-}
-
-/* Source line under each chart */
-.source {
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  color: var(--ink-soft);
-  border-top: 1px solid var(--rule);
-  padding-top: 8px;
-  margin: 12px 0 0;
-}
-
-/* Shown in place of a chart that can't load */
-.chart-error {
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  color: var(--focus);
+  height: 4px;
+  background-color: var(--aegean);
+  transform-origin: left;
+  transform: scaleX(0);              /* the script stretches this as you scroll */
 }
 
 
-/* ---------- 5. Key number ---------- */
-
-/* A single striking figure, set into the text */
-.key-number {
-  margin-top: 40px;
-  margin-bottom: 40px;
-  border-left: 4px solid var(--focus);
-}
-
-.key-number p {
-  margin: 0;
-  padding-left: 20px;
-}
-
-.key-number .figure {
-  font-size: clamp(3rem, 8vw, 4.5rem);
-  font-weight: 600;
-  line-height: 1;
-  color: var(--focus);
-}
-
-.key-number .meaning {
-  font-size: 1.15rem;
-  margin-top: 8px;
-}
-
-
-/* ---------- 6. Scrolly section: the chart stays put while the story moves ---------- */
-
-.scrolly {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 48px;
-  margin-top: 48px;
-}
-
-/* Steps on the left, chart on the right (the chart comes first in the HTML for phones) */
-.steps {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-/* The pinned chart */
-.scrolly-chart {
-  grid-column: 2;
-  grid-row: 1;
-  position: sticky;
-  top: 12vh;
-  height: 76vh;
-  align-self: start;
-}
-
-/* All the scrolly charts sit in the same spot; the active one shows */
-.frame {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-
-.frame.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.frame h3 {
-  font-size: 1.25rem;
-  margin: 0 0 4px;
-}
-
-.frame .chart {
-  flex: 1;
-  height: auto;
-  min-height: 0;
-}
-
-/* The story steps, scrolling past the chart */
-.step {
-  min-height: 80vh;
-  display: flex;
-  align-items: center;
-}
-
-.step p {
-  margin: 0;
-  padding: 20px 24px;
-  background-color: var(--bg);
-  border-left: 4px solid var(--rule);
-  transition: border-color 0.3s ease;
-}
-
-/* The step you're reading */
-.step.active p {
-  border-left-color: var(--saffron);
-}
-
-.step:last-child {
-  margin-bottom: 20vh;
-}
-
-
-/* ---------- 7. Notes & footer ---------- */
-
-/* "About this data" drop-down */
-details {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: 16px 24px;
-  margin-top: 64px;
-}
-
-summary {
-  font-weight: 600;
-  cursor: pointer;
-}
-
-details p {
-  color: var(--ink-soft);
-}
-
-footer {
-  font-family: var(--sans);
-  font-size: 0.85rem;
-  color: var(--ink-soft);
-  padding-top: 32px;
-  padding-bottom: 64px;
-}
-
-
-/* ---------- 8. Small screens ---------- */
-@media (max-width: 760px) {
-  body {
-    font-size: 1.1rem;
-  }
-
-  /* The scrolly chart pins to the top half; steps scroll over it */
-  .scrolly {
-    display: block;
-  }
-
-  .scrolly-chart {
-    top: 8px;
-    height: 50vh;
-    z-index: 1;
-  }
-
-  .step {
-    position: relative;
-    z-index: 2;
-    min-height: 70vh;
-    align-items: flex-end;
-  }
-
-  .step p {
-    border: 1px solid var(--rule);
-    border-left-width: 4px;
-  }
-}
-
-/* People who turn off animations get instant changes */
-@media (prefers-reduced-motion: reduce) {
-  .frame,
-  .step p {
-    transition: none;
-  }
-}
-
-/* Back button */
+/* ---------- 4. Home button: sits at the top and scrolls away ---------- */
 .back-link {
-  position: fixed;
+  position: absolute;
   top: 20px;
   left: 20px;
-  z-index: 10;
+  z-index: 30;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 18px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--text);
+  color: var(--ink);
   text-decoration: none;
-  background-color: var(--background);
+  background-color: var(--bg);
   border: 1px solid var(--sea);
   border-radius: 999px;
   transition: background-color 0.2s;
@@ -395,15 +124,398 @@ footer {
 
 .back-link:hover {
   background-color: var(--sea);
+  color: var(--ink);
+}
+
+
+/* ---------- 5. Header ---------- */
+header {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 104px 24px 0;
+  text-align: center;
 }
 
 .site-title {
-  /* box-sizing: border-box; */
-  width: 100vw;
-  margin: 0 0 0 calc(50% - 50vw);       /* stretch to the window's left edge, like the bar */
-  padding: 1px clamp(20px, 4vw, 48px) 12px;
-  font-family: 'Fraunces', Georgia, serif;
+  margin: 0 0 20px;
+  font-size: clamp(1.8rem, 8.5vw, 4.8rem);
+  letter-spacing: -0.015em;
+  white-space: nowrap;               /* keeps "Every drop counts" on one line */
+}
+
+.title-scope {
+  display: block;
+  margin-top: 14px;
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+  letter-spacing: 0;
+  line-height: 1.25;
+  white-space: normal;
+  color: var(--aegean);
+}
+
+.standfirst {
+  max-width: 600px;
+  margin: 0 auto 24px;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.byline {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+/* Opening paragraph under the header */
+.intro {
+  max-width: 620px;
+  margin: 48px auto 24px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+
+/* ---------- 6. Sections ---------- */
+.band {
+  padding: 36px 0 40px;          /* space between sections */
+}
+
+/* Everything in a section sits in the centred column */
+.band > * {
+  max-width: var(--text-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.band > .chart-feature,
+.band > .chart-pair {
+  max-width: var(--column);
+  margin-top: 28px;
+}
+
+/* Section heading, centred */
+.band > h2 {
+  margin: 0 auto 0.5em;
+  font-size: 2.3rem;
+  text-align: center;
+}
+
+/* Paragraph introducing a section: centred under its heading.
+   For a long paragraph, remove "section-intro" from its class to left-align it. */
+.section-intro {
+  max-width: 620px;
+  text-align: center;
+}
+
+
+/* ---------- 8. Explained terms: hover or tap for a definition ---------- */
+.term {
+  position: relative;
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-decoration: underline dotted var(--aegean);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.term .tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 25;
+  width: max-content;
+  max-width: 280px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background-color: var(--ink);
+  color: var(--bg);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: left;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.term .tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.term:hover .tip,
+.term:focus-visible .tip,
+.term.open .tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ---------- 9. Charts: centred in the column ---------- */
+.chart-card {
+  min-width: 0;
+}
+
+.chart-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.chart-sub {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* Description: centred between the chart title and the chart, with a short gold line above */
+.chart-note {
+  max-width: 620px;
+  margin: 0 auto 22px;
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.chart-note::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 0 auto 10px;
+  border-radius: 2px;
+  background-color: var(--saffron);
+}
+
+/* The space a chart draws into: the chart, and any menu or slider under it, stack in the centre */
+.chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  min-height: clamp(280px, 45vh, 400px);
+}
+
+/* Vega-Embed adds its own style (display: inline-block) to the chart box, which pushes
+   charts to the left. This more specific rule wins, so charts stay centred and full width. */
+figure.chart.vega-embed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-right: 0;
+}
+
+/* Charts shrink to fit their card: a chart drawn wider than its card is scaled down
+   (keeping its shape) instead of spilling out. Most useful for side-by-side pairs. */
+.chart-card .chart svg,
+.chart-card .chart canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* A wide pair: breaks out of the column so each chart gets about 650px on a large screen */
+.band > .chart-pair.wide {
+  max-width: 1400px;
+}
+
+/* A description inside one card of a pair */
+.pair-grid .chart-note {
+  margin-bottom: 16px;
+}
+
+/* Wide pairs only sit side by side when there's room; below that, they stack */
+@media (max-width: 1100px) {
+  .chart-pair.wide .pair-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Side-by-side cards share the row equally and never grow wider than their half.
+   Each card is a column, so a shorter chart is centred in its space and both
+   source lines line up along the bottom. */
+.pair-grid {
+  align-items: stretch;
+}
+
+.pair-grid > .chart-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pair-grid .chart {
+  flex: 1;
+  justify-content: center;
+}
+
+.pair-grid figure.chart.vega-embed {
+  justify-content: center;
+}
+
+/* Vega-Lite's dropdown menus and sliders: centred under the chart, in the page font */
+.chart .vega-bindings {
+  margin-top: 12px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.chart .vega-bind-name {
+  margin-right: 6px;
   font-weight: 600;
-  line-height: 1.1;
-  color: var(--heading);
+}
+
+.chart .vega-bindings select,
+.chart .vega-bindings input {
+  font-family: var(--font);
+  font-size: 0.95rem;
+}
+
+/* Sliders: slimmer, and in the page's dark blue instead of the browser's bright blue */
+.chart .vega-bindings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart .vega-bindings input[type="range"] {
+  width: 200px;
+  accent-color: var(--aegean);
+}
+
+.chart .vega-bindings select {
+  width: auto;                       /* only as wide as the longest company name */
+  max-width: 340px;
+  padding: 4px 8px;
+  border: 1px solid var(--sea);
+  border-radius: 6px;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.chart-feature .chart {
+  min-height: clamp(340px, 55vh, 520px);
+}
+
+.source {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  text-align: center;
+  border-top: 1px solid var(--rule);
+}
+
+/* Two charts side by side, same size */
+.pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* Box shown where a chart isn't ready yet */
+.chart-placeholder {
+  width: 100%;
+  min-height: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-align: center;
+  border: 1.5px dashed var(--rule);
+  border-radius: 6px;
+}
+
+/* Shown if a chart fails to load */
+.chart-error {
+  font-size: 0.9rem;
+  color: var(--focus);
+}
+
+
+/* ---------- 10. "About this data" and footer ---------- */
+details.about {
+  margin-top: 64px;
+  padding: 16px 24px;
+  font-size: 0.95rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+details.about summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details.about p {
+  margin-top: 12px;
+  color: var(--ink-soft);
+}
+
+footer {
+  max-width: var(--text-width);
+  margin: 0 auto;
+  padding: 16px 24px 64px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+
+/* ---------- 11. Small screens: everything stacks into one column ---------- */
+@media (max-width: 760px) {
+  body {
+    font-size: 1.15rem;
+  }
+
+  .band > h2 {
+    font-size: 1.9rem;
+  }
+
+  .pair-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* On phones, a chart wider than the screen can be scrolled sideways */
+  .chart {
+    align-items: flex-start;
+    overflow-x: auto;
+  }
+}
+
+
+/* ---------- 12. People who turn off animations get instant changes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .term .tip,
+  .back-link {
+    transition: none;
+  }
 }
