@@ -1,0 +1,248 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "transparent",
+  "title": {
+    "text": "Burst repairs increase at 13 of 17 water companies",
+    "subtitle": [
+      "% change in number of repairs to burst mains per 1,000 km, 2019-20 to 2025-26 (single-year figures).",
+      "Includes both proactive and reactive repairs to burst mains from which water is lost."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "color": "#1B2A30",
+    "subtitleColor": "#4D5E63",
+    "offset": 14,
+    "font": "Georgia, 'Times New Roman', serif",
+    "subtitleFont": "Georgia, 'Times New Roman', serif"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_bursts/quadrant_leakage_bursts.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "burst_actual_2019_20": "number",
+        "burst_actual_2025_26": "number",
+        "burst_change_pct": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "replace(replace(datum.company, ' (South West region)', ''), ' (Bristol region)', ' (Bristol)')",
+      "as": "display_name"
+    },
+    {
+      "calculate": "datum.burst_change_pct >= 0 ? 'Increase' : 'Decrease'",
+      "as": "direction"
+    },
+    {
+      "calculate": "(datum.burst_change_pct > 0 ? '+' : '') + format(datum.burst_change_pct, '.0f') + '%'",
+      "as": "change_label"
+    }
+  ],
+  "width": 520,
+  "height": {
+    "step": 26
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.65
+        },
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_change_pct",
+          "type": "quantitative",
+          "title": "Change since 2019-20",
+          "scale": {
+            "domain": [
+              -30,
+              70
+            ]
+          },
+          "axis": {
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'",
+            "tickCount": 10
+          }
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Increase",
+              "Decrease"
+            ],
+            "range": [
+              "#B8321F",
+              "#1E4D6B"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
+          },
+          {
+            "field": "burst_actual_2019_20",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2019-20 rate"
+          },
+          {
+            "field": "burst_actual_2025_26",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2025-26 rate"
+          },
+          {
+            "field": "change_label",
+            "title": "Change"
+          }
+        ],
+        "y": {
+          "field": "display_name",
+          "type": "nominal",
+          "sort": {
+            "field": "burst_change_pct",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "labelColor": "#1B2A30",
+            "labelFontSize": 12,
+            "labelPadding": 8,
+            "labelLimit": 240
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.burst_change_pct >= 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11,
+        "baseline": "middle",
+        "color": "#B8321F"
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_change_pct",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change_label"
+        },
+        "y": {
+          "field": "display_name",
+          "type": "nominal",
+          "sort": {
+            "field": "burst_change_pct",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "labelColor": "#1B2A30",
+            "labelFontSize": 12,
+            "labelPadding": 8,
+            "labelLimit": 240
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.burst_change_pct < 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -5,
+        "fontSize": 11,
+        "baseline": "middle",
+        "color": "#1E4D6B"
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_change_pct",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change_label"
+        },
+        "y": {
+          "field": "display_name",
+          "type": "nominal",
+          "sort": {
+            "field": "burst_change_pct",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "labelColor": "#1B2A30",
+            "labelFontSize": 12,
+            "labelPadding": 8,
+            "labelLimit": 240
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#1B2A30",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "datum": 0
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, 'Times New Roman', serif",
+    "axis": {
+      "labelColor": "#4D5E63",
+      "labelFontSize": 11,
+      "titleColor": "#4D5E63",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12,
+      "domain": false,
+      "ticks": false
+    },
+    "axisX": {
+      "grid": true,
+      "gridColor": "#CBD8D7"
+    },
+    "axisY": {
+      "grid": false
+    }
+  }
+}
