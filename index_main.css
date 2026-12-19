@@ -1,0 +1,322 @@
+/* =========================================================
+   Sophie Sfeir: home page styles
+   ========================================================= */
+
+/* ---------- 1. Colours and font ---------- */
+:root {
+  --background: #E6F3F2;   /* limestone */
+  --surface:    #FBF7F0;   /* cards */
+  --text:       #2A211C;   /* brown espresso */
+  --heading:    #2A211C;   /* charred espresso */
+  --soft:       #5E5249;   /* smaller, quieter text */
+  --rule:       #CFDCDB;   /* thin dividing lines */
+  --accent:     #B8321F;   /* paprika red: links, highlights */
+  --accent-2:   #E3A23B;   /* saffron: hover states, small touches */
+  --earth:      #C96A4A;   /* terracotta: labels, secondary details */
+  --green:      #6B7A3C;   /* olive grove */
+  --blue:       #1E4D6B;   /* Aegean blue: use rarely */
+  --sea:        #8EC9CC;   /* light sea blue */
+
+  /* The background shifts between these as you scroll */
+  --tint-featured: #DFEFEE;   /* a touch more sea */
+  --tint-more:     #EDF1EA;   /* a touch warmer */
+
+  --font: Georgia, 'Times New Roman', serif;
+}
+
+
+/* ---------- 2. Page and text ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  transition: background-color 1.6s ease;   /* the gentle shift between tints */
+}
+
+body.tint-featured { background-color: var(--tint-featured); }
+body.tint-more     { background-color: var(--tint-more); }
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.1;
+  color: var(--heading);
+}
+
+p {
+  margin: 0 0 0.8em;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+/* The centred column everything sits in */
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Small headings above each section ("Featured", "More projects") */
+.section-title {
+  margin-bottom: 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+
+/* ---------- 3. Introduction ---------- */
+.opening {
+  max-width: 720px;
+  padding: 110px 0 30px;
+}
+
+.opening h1 {
+  font-size: clamp(3.2rem, 10vw, 6.4rem);
+  letter-spacing: -0.025em;
+}
+
+.opening .role {
+  margin: 14px 0 26px;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--blue);
+}
+
+.opening .about {
+  font-size: 1.22rem;
+}
+
+
+/* ---------- 4. Featured: a clean list of projects ---------- */
+.featured {
+  padding: 40px 0 70px;
+}
+
+.feature-list {
+  border-bottom: 1px solid var(--rule);
+}
+
+.feature {
+  position: relative;                /* so the accent line can sit along its left edge */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px 0 30px 26px;         /* the extra 26px on the left leaves room for the line */
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* The accent line: a coloured line down the left of each project, thicker on hover */
+.feature::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30px;
+  bottom: 30px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--line-colour, var(--sea));
+  transition: width 0.3s ease;
+}
+
+.feature:hover::before {
+  width: 8px;
+}
+
+/* Line colours: add one of these classes to a project in the HTML */
+.line-sea        { --line-colour: var(--sea); }
+.line-terracotta { --line-colour: var(--earth); }
+.line-paprika    { --line-colour: var(--accent); }
+.line-olive      { --line-colour: var(--green); }
+.line-saffron    { --line-colour: var(--accent-2); }
+.line-aegean     { --line-colour: var(--blue); }
+
+.feature-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--earth);
+}
+
+.feature-title {
+  font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--heading);
+  transition: color 0.25s;
+}
+
+.feature-desc {
+  max-width: 40em;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.feature-meta {
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.feature-link {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent);
+  transition: color 0.25s;
+}
+
+.feature:hover .feature-title { color: var(--accent); }
+.feature:hover .feature-link  { color: var(--accent-2); }
+
+
+/* ---------- 5. More projects: two cards with soft colour washes ---------- */
+.more {
+  padding: 10px 0 90px;
+}
+
+.more .intro {
+  margin-bottom: 22px;
+  color: var(--soft);
+}
+
+.more-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  display: block;
+  padding: 14px 14px 20px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 22px 44px -30px rgba(42, 33, 28, 0.55);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-0.5deg);
+}
+
+.card-art {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
+  border-radius: 16px;
+}
+
+/* The two washes: blurred pools of colour from the palette */
+.art-warm {
+  background:
+    radial-gradient(70% 70% at 30% 30%, var(--accent-2), transparent 70%),
+    radial-gradient(60% 60% at 80% 85%, var(--earth), transparent 70%),
+    #F4ECDC;
+}
+
+.art-cool {
+  background:
+    radial-gradient(70% 70% at 70% 30%, var(--sea), transparent 70%),
+    radial-gradient(60% 60% at 20% 85%, var(--green), transparent 70%),
+    #F4ECDC;
+}
+
+.card-tag {
+  display: inline-block;
+  margin: 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--earth);
+}
+
+.card h3 {
+  margin: 6px 4px;
+  font-size: 1.4rem;
+}
+
+.card p {
+  margin: 0 4px;
+  font-size: 0.98rem;
+  color: var(--soft);
+}
+
+
+/* ---------- 6. Footer ---------- */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px 28px 60px;
+  border-top: 1px solid var(--rule);
+}
+
+.footer-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.footer-links {
+  display: flex;
+  gap: 22px;
+}
+
+.footer-links a {
+  font-weight: 700;
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.footer-links a:hover {
+  color: var(--accent-2);
+}
+
+
+/* ---------- 7. Small screens ---------- */
+@media (max-width: 640px) {
+  .opening {
+    padding-top: 70px;
+  }
+
+  .more-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- 8. People who turn off animations get instant changes ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .card,
+  .feature-title,
+  .feature-link,
+  .feature::before {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

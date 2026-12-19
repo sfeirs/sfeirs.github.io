@@ -1,187 +1,109 @@
-<!-- This HTML file provides a simple example of a portfolio page. It contains a header, a few sections, and a few charts. -->
-<!-- It works with the three css files in this folder: example1.css, example2.css and example3.css. -->
-<!-- The HTML file defines the structure of the page, and the CSS files define how it looks. -->
-<!-- The CSS examples are all designed to work with this page. Try swapping them out on line 29 and see what happens. -->
-
-<!-- Take a look around and make your own copy to adapt for your own use. -->
-
-<!-- This is a comment -->
-<!-- Comments are not displayed in the browser -->
-<!-- They can be used to leave notes in the code -->
-
 <!DOCTYPE html>
-<html> 
-    <!-- HTML is heirarchial: tags like this define elements on the page. 
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sophie Sfeir</title>
 
-<head>    
-    <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
-
-    <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined-->
-    <!-- Try swapping example1.css to another, and take a look at example1.css to see if you understand it-->
-    <link rel="stylesheet" type="text/css" href="Example3.css">
-    <title>My Portfolio</title> <!-- The title displayed in the browser tab, not on the page itself -->
-
-    <!-- This is a link to the vega-lite which we're using to make graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
-
-
-    
+  <!-- Page styles -->
+  <link rel="stylesheet" href="index_main.css">
 </head>
 
-<body> 
-
-    <nav class="site-bar">
-    <a class="site-bar-name" href="index.html">Sophie Sfeir</a>
-
-    <div class="site-bar-links">
-        <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank">LinkedIn</a>
-        <a href="https://www.github.com/YOUR_GITHUB" target="_blank">GitHub</a>
-        <a href="website.html">Portfolio</a>
-        <a href="project.html">Project</a>
-        <a href="renamed_page.html">Papers</a>
-    </div>
-    </nav>
-    
- <!-- The body tag contains the elements that visitors to our page will see. -->
-<!--    
-    <p style="margin-top: 0px; color: rgb(0, 21, 139)">
-        we're setting the margin to 0px so the header and authour name are close together -->
-        <!-- <a href="LinkedIn">LinkedIn</a> | <a href="https://www.github.com/YOUR_GITHUB">GitHub</a> |  <a href="website.html" target="_blank">Portfolio</a> |  <a href="renamed_page.html" target="_blank">Project</a>
-    </p> -->
-    <section id="about">
-        <p class="label"></p>
-        <h2>About Me!</h2>
-        <p>
-            [paragraph about me]
-        </p>
-       
- 
-        <!-- Quick facts. Change or remove any of these -->
-        <div class="facts">
-            <div>
-                <p class="fact-title">Education</p>
-                <p>[university]</p>
-            </div>
-            <div>
-                <p class="fact-title">Skills</p>
-                <p>Vega-Lite, HTML, CSS</p>
-            </div>
-            <div>
-                <p class="fact-title">Interests</p>
-                <p>public policy</p>
-            </div>
-        </div>
-    </section>
- 
-
-    <h3 class="small"> <!-- We have added a class to the header called "small" which we can use to style it in the CSS -->
-        This page acts as your portfolio of charts. You can use it as a good starting point to display your work but make sure to customise it to make it your own, or even start from scratch.  
-    </h3>
-
-
 <body>
- 
- 
-   
 
-    <!-- We're organising the page into sections, with each section containing a chart, title and a description -->
-    <!-- <section>
-        <div class="chart-description">
-            <h2>Section 1: Adding basic charts</h2>
-            <p> This is a paragraph, it's the main way to display text on a web page -->
-                <!-- We've organised the page into sections, with each section containing a chart, title and a description. Here, we can describe the chart and give some context.
-                As a first example, we're using a basic chart from our repo. -->
-            <!-- </p>
+  <main>
+    <div class="wrap">
+
+      <!-- ============ INTRODUCTION ============ -->
+      <!-- data-tint="" means this section uses the starting background colour -->
+      <section class="opening" data-tint="">
+        <h1>Sophie Sfeir</h1>
+        <p class="role">[Public Policy · Data Science ]</p>
+        <p class="about">about me</p>
+      </section>
+
+
+      <!-- ============ FEATURED ============ -->
+      <section class="featured" data-tint="tint-featured">
+        <h2 class="section-title">Featured Work</h2>
+
+        <div class="feature-list">
+
+          <a class="feature" href="project.html">
+            <span class="feature-tag">PP434 Project</span>
+            <span class="feature-title">Every Drop Counts</span>
+            <span class="feature-desc">Diving into Water Infrastructure in England and Wales</span>
+            <span class="feature-meta">2026</span>
+            <span class="feature-link">Read the story →</span>
+          </a>
+
+           <a class="feature line-terracotta" href="website.html">
+            <span class="feature-tag">PP434 Portfolio</span>
+            <span class="feature-title">Portfolio Tasks</span>
+            <span class="feature-desc">A collection of charts and visualizations from assigned tasks</span>
+            <span class="feature-meta">2026</span>
+            <span class="feature-link">View the charts →</span>
+          </a>
+
         </div>
-        <figure id="Location1"></figure> we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-        
+      </section>
 
 
-        <!-- <section>
-        <div class="chart-description">
-            <h2>Adding Charts:</h2>
-            <p> This is a paragraph, it's the main way to display text on a web page -->
-                <!-- Adding first chart. -->
-            <!-- </p>
+      <!-- ============ MORE PROJECTS ============ -->
+      <section class="more" data-tint="tint-more">
+        <h2 class="section-title">More projects</h2>
+        <p class="intro">[A line about what’s coming next.]</p>
+
+        <div class="more-grid">
+
+          <!-- When a project is ready, change href="#" to its page, and update the text -->
+          <a class="card" href="#">
+            <div class="card-art art-warm"></div>
+            <span class="card-tag">Coming soon</span>
+            <h3></h3>
+            <p></p>
+          </a>
+
+          <a class="card" href="#">
+            <div class="card-art art-cool"></div>
+            <span class="card-tag">Coming soon</span>
+            <h3></h3>
+            <p></p>
+          </a>
+
         </div>
-        <figure id="Location2"></figure> we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    <!-- </section> -->
+      </section>
 
-    <!-- <section>
-        <div class="chart-description">
-            <h2>Another Chart:</h2>
-            <p> This is a paragraph, it's the main way to display text on a web page -->
-                <!-- Adding second chart. -->
-            <!-- </p>
-        </div>
-        <figure id="Location3"></figure> we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    <!-- </section> -->
-
-    <!-- <section>
-        <div class="chart-description">
-            <h2>Section 4: Adding my own charts</h2>
-            <p> This is a paragraph, it's the main way to display text on a web page -->
-                <!-- Adding my own chart 1: -->
-            <!-- </p>
-        </div>
-        <figure id="Location4"></figure> we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-    <!-- </section>  -->
+    </div>
+  </main>
 
 
-    <!-- <section>
-        <div class="chart-description">
-            <h2>Section 5: Adding my own charts</h2> -->
-            <!-- <p> This is a paragraph, it's the main way to display text on a web page -->
-                <!-- Adding my own chart 2:
-            </p>
-        </div>
-        <figure id="Location5"></figure> we give it an id so we can put a vega-lite graph here with VegaEmbed
-    </section> -->
-
-    <!-- Do you want to add more sections? -->
-        <!-- Try copying pasting the section above -->
-        <!-- You'll need to change the id of the figure "<figure id="Location3"... -->
-        <!-- ... and add a new variable for the graph spec in the script at the bottom of the page -->
+  <!-- ============ FOOTER ============ -->
+  <!-- Replace the two web addresses with your own profiles -->
+  <footer>
+    <span class="footer-name">Sophie Sfeir</span>
+    <span class="footer-links">
+      <a href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.github.com/YOUR_GITHUB" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
 
 
-    <!-- This is a script, it's a way to run JavaScript code on the page -->
-    <!-- <script> 
-        // This is a comment in JavaScript - it's a different language to HTML and CSS
+  <script>
+    // ---------- Background tint: changes gently as each section reaches the middle of the screen ----------
+    const tints = ["tint-featured", "tint-more"];
 
-        // let figure_1_spec = "https://raw.githubusercontent.com/EconomicsObservatory/courses/main/2/s2_chart2.json"; // We're storing the URL of the graph we want to display in a variable
-        //                                                                                                             // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
+    const watcher = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        document.body.classList.remove(...tints);
+        const tint = entry.target.dataset.tint;
+        if (tint) document.body.classList.add(tint);
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });   // "the middle of the screen"
 
-        // vegaEmbed('#Location1', figure_1_spec) // We're using the vegaEmbed function to put a graph in the element with id figure_1
-
-        
-        // Do you want to add more graphs?
-        // try defining a new variable for figure_3_spec, adding VegaEmbed for Location3, and adding a new section in the HTML
-        // e.g. 
-        // let figure_2_spec = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartLine2.json";
-        // vegaEmbed('#Location2', figure_2_spec)
-
-        // let figure_3_spec = "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartBar4.json";
-        // vegaEmbed('#Location3', figure_3_spec)
-
-        // let figure_4_spec = "chart2.json";
-        // vegaEmbed('#Location4', figure_4_spec)
-
-        // let figure_5_spec = "brazilgdp.json";
-        // vegaEmbed("#Location5", figure_5_spec)
-
-
-
-        
-    </script> -->
+    document.querySelectorAll("[data-tint]").forEach(section => watcher.observe(section));
+  </script>
 
 </body>
-    
 </html>
