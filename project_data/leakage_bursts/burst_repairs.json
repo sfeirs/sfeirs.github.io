@@ -2,10 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "background": "transparent",
   "title": {
-    "text": "Burst repairs increase at 13 of 17 water companies",
+    "text": "Repairs to burst mains increased in 13 of 17 water companies",
     "subtitle": [
-      "% change in number of repairs to burst mains per 1,000 km, 2019-20 to 2025-26 (single-year figures).",
-      "Includes both proactive and reactive repairs to burst mains from which water is lost."
+      "Repairs to burst mains per 1,000 km: 2019-20 (hollow) and 2025-26 (filled). Values sorted by 2025-26 rate.",
+      "Labels show the percentage change since 2019-20. Ofwat reporting includes proactive and reactive repairs."
     ],
     "anchor": "start",
     "fontSize": 18,
@@ -30,45 +30,61 @@
   "transform": [
     {
       "calculate": "replace(replace(datum.company, ' (South West region)', ''), ' (Bristol region)', ' (Bristol)')",
-      "as": "display_name"
+      "as": "short_name"
     },
     {
-      "calculate": "datum.burst_change_pct >= 0 ? 'Increase' : 'Decrease'",
+      "calculate": "datum.burst_actual_2025_26 >= datum.burst_actual_2019_20 ? 'Increase' : 'Decrease'",
       "as": "direction"
     },
     {
       "calculate": "(datum.burst_change_pct > 0 ? '+' : '') + format(datum.burst_change_pct, '.0f') + '%'",
       "as": "change_label"
+    },
+    {
+      "calculate": "max(datum.burst_actual_2019_20, datum.burst_actual_2025_26)",
+      "as": "right_end"
     }
   ],
-  "width": 520,
+  "width": 600,
   "height": {
     "step": 26
+  },
+  "encoding": {
+    "y": {
+      "field": "short_name",
+      "type": "nominal",
+      "sort": {
+        "field": "burst_actual_2025_26",
+        "op": "max",
+        "order": "descending"
+      },
+      "axis": {
+        "title": null,
+        "labelColor": "#1B2A30",
+        "labelFontSize": 12,
+        "labelPadding": 8,
+        "labelLimit": 240
+      }
+    }
   },
   "layer": [
     {
       "mark": {
-        "type": "bar",
-        "height": {
-          "band": 0.65
-        },
-        "cornerRadiusEnd": 2
+        "type": "rule",
+        "strokeWidth": 2.5,
+        "opacity": 0.55
       },
       "encoding": {
         "x": {
-          "field": "burst_change_pct",
+          "field": "burst_actual_2019_20",
           "type": "quantitative",
-          "title": "Change since 2019-20",
+          "title": "Repairs to burst mains per 1,000 km",
           "scale": {
-            "domain": [
-              -30,
-              70
-            ]
-          },
-          "axis": {
-            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'",
-            "tickCount": 10
+            "zero": true
           }
+        },
+        "x2": {
+          "field": "burst_actual_2025_26"
         },
         "color": {
           "field": "direction",
@@ -83,7 +99,17 @@
               "#1E4D6B"
             ]
           },
-          "legend": null
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "direction": "horizontal",
+            "labelColor": "#4D5E63",
+            "labelFontSize": 12,
+            "labelLimit": 320,
+            "labelExpr": "datum.label === 'Increase' ? 'Repairs increased by 2025-26' : 'Repairs decreased by 2025-26'",
+            "symbolType": "circle",
+            "symbolOpacity": 1
+          }
         },
         "tooltip": [
           {
@@ -94,131 +120,231 @@
             "field": "burst_actual_2019_20",
             "type": "quantitative",
             "format": ".1f",
-            "title": "2019-20 rate"
+            "title": "2019-20"
           },
           {
             "field": "burst_actual_2025_26",
             "type": "quantitative",
             "format": ".1f",
-            "title": "2025-26 rate"
+            "title": "2025-26"
           },
           {
             "field": "change_label",
             "title": "Change"
           }
-        ],
-        "y": {
-          "field": "display_name",
-          "type": "nominal",
-          "sort": {
-            "field": "burst_change_pct",
-            "op": "max",
-            "order": "descending"
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 90,
+        "fill": "#FFFFFF",
+        "stroke": "#4D5E63",
+        "strokeWidth": 1.8,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_actual_2019_20",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
           },
-          "axis": {
-            "title": null,
-            "labelColor": "#1B2A30",
-            "labelFontSize": 12,
-            "labelPadding": 8,
-            "labelLimit": 240
+          {
+            "field": "burst_actual_2019_20",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2019-20"
+          },
+          {
+            "field": "burst_actual_2025_26",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2025-26"
+          },
+          {
+            "field": "change_label",
+            "title": "Change"
           }
-        }
+        ]
       }
     },
     {
       "transform": [
         {
-          "filter": "datum.burst_change_pct >= 0"
+          "filter": "datum.direction === 'Increase' && abs(datum.burst_actual_2025_26 - datum.burst_actual_2019_20) >= 8"
         }
       ],
+      "mark": {
+        "type": "point",
+        "shape": "triangle-right",
+        "filled": true,
+        "size": 55,
+        "opacity": 1,
+        "color": "#B8321F",
+        "xOffset": -13
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_actual_2025_26",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
+          },
+          {
+            "field": "burst_actual_2019_20",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2019-20"
+          },
+          {
+            "field": "burst_actual_2025_26",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2025-26"
+          },
+          {
+            "field": "change_label",
+            "title": "Change"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.direction === 'Decrease' && abs(datum.burst_actual_2025_26 - datum.burst_actual_2019_20) >= 8"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "shape": "triangle-left",
+        "filled": true,
+        "size": 55,
+        "opacity": 1,
+        "color": "#1E4D6B",
+        "xOffset": 13
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_actual_2025_26",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
+          },
+          {
+            "field": "burst_actual_2019_20",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2019-20"
+          },
+          {
+            "field": "burst_actual_2025_26",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2025-26"
+          },
+          {
+            "field": "change_label",
+            "title": "Change"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 110,
+        "opacity": 1,
+        "stroke": "#1B2A30",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "x": {
+          "field": "burst_actual_2025_26",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Increase",
+              "Decrease"
+            ],
+            "range": [
+              "#B8321F",
+              "#1E4D6B"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "direction": "horizontal",
+            "labelColor": "#4D5E63",
+            "labelFontSize": 12,
+            "labelLimit": 320,
+            "labelExpr": "datum.label === 'Increase' ? 'Rose by 2025-26' : 'Fell by 2025-26'",
+            "symbolType": "circle",
+            "symbolOpacity": 1
+          }
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
+          },
+          {
+            "field": "burst_actual_2019_20",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2019-20"
+          },
+          {
+            "field": "burst_actual_2025_26",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "2025-26"
+          },
+          {
+            "field": "change_label",
+            "title": "Change"
+          }
+        ]
+      }
+    },
+    {
       "mark": {
         "type": "text",
         "align": "left",
-        "dx": 5,
+        "dx": 10,
         "fontSize": 11,
-        "baseline": "middle",
-        "color": "#B8321F"
+        "baseline": "middle"
       },
       "encoding": {
         "x": {
-          "field": "burst_change_pct",
+          "field": "right_end",
           "type": "quantitative"
         },
         "text": {
           "field": "change_label"
         },
-        "y": {
-          "field": "display_name",
-          "type": "nominal",
-          "sort": {
-            "field": "burst_change_pct",
-            "op": "max",
-            "order": "descending"
+        "color": {
+          "condition": {
+            "test": "datum.direction === 'Increase'",
+            "value": "#B8321F"
           },
-          "axis": {
-            "title": null,
-            "labelColor": "#1B2A30",
-            "labelFontSize": 12,
-            "labelPadding": 8,
-            "labelLimit": 240
-          }
-        }
-      }
-    },
-    {
-      "transform": [
-        {
-          "filter": "datum.burst_change_pct < 0"
-        }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "right",
-        "dx": -5,
-        "fontSize": 11,
-        "baseline": "middle",
-        "color": "#1E4D6B"
-      },
-      "encoding": {
-        "x": {
-          "field": "burst_change_pct",
-          "type": "quantitative"
-        },
-        "text": {
-          "field": "change_label"
-        },
-        "y": {
-          "field": "display_name",
-          "type": "nominal",
-          "sort": {
-            "field": "burst_change_pct",
-            "op": "max",
-            "order": "descending"
-          },
-          "axis": {
-            "title": null,
-            "labelColor": "#1B2A30",
-            "labelFontSize": 12,
-            "labelPadding": 8,
-            "labelLimit": 240
-          }
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {}
-        ]
-      },
-      "mark": {
-        "type": "rule",
-        "color": "#1B2A30",
-        "strokeWidth": 1
-      },
-      "encoding": {
-        "x": {
-          "datum": 0
+          "value": "#1E4D6B"
         }
       }
     }
@@ -239,10 +365,14 @@
     },
     "axisX": {
       "grid": true,
-      "gridColor": "#CBD8D7"
+      "gridColor": "#CBD8D7",
+      "gridOpacity": 0.9
     },
     "axisY": {
       "grid": false
+    },
+    "legend": {
+      "labelFont": "Georgia, 'Times New Roman', serif"
     }
   }
 }
