@@ -80,7 +80,7 @@
         "tooltip": [
           {"field": "company_label", "type": "nominal", "title": "Company"},
           {"field": "year_label", "type": "nominal", "title": "Year"},
-          {"field": "leak_per_km_1dp", "type": "quantitative", "format": ".1f", "title": "Leakage per km of mains (m³/day)"},
+          {"field": "leak_per_km_1dp", "type": "quantitative", "format": ".1f", "title": "Leakage per km (m³/day)"},
           {"field": "leakage", "type": "quantitative", "format": ".1f", "title": "Total leakage (Ml/d)"}
         ]
       }
