@@ -1,0 +1,433 @@
+FID,AreaServed,ID,COMPANY,Acronym,CoType,AreaType,WARNINGS,Shape__Area,Shape__Length
+1,Hafren Dyfrdwy,8,Hafren Dyfrdwy,HDD,regional water and sewerage company,Whole water supply area, ,2854802701,521082.5912
+2,Severn Trent,15,Severn Trent Water,SVE,regional water and sewerage company,Part of water supply area, ,17507096743,1803302.747
+3,Wessex,35,Wessex Water,WSX,regional water and sewerage company,Whole water supply area, ,7345820239,1110354.415
+4,Medway,27,Southern Water,SRN,regional water and sewerage company,Part of water supply area, ,451947707,568880.1249
+5,Bristol,6,South West Water,SWB,regional water only company,Whole water supply area, ,2391188450,438539.7182
+6,Guildford,31,Thames Water,TMS,regional water and sewerage company,Part of water supply area, ,371429340.2,119249.9757
+7,Suffolk,11,Northumbrian Water,NES,regional water and sewerage company,Part of water supply area, ,1345943150,360560.1429
+8,Tendring Hundred (Brett),2,Affinity Water,AFW,regional water only company,Part of water supply area, ,352091485.9,501691.3597
+9,Kent & Sussex,16,South East Water,SEW,regional water only company,Part of water supply area, ,4074776706,573294.428
+10,Folkestone (Dour),1,Affinity Water,AFW,regional water only company,Part of water supply area, ,412285590.6,184191.9126
+11,Hampshire,24,Southern Water,SRN,regional water and sewerage company,Part of water supply area, ,1717774946,436579.7765
+12,Cambridge,18,South Staffordshire Water,SSC,regional water only company,Part of water supply area, ,1172206251,303092.7452
+13,Isle of Wight,26,Southern Water,SRN,regional water and sewerage company,Part of water supply area, ,380213048.1,175666.8021
+14,Hastings,25,Southern Water,SRN,regional water and sewerage company,Part of water supply area, ,160988071.8,89965.78137
+15,Southern,17,South East Water,SEW,regional water only company,Part of water supply area, ,1487234324,289048.9407
+16,Yorkshire,36,Yorkshire Water,YKY,regional water and sewerage company,Whole water supply area, ,14311804739,898885.1864
+17,Portsmouth,13,Portsmouth Water,PRT,regional water only company,Whole water supply area, ,863694725.6,472814.0633
+18,Three Valleys,3,Affinity Water,AFW,regional water only company,Part of water supply area, ,3716141008,631082.1741
+19,Fawley,21,South West Water,SWB,regional water and sewerage company,Part of water supply area, ,10021823.99,91761.08419
+20,South West,23,South West Water,SWB,regional water and sewerage company,Part of water supply area, ,10301984693,1755577.568
+21,United Utilities,34,United Utilities,UUW,regional water and sewerage company,Whole water supply area, ,14094987708,2225608.511
+22,Thanet,29,Southern Water,SRN,regional water and sewerage company,Part of water supply area, ,342524376.9,149564.9205
+23,DÅµr Cymru,7,DÅµr Cymru,WSH,regional water and sewerage company,Whole water supply area, ,20139522182,2796532.712
+24,Isles of Scilly,22,South West Water,SWB,regional water and sewerage company,Part of water supply area, ,16354639.7,112412.8335
+25,Bournemouth,20,South West Water,SWB,regional water and sewerage company,Part of water supply area, ,1046470103,314084.3605
+26,Essex,9,Northumbrian Water,NES,regional water and sewerage company,Part of water supply area, ,1536164816,999245.9314
+27,Sussex,28,Southern Water,SRN,regional water and sewerage company,Part of water supply area, ,1298216783,348345.9124
+28,Veolia,209,Veolia Water Projects Ltd,VWS,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,27650405.18,26624.12017
+29,Anglian,4,Anglian Water,ANH,regional water and sewerage company,Part of water supply area, ,22593880929,3174416.153
+30,Hartlepool,5,Anglian Water,ANH,regional water and sewerage company,Part of water supply area, ,89409411.47,82365.30346
+31,Northumbria,10,Northumbrian Water,NES,regional water and sewerage company,Part of water supply area, ,8874970745,935460.8798
+32,South Staffordshire,19,South Staffordshire Water,SSC,regional water only company,Part of water supply area, ,1496916578,431088.9631
+33,Chester,14,Severn Trent Water,SVE,regional water and sewerage company,Part of water supply area, ,174976192.1,90149.33648
+34,SWOX plus,33,Thames Water,TMS,regional water and sewerage company,Part of water supply area, ,6209472326,757223.2816
+35,Sutton & East Surrey,30,SES Water,SES,regional water only company,Whole water supply area, ,837221564.7,198056.6868
+36,London,32,Thames Water,TMS,regional water and sewerage company,Part of water supply area, ,1421281924,372513.184
+37,"Croston Road (Phase 1 and 2), Leyland",263,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,179137.3321,2226.214976
+38,"Firbeck Colliery, Worksop",275,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,124741.5944,2069.713941
+39,Hatfield Lane,300,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,344367.0832,3414.895699
+40,"Newcomen Way (Phase 2), Telford",345,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,8278.750763,441.2455059
+41,"Rockferry, Woodhey",371,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,44303.57504,875.7266671
+42,"Sovereign Fold Road, Leigh",380,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,27264.39294,846.775634
+43,"Topcliffe Road, Sowerby",401,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,48599.34937,966.8199614
+44,Westwood Thanet Boundary Variation,417,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,3379.965401,235.7915367
+45,"Wheatley Hall Road, Doncaster",421,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,56816.78432,1085.630239
+46,"Yardley Road, Milton Keynes",433,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,354409.9233,2787.774038
+47,"CITU, Climate Innovation District Phase 2, Leeds",254,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,16083.90822,514.4314065
+48,Liverpool John Lennon Airport,323,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,2045011.346,9698.074027
+49,"Former Horwich Locomotive Works, Bolton",282,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,159923.5088,2219.260151
+50,"Appletree Farm, Cressing",215,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,52685.67204,1058.537193
+51,"Broad Oak Farm, Sturry",236,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,183465.6186,2771.15917
+52,"Cedars Park 3C, Stowmarket",249,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,27050.20137,758.2077367
+53,"Eastrea Road, Whittlesey",269,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,46909.28389,1034.039726
+54,"Foxby Lane, Gainsborough",284,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,192259.9832,2387.981221
+55,"Land at Camp Field, Havant",316,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,23003.47828,952.8694866
+56,"Land West of Bedford Road, Lower Stondon",321,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,30745.13749,724.2829515
+57,"Little Tufts, Ipswich",322,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,50545.24646,956.6717177
+58,"Manor Farm, Bedhampton",332,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,36340.92712,790.3985976
+59,"Merlins Point, Witham St Hughs",336,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,62153.39384,1142.868677
+60,"Newark Road, Peterborough",344,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,23150.29332,652.9483783
+61,"Nightingale Road, Derby",347,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,83530.61934,1339.425766
+62,"Rawcliffe Road, Goole",366,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,159682.9481,1789.084522
+63,"Shepherd's Lane, Shrewsbury",374,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,132332.3835,1658.80589
+64,"Comeytrowe, Taunton",258,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1170558.05,9047.311032
+65,"Ashton Road, Oundle",218,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,44678.53752,1111.456752
+66,"Barnfield Avenue, Luton",221,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,53077.77309,1255.521268
+67,"Beckhill Approach, Meanwood",224,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,54385.65468,1018.213578
+68,"Bedford Road, Lower Stondon",225,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,60583.55416,1020.653292
+69,"Bromham Road, Bedford",239,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,127309.478,1969.459861
+70,"Cocoa East, York",257,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,16054.93854,589.7966607
+71,"Ellison Fold Way, Darwen",271,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,175332.8134,2305.627678
+72,"Graze Hill, Ravensden",292,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,177373.0586,1742.426074
+73,"Grovelands Way, Warminster",294,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,105586.1606,1694.518322
+74,"High Street, Walton, Felixstowe",305,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,134474.4269,1876.419806
+75,"Land off Nursery Lane, South Wootton",319,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,58218.23026,1101.567129
+76,"Land East of Eastboro Way, Nuneaton",318,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,152160.9657,2021.636876
+77,"Longholme Road, Retford",327,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28400.02187,682.8917828
+78,"Nine Elms Park, Wandsworth",348,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,20411.58763,718.7678448
+79,"Poplar Riverside, London",362,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,14475.72409,476.8886721
+80,"Thames Avenue, Leigh",396,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,22722.77992,664.4873671
+81,"Wardentree Lane, Pinchbeck",408,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,39569.02538,902.4050712
+82,"Wateringbury Way, Eastbourne",410,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,10121.6557,413.004073
+83,"West Benton, Benton",413,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,311355.0853,3591.876348
+84,"Market Quarter, Rugby",335,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,18803.89446,697.4716327
+85,"The White Ox, Penrith",399,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,24009.32188,688.0342299
+86,"Tudor Nurseries, Goffs Oak",403,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,147662.4978,1895.506553
+87,"Upper Warren, Hartlepool",405,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,279189.6844,2383.92068
+88,"Walkeringham Road, Beckingham",407,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,11978.89999,480.4741335
+89,"Warton Fylde, Preston",409,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,123211.6703,1865.472665
+90,"Welbeck Road, Bolsover",411,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,84744.3774,1588.289567
+91,"Wentworth Way, Sheffield",412,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,49673.19214,999.8764502
+92,"West Bridgewater Street, Leigh",414,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,48213.83942,1802.431302
+93,"Wey Valley, Nottington Lane",419,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,146240.0744,1706.735205
+94,"Wharton Bridge, Winsford",420,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,47034.07773,918.7107955
+95,"Whitefield Drive, Kirkby",422,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,64677.24328,1096.862175
+96,"Whittingham Lane, Preston",424,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,29611.76114,895.3701681
+97,"Windy Arbor Road, Prescot",427,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,149155.1793,2082.377321
+98,"Wynyard (Phase 2), Billingham",431,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,97715.68582,2251.832156
+99,"Wyvern Park, Skipton",432,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,77616.57068,1759.435057
+100,"Barton Farm, (Phase 2a), Winchester",222,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,85101.02639,1372.657309
+101,"Former Edinburgh Park Docker's Club, Liverpool",280,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,49637.52062,955.7723001
+102,"Hallgate Lane, Pilsley",296,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28393.66791,768.2664119
+103,"Whitehouse Farm, Emersons Green",423,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,25981.25971,743.9193629
+104,"Cadley Hill, Walsall",243,South Staffordshire Water,SSC,regional water only company,inset, ,81272.3662,1524.860509
+105,"Ladden Garden Village Parcels 4,5,7 (Water)",313,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,354954.0797,4708.598285
+106,"Cordy Lane, Brinsley",261,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,44711.91071,1172.586606
+107,"Abbey Gardens, Shaftesbury",213,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,67972.20118,1139.460882
+108,"Alton Brewery, Alton",214,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,47277.09003,1022.766625
+109,"Ashford Road, Hamstreet",216,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,82368.232,1215.439616
+110,"Ashridge Farm, Wokingham",217,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,87284.33784,1438.039161
+111,"Basingstoke Golf Course, Basingstoke",223,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,444051.095,2962.456652
+112,"Belle Vue Greyhound Track, Manchester",226,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,47335.68639,870.8949804
+113,"Blackburn Farm, Durham",228,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,42184.67944,1041.556362
+114,"Blackpool Road, Preston",229,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,95504.30144,1294.873442
+115,"Blakeston Lane (Boundary variation), Stockton-On-Tees",230,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,2160.341614,188.8531463
+116,"Bosworth Lane, Leicester",231,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38268.88618,927.6339706
+117,"Brinsford Lodge, Wolverhampton",235,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,50696.85371,891.0592562
+118,"Buckenham Road, Breckland",241,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,52604.08208,1089.247335
+119,"Burtree Lane, Harrowgate Village",242,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,171668.2396,2116.822205
+120,"Candlet Road, Felixstowe",245,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,311220.7954,2992.046229
+121,"Chesterfield Road, Brimington",251,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,65549.55139,1276.031228
+122,"Church Road, Otham",252,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,153270.2092,2196.104721
+123,"Clifton Green, Salford",255,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,7207.788071,382.7095975
+124,"Coney Green Road, Clay Cross",259,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,24143.15295,776.2764408
+125,"Cranford Lodge, Manchester",262,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,25033.16444,839.4060929
+126,"Dysart Road, Grantham",267,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,61801.66606,1280.792449
+127,"Eakring Road, Bilsthorpe",268,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,40585.11612,885.930636
+128,"Elsea Park (Zone 7), Bourne",273,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,50899.26833,1334.267415
+129,Elsea Park (Boundary amendment),272,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,67926.4352,1074.154181
+130,"Firs Road, Aldbury, Salisbury",276,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,20403.50962,1371.047408
+131,"Fontwell Avenue, Eastergate",279,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,14165.00498,502.5152514
+132,"Former Foxwood School, Warrington",281,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,13020.01845,441.0153201
+133,"Foxdenton 2, Oldham",285,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,54983.22429,1528.598224
+134,"Goscote Lane, Walsall (Water)",289,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,87306.46527,1219.302402
+135,"Granby Farm, Harrogate",290,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38893.32283,1013.900595
+136,"Greenhill Road (West), Canterbury",293,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,217365.4959,2641.408625
+137,"Halton Court, Runcorn",297,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28403.14439,914.294923
+138,"Hampshire Road, Walton-Le-Dale",298,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,13879.05258,506.4236432
+139,"Helliers Lane, Cheddar",301,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,23653.83417,737.5088921
+140,"Hesleden Road, County Durham",304,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38682.45316,830.5830991
+141,"Holts Lane, Poulton-Le-Fylde",307,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,43427.74373,957.5249703
+142,"Kettering Road, Market Harborough",308,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,356964.3351,2824.522249
+143,"Keyfold Farm, Preston",309,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,60323.1633,1280.932777
+144,"Kings Langley, Kings Meadow",310,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,15856.0617,646.3412415
+145,"Kirby Lane, Melton Mowbray",312,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,72648.52235,1157.202617
+146,"Lock Lane, Manchester",324,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,168734.333,3631.189432
+147,"London Road (Phase 1), Yaxley",325,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,753820.8259,5126.445958
+148,"Loraine Way, Bramford",328,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,128707.5093,1660.004558
+149,"Low Grange Farm, Middlesbrough",329,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,331842.3005,3155.086093
+150,"Low Moor Side, Leeds",330,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,54159.56004,1429.353934
+151,"Manor Farm (Phase 2, 3, 4 & 5), Doncaster",331,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,388521.5475,2845.770612
+152,"Manor Road, Selsey",333,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,71451.60667,1054.363501
+153,"Middle Deepdale, Scarborough",337,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,336990.5489,3246.910096
+154,"Mill Lane, Elswick",338,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,46838.54842,903.9478954
+155,"Moss House Road, Blackpool",339,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,39263.80074,1150.238779
+156,"Mount Pleasant, London",340,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,10795.99619,440.8764747
+157,"Mount Vernon Road, Barnsley",341,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,13101.59605,552.5531707
+158,"New Lane, Blidworth",343,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,29965.47112,767.5870877
+159,"Newcomen Way, Telford",346,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,33832.50177,1096.46741
+160,"Norwich Road, Swaffham",350,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,68076.25761,1065.84497
+161,"Oldwood Road, Tenbury Wells",351,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,39542.49857,1181.407031
+162,"Omega 3b, Warrington",352,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,48172.07317,990.6730012
+163,"Orchard Close, Knaresborough",354,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,23815.04546,671.2125139
+164,"Oxford North (Phase 1A-C), Wolvercote",356,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,120265.0313,3414.107461
+165,"Pebble Walk, Hayling Island",358,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,54232.41716,1238.762499
+166,"Pit Lane, Micklefield",359,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38371.62724,901.3012353
+167,"Plaistow Road, Kirdford",360,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,26410.55388,663.0981533
+168,"Poorhole Lane, Broadstairs",361,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,61738.64941,1113.465756
+169,"Portfield Quarry, Chichester",364,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,20004.52848,752.673001
+170,"Port Loop (Phases 3 and 4), Birmingham",363,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,32917.53264,934.7903091
+171,"River View, Witham",369,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,49314.33398,1356.991294
+172,"Rugby Radio Station, Rugby",373,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,49280.39279,872.7883891
+173,"Soham Road, Fordham",375,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,21423.83388,761.9359897
+174,"Southampton Road, Titchfield",379,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38078.25077,756.9852671
+175,"Southfield Lane, Tockwith",378,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,57409.18062,1037.048279
+176,"Stainburn, Workington",383,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,45228.73724,1037.107922
+177,"Station Road, Pershore",389,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,202361.1618,2252.452527
+178,"Station Road, Darley Dale",385,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,30151.00972,1112.320383
+179,Stewartby Phase 5 Boundary Variation,390,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,16653.79478,889.0098251
+180,"Stoneham Stage 2, Manor Farm",391,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,137611.2059,1639.938958
+181,"Swing Swang Lane, Basingstoke",392,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,47485.58923,986.7904987
+182,"Sycamore Lane, Warrington",394,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,22569.69427,606.3598725
+183,"Sydney Road, Crewe",395,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,89201.8463,1606.438605
+184,"Land off Tabley Lane, Preston",320,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,98430.61948,2288.476082
+185,"Clipstone Road, Mansfield",256,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,104394.1806,1528.413265
+186,D'Urton Lane,266,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,125107.1755,2234.209236
+187,"Regent's Plaza, Salford",368,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,9362.489212,462.1425292
+188,"Trafford Plaza, Manchester",402,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,2522.303299,215.7877395
+189,"55 Queen Street, Salford",212,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1634.011414,161.7146835
+190,"Bridle Lane, Downham Market",233,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,92416.44882,1708.344065
+191,"Castle Irwell, Salford",248,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,146897.5476,1677.077696
+192,"Castle Way, Old Sarum, Wiltshire",177,Leep Networks (Water) Limited (formerly SSE Water Ltd),SSE,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28126.16533,704.0657427
+193,"Conrad Road, Witham",260,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,62368.92487,1265.487447
+194,"Element - The Quarter, Liverpool",270,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,6825.104805,376.1992736
+195,"Gold Lane, Biddenham",288,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,48123.74284,992.2178519
+196,"Graylingwell Park Ph9A, Chichester",291,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,9394.591217,499.510403
+197,"Harry Stoke, Hambrook",299,Icosa Water Services Limited,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,93382.60899,1530.629897
+198,"Land At 76 - 82 Oldham Street, Manchester",315,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,2351.011917,309.3792151
+199,"Land at Lyde Green Farm, Bristol",317,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,124222.2306,1871.122695
+200,"One Baltic Square, Liverpool",353,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,7012.360611,338.8470938
+201,"Oxted Gardens, Station Road East",357,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,6075.485756,384.4800473
+202,"The Portway, Old Sarum, Wiltshire",176,Leep Networks (Water) Limited (formerly SSE Water Ltd),SSE,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,367421.0303,3761.113437
+203,"Redhill Way, Telford",367,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,306160.6181,2418.846148
+204,"Station Road, Mickleover",388,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,98254.78343,1663.083726
+205,"Wirral Waters, Birkenhead",428,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,29023.05939,1171.502645
+206,"Worrall Street, Salford",430,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1218.501099,151.6530014
+207,"Heriot Street, Liverpool",302,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,3049.241371,230.0429936
+208,"Cardington Hangars, Bedford",246,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,234880.2374,2611.705906
+209,"Kingsfleet (Parcel 1B), Thetford",311,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,45328.10088,944.0388969
+210,"Twigworth, Gloucester",404,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,316236.7391,3602.525398
+211,"Vernon Works, Oldham",406,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,22270.62735,599.0113968
+212,"West Durrington Northern Sector, Worthing",415,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,104751.8129,2011.347506
+213,"Wilton Park, Beaconsfield",426,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,394074.6505,4914.473771
+214,"Dappers Lane, Littlehampton",264,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,37475.6162,989.3438662
+215,"Donnington Wood, Telford",265,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,147935.7681,3331.126538
+216,"Engine Lane, Nailsea",274,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,75814.31629,2143.699958
+217,"Friary Park (Phase 1A), Acton",286,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,10856.28153,632.6590832
+218,"Furlong Way, Sleaford",287,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,129781.9383,1824.953362
+219,"17-51 London Road, Staines (E09508)",211,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,9828.094521,402.5502442
+220,"Barbrook Lane, Tiptree",219,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,91051.51701,1603.255244
+221,"Bargate Quarter, Southampton",220,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,12678.77796,859.1125697
+222,"Berechurch Hall Road, Colchester",227,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,50349.6509,1076.493252
+223,"Brent Cross Phase 2, Wembley",232,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,53931.56409,1373.975875
+224,"Brighouse Road, Halifax",234,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,32078.42899,1014.302612
+225,"Broadland Fields (Phase 1 & 2), Norfolk",238,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,230439.3261,2063.088635
+226,"Broad Street, Clifton",237,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,44211.00671,1218.208859
+227,"Broomhill Farm, Hucknall",240,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,92784.27814,1368.074975
+228,"Canalside Copper Athletics Track, Woking",244,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,26661.15331,664.5307092
+229,"Carrwood Road, Preston",247,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,17775.5947,586.156482
+230,"CEG North Abingdon, Oxfordshire",250,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,309171.4805,3238.260861
+231,"Churchfields, Kidderminster",253,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,66550.53906,1205.125774
+232,"Fishpool Hill, Bristol",277,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,520460.8342,5636.789435
+233,"Flaxwell Fields, Sleaford",278,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,72086.80081,1067.955354
+234,"Four Lane Ends, Bishop Auckland",283,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,95414.10095,1309.235981
+235,"Hadham Road, Bishops Stortford",295,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,41311.4894,855.926532
+236,"Hertford Gas Works, Hertford",303,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,36051.25956,1197.040411
+237,"Hollowdyke Lane, Fernwood",306,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,138895.1351,1679.172931
+238,"Land Adjacent to Gleneagles Way, Hatfield Peveral",314,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,49331.2716,1269.405871
+239,"London Road, Markfield",326,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,192966.7496,2427.388238
+240,"Manor Way, Stanford Le Hope",334,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,65779.59804,1255.828152
+241,Netherton Wood Lane,342,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,241754.344,2081.668569
+242,"Nine Elms Square (Phase 1), London",349,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,20146.88081,617.2377736
+243,"Oval Village, Kennington",355,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38273.5174,790.0162659
+244,"Ramsgreave Drive, Blackburn",365,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,35273.48524,868.8934735
+245,"Riverside Way, Barrowford",370,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,78735.31511,1621.931297
+246,"Rolleston Park (Arnold), Nottinghamshire",372,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,35000.60229,825.5572956
+247,"Soho Loop, Dudley Rd, Birmingham",376,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,45494.62106,905.1542653
+248,"South Chesterton, Cirencester",377,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1084430.292,7720.801314
+249,"Station Rd, Long Melford",387,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,79127.79465,1245.906426
+250,"Station Road, Crewkerne",384,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,485839.8415,4850.535243
+251,"Station Road, Grimsby",386,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,235380.4169,2078.038091
+252,St Helens Road (Boundary amendment),382,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,5272.040405,485.5798975
+253,"St Helens Road, Bolton",381,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,30366.96135,1004.263561
+254,"Swinnow Park, Leeds",393,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,401441.1597,3797.005538
+255,"The Sands, Benson, Ewelme",398,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,120519.2289,2090.232765
+256,"The Asps, Warwick",397,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,558363.6966,3364.852488
+257,"Thornton Park, Clapham Common",400,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,16106.09122,850.2110664
+258,Westwood Thanet,416,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,162250.6021,1629.64201
+259,"Willow Lane (Phase 2), Beverley",425,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,133510.4349,1464.418462
+260,"Womb Farm, Chatteris",429,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,80324.98811,1793.665456
+261,Parc Llanilid,201,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1424292.017,11439.69039
+262,"Lea Castle, Cookley",145,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,427267.9054,4398.581366
+263,"Coronation Square, Leyton",172,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28103.96257,843.2887053
+264,"Stewartby Phase 5, Bedford",165,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,25920.28375,680.0147244
+265,"Bonnington Walk, Bristol",150,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,61835.63947,1530.437295
+266,"Turpins Farm, Frinton on Sea",169,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,111752.0835,1295.358346
+267,"Stones Farm, Sittingbourne",58,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,332050.3654,2594.818332
+268,"Cribbs Causeway, Bristol",154,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,402830.6452,5617.416126
+269,"Drove Lane, Yapton",156,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,119948.5229,1504.537857
+270,"Dunston Road, Lincoln",157,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,149920.7256,1965.958429
+271,"Folkestone Seafront, Kent",159,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,5076.999641,313.7940714
+272,"Norwood Farm, Harpole",160,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1033186.451,6477.665931
+273,"Percy Drive, Morpeth",161,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,134966.3123,1514.070831
+274,"Salhouse Road 2, Norwich",162,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,110678.2262,1453.179295
+275,"Seaton Vale, Ashington",163,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,275981.0466,2543.0081
+276,"Stone Path Drive, Chelmsford",166,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,93526.26929,1322.425476
+277,Thanet Way,167,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,128758.5814,1782.992558
+278,"Weeley Road, Great Bentley",170,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,77907.8718,1300.526204
+279,"Boorley Gardens, Eastleigh",57,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,439431.3524,3660.244218
+280,"Ashfield Road, Elmswell",149,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,41480.79434,1035.555178
+281,Brent Cross South (phase 1a.1),151,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,60153.11685,1721.162046
+282,"Calverswall Lane, Meir",152,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,82240.48285,1297.194905
+283,"Cell A, Newcastle Great Park",138,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,560037.4262,3139.788962
+284,"Chapelgarth, Sunderland",139,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,301523.706,2561.62133
+285,"City Fields (including Phase 5), Wakefield",153,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset,Site boundary under review due to overlapping application,259099.3459,3074.11328
+286,"Doncaster Road, Hatfield",155,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,76228.2442,1246.121541
+287,"Edderacres Walk, Wingate",158,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,101302.5178,1310.322877
+288,Halstead Road,140,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,76413.10635,1516.140184
+289,"Heathlands West, Wakefield",142,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,60347.92552,1386.315976
+290,Heath Lane,141,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28637.63327,808.7552782
+291,"Hitchin Road, Shefford",143,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,112116.217,2209.205021
+292,Keston Nurseries,144,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,59596.74132,1307.221748
+293,Old Norwich Road,146,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,97325.79201,1457.501669
+294,"Southend Lane (Phase 4), Newent",164,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,65237.02444,1025.941283
+295,"St Neots Road, Hardwick",147,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,70638.43758,1654.428156
+296,"Tunstall Farm, Hartlepool",168,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,97042.13846,1703.80805
+297,West Road,148,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,56129.00176,1189.6699
+298,"Wynyard Park, Billingham",171,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,33292.50963,773.2581854
+299,"Lodge Farm, Witham",12,Northumbrian Water Limited,NES,regional water and sewerage company,inset, ,80978.445,1193.844545
+300,"Blakeston Lane, Stockton-On-Tees",137,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,24749.28259,768.5631884
+301,"Church Street, Langford",134,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,51996.33771,1217.089917
+302,Kingsgate East,136,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,225792.239,2205.012774
+303,Sportsmans Farm,135,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,42387.9118,1075.949685
+304,"Whittle Gardens, Innsworth",56,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,648908.9858,4659.858579
+305,Harland Way,133,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,43999.94711,978.3548105
+306,"Marsh Road, Burnham-on-Crouch",132,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,51663.91079,1012.646273
+307,Archers Court Road (South),125,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,110171.5775,1640.805345
+308,Cookridge Phase 2,130,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,25427.60176,917.2039338
+309,Green Lane East,131,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,78438.78745,1186.099706
+310,H26 Grosvenor Road,123,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,33505.71945,768.2728702
+311,Naisberry Farm,129,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,111994.4781,1476.656963
+312,Portholme Road,124,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28324.2751,1026.688924
+313,"The Spires, Chichester",128,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,92135.84208,2321.656458
+314,"Thorney Green, Stowupland",126,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,102493.4082,1456.56417
+315,"Watery Lane, Fleet",127,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,321534.5075,5170.751932
+316,No.1 Old Trafford,174,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,5115.232819,305.4280772
+317,"Chester Road, Pennywell, Sunderland",121,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,45989.06277,1037.548812
+318,"Chilton Woods, Sudbury, Suffolk",120,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,776075.2737,5203.282254
+319,"Manor Road, Norwich, Norfolk",122,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,17941.72255,650.2180916
+320,"Rowtree Park, Collingtree, Northampton",119,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,234719.4054,2338.052928
+321,"Chatham Waters, Gillingham",207,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,88554.28906,1473.126126
+322,"Fairfield Park & Lower Wilbury Farm, Arlesey, Bedfordshire",37,Affinity Water,AFW,regional water only company,inset, ,1178308.001,5699.706527
+323,"Five Oaks Lane, Chigwell",39,Albion Water Ltd,ALB,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,219572.2971,3617.2593
+324,"Rissington, Gloucestershire",40,Albion Water Ltd,ALB,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,683840.0716,4619.624084
+325,"Buxted Chicken Farm, Flixton, Surrey",41,Anglian Water,ANH,regional water and sewerage company,inset, ,50748.51718,1055.820764
+326,Northstowe Phase One,42,Anglian Water,ANH,regional water and sewerage company,inset, ,969261.9712,5434.593716
+327,"Woods Meadow, Oulton",43,Anglian Water,ANH,regional water and sewerage company,inset, ,551698.8526,4712.257832
+328,Rochester Riverside,51,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,250710.7897,4173.54374
+329,Barnhorn Green,44,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,257374.0039,2718.710029
+330,Broadland Gate,45,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,308864.3849,3657.912836
+331,Conningbrook,46,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,489478.2749,5135.712367
+332,"Forstal Lane, Coxheath",47,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,79120.34467,1148.59728
+333,"Marden Road, Staplehurst",48,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,121761.2335,2437.002055
+334,"Norwich Road, Thetford",49,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,144040.8327,1709.656835
+335,Ospringe Parcel B,50,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,32694.30879,753.4583678
+336,"Ulcombe Road, Headcorn",52,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,84975.64222,1727.489487
+337,West Raynham,53,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,643028.574,4875.234574
+338,Westridge Village,54,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,42768.69593,974.2937822
+339,"Ashby Road, Tamworth",60,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,755949.194,4962.963372
+340,Greetwell Fields,79,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,198353.6933,2359.046628
+341,"Berryfields, Aylesbury",61,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1942824.819,8183.936731
+342,"Great Billing Way, Northampton",77,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,47945.73943,1065.847198
+343,Greenwich Millennium Village,78,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,105248.5121,2188.266606
+344,King's Cross Central,82,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,234320.605,2527.412923
+345,"Long Croft Road, Stannion, Corby",86,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,415540.1637,2791.524702
+346,"Priors Hall, Corby",100,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,3710738.592,10385.89674
+347,"The Bridge, Dartford",103,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,261511.052,2683.436565
+348,Bidwell West plus variation,62,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1989253.841,11496.90854
+349,Bishops Stortford,63,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1145079.989,6968.41911
+350,Blythe Valley Park,64,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,383384.5611,3189.027715
+351,Chilmington Green,67,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,4249631.19,12320.76605
+352,Clipstone Park,68,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1240838.21,7893.299901
+353,Cockering Road,69,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,614803.8477,4880.001434
+354,Colney Lane,70,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,541009.2588,3699.9759
+355,Cowdray Centre,71,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,49853.38782,1152.91207
+356,Europa Way,73,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,402961.8461,3475.419238
+357,Factory Lane,74,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,91435.01306,1565.647755
+358,Henley Road,80,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,792661.8417,5285.163546
+359,Ings Lane,81,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,503519.9888,5864.004714
+360,Limebrook Way,84,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,786650.2332,3919.559986
+361,"Lincolnshire Lakes, Scunthorpe",85,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,2527657.446,9929.556622
+362,Malyons Lane,87,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,228763.4261,2882.130916
+363,"Minster Way, Beverley",90,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,418317.1381,4006.084145
+364,Oakham Phase 1 and 2,93,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,354584.6698,3674.003753
+365,Parklands,97,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,930369.3321,6670.188111
+366,Pitty Close Farm,98,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,105336.8087,1592.656956
+367,Prebend Lane,99,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,192609.4176,1913.229737
+368,Salhouse Road,101,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,173857.7689,2874.690988
+369,Throckley North,104,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,306030.1587,3144.503005
+370,"Ashby Road, Daventry",59,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,376620.9799,3257.431696
+371,Breary Lane,65,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,205660.5204,2663.881862
+372,"Castle Hill, Ebbsfleet",66,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,769066.2279,4205.822922
+373,"Eastern Quarry, Ebbsfleet",72,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1678176.082,5620.148399
+374,"Forgewood, Crawley",75,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,758828.0457,7228.203795
+375,Lambton Park,83,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,210061.7504,1893.867753
+376,Manse Farm,88,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,354799.6063,2715.592707
+377,Martello Lakes,89,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,454960.4908,3970.691519
+378,"Former Nestle Factory, Nestle's Avenue, Hayes",76,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,68391.00343,1271.500862
+379,Newmarket Road,91,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,607113.3744,5234.775968
+380,North Whiteley,92,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,962786.9407,6128.009984
+381,Oakwood Park,94,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,137138.2635,1800.263544
+382,Otterham Quay Lane,95,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,125212.4636,1822.110285
+383,Palfrey Bungalow,96,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1760.694931,169.6615503
+384,St Giles Park,102,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,284096.7311,2556.442761
+385,"Turners Hill Road, West Sussex",105,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,86797.52686,1277.009754
+386,Tamworth West Centurion Way,208,South Staffordshire Water,SSC,regional water only company,inset, ,74677.43587,1277.205927
+387,"Barking Riverside Phase 2,3,4",179,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset,Requires variation to correct the boundary,920373.9291,5832.308579
+388,Barking Riverside Phase 1,178,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset,Requires variation to correct the boundary,208031.2443,2289.272657
+389,"Brewery Square, Dorchester South",180,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,44217.65823,1333.100704
+390,Bromley Common,181,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,97400.47018,1663.006455
+391,"Embassy Gardens Phase 2, Nine Elms, London",183,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,22055.29786,714.2222198
+392,"Emersons Green, South Gloucestershire",185,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,962406.2912,7265.999604
+393,"Farndon Road, Market Harborough",186,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,239719.7752,2507.683197
+394,"Graylingwell Park, Chichester",187,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,342496.979,4823.964198
+395,"Great Western Park, Didcot",188,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset,Requires variation to correct the boundary,1806246.307,9971.14192
+396,"Hale Village,Tottenham",189,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,48659.94674,895.899837
+397,Heart Of East Greenwich,190,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset,Requires variation to correct the boundary,29829.93968,742.5688248
+398,"Hills Farm Lane, Horsham",191,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,448433.91,3863.925291
+399,"Kennet Island Phase 5 and 6, Reading",192,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,38924.68612,997.8900612
+400,"Kennet Island Phase 7, Reading",193,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,73384.7779,1506.7818
+401,Kingsbrook,194,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,3065804.723,18619.23746
+402,"Kingsmere, Bicester",195,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset,Requires variation to correct the boundary,992862.4233,4498.232094
+403,"Marine Wharf, Deptford",196,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,28717.75385,735.987666
+404,"Millharbour Central, Millwall",197,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,10290.18509,434.3435168
+405,"New South Quarter, Croydon",198,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,24797.21685,842.4832307
+406,"Newlands, Waterlooville",199,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,1874690.604,9464.468303
+407,"Norwich Common, Wymondham",200,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,121868.154,1793.255488
+408,"Park Views, Epsom",202,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,169935.1853,2294.957056
+409,"Prince of Wales Drive, Battersea",203,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,20871.87669,607.1096539
+410,"RAM Quarter, Wandsworth",204,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,16108.40755,506.5736427
+411,"Riverlight, Battersea",205,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,20885.01771,765.5730677
+412,White City,206,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,40597.79586,966.2785684
+413,Shotton,38,Albion Eco Ltd,ALBE,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,705312.8253,3427.993367
+414,Liverpool International Business Park,173,Leep Networks (Water) Ltd,LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,883813.4911,4527.307635
+415,"Media City, Salford Quays",175,Leep Networks (Water) Ltd (formerly Peel Water Networks Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,108112.8179,1643.419995
+416,"Pork Farms (Bowyers), Trowbridge, Wiltshire",210,Wessex Water,WSX,regional water and sewerage company,inset, ,38635.79291,846.9486592
+417,"Embassy Gardens Phase 1, Nine Elms, London",182,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,22467.93317,685.8835625
+418,"Emersons Green Gateway, South Gloucestershire",184,Leep Networks (Water) Ltd (formerly SSE Water Ltd),LEP,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,84887.51394,1330.49295
+419,"Nightingale Quarter, Derby",107,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,71397.8674,1141.75025
+420,"Salhouse Road 3, Norwich",106,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,246269.2839,2701.531705
+421,"Sutton Road, Maidstone",108,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,473353.1629,3824.073128
+422,"Toddington Lane 910, Littlehampton",55,Icosa Water Services Ltd,ICW,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,749590.2422,5408.625287
+423,"Church Lane, Cayton, Scarborough",109,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,19425.98811,713.4051009
+424,"Harbour Place, Havant",110,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,218550.6884,2236.170952
+425,"Monk Bridge, Whitehall Road, Leeds",111,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,15372.85088,688.8260324
+426,"Stoneham Lane, Eastleigh",112,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,23400.46765,853.0540375
+427,"Deer Park, Southampton",115,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,504165.5915,3049.780874
+428,"Market Place, South Cave",113,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,42634.53233,941.515951
+429,"Norwich Road, Acle",117,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,55777.80779,1159.354651
+430,Shopwhykes Lakes,116,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,53663.49351,1054.965232
+431,"Stumpcross Lane, Pontefract",114,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,26829.38853,680.930963
+432,"Windmill Views, Barnham",118,Independent Water Networks Ltd,IWN,small new entrant water/sewerage company (sometimes referred to as a NAV),inset, ,33128.52552,777.0609754
