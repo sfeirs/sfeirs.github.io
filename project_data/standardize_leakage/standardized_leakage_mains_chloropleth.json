@@ -1,0 +1,92 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 650,
+  "height": 800,
+  "title": {
+    "text": "Thames Water leaks the most water per km of mains in England and Wales",
+    "subtitle": [
+      "Annual average leakage in cubic metres per km of mains per day, which accounts for network size.",
+      "Use the slider below to change the year."
+    ],
+    "anchor": "start"
+  },
+  "params": [
+    {"name": "yr", "value": 2024, "bind": {"input": "range", "min": 2011, "max": 2024, "step": 1, "name": "Year: "}}
+  ],
+  "projection": {"type": "mercator", "center": [-2.35, 52.85], "scale": 4200},
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/CTRY_UK.json",
+        "format": {"type": "topojson", "feature": "geog"}
+      },
+      "mark": {"type": "geoshape", "fill": "#D9D9D9", "stroke": "#999", "strokeWidth": 0.5}
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/water_companies_area_served.json",
+        "format": {"type": "topojson", "feature": "water_companies"}
+      },
+      "transform": [
+        {"filter": "datum.properties && !test(/new entrant|NAV/i, datum.properties.CoType)"},
+        {"calculate": "datum.properties.Acronym === 'SWB' && test(/water only/i, datum.properties.CoType) ? 'BRL' : datum.properties.Acronym", "as": "map_code"},
+        {"calculate": "datum.map_code === 'BRL' ? 'Bristol Water (part of South West Water)' : datum.map_code === 'WSH' ? 'Dŵr Cymru' : datum.properties.COMPANY", "as": "company_label"},
+        {
+          "lookup": "map_code",
+          "from": {
+            "data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/standardize_leakage/leakage_per_km_wide.csv"},
+            "key": "Company",
+            "fields": ["perkm_2011", "perkm_2012", "perkm_2013", "perkm_2014", "perkm_2015", "perkm_2016", "perkm_2017",
+                       "perkm_2018", "perkm_2019", "perkm_2020", "perkm_2021", "perkm_2022", "perkm_2023", "perkm_2024"]
+          }
+        },
+        {
+          "lookup": "map_code",
+          "from": {
+            "data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/standardize_leakage/leakage_wide.csv"},
+            "key": "Company",
+            "fields": ["leak_2011", "leak_2012", "leak_2013", "leak_2014", "leak_2015", "leak_2016", "leak_2017",
+                       "leak_2018", "leak_2019", "leak_2020", "leak_2021", "leak_2022", "leak_2023", "leak_2024"]
+          }
+        },
+        {"calculate": "toNumber(datum['perkm_' + yr])", "as": "leak_per_km"},
+        {"calculate": "toNumber(datum['leak_' + yr])", "as": "leakage"},
+        {"calculate": "yr + '-' + substring(toString(yr + 1), 2)", "as": "year_label"},
+        {"calculate": "isValid(datum.leak_per_km) && !isNaN(datum.leak_per_km) ? round(datum.leak_per_km * 10) / 10 : null", "as": "leak_per_km_1dp"},
+        {"calculate": "!isValid(datum.leak_per_km_1dp) ? null : datum.leak_per_km_1dp < 5 ? 'Under 5' : datum.leak_per_km_1dp < 6 ? '5 to 5.9' : datum.leak_per_km_1dp < 7 ? '6 to 6.9' : datum.leak_per_km_1dp < 8 ? '7 to 7.9' : datum.leak_per_km_1dp < 10 ? '8 to 9.9' : '10 or more'", "as": "band"}
+      ],
+      "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.8},
+      "encoding": {
+        "color": {
+          "field": "band",
+          "type": "ordinal",
+          "title": "Leakage per km of mains (m³/day)",
+          "scale": {
+            "domain": ["Under 5", "5 to 5.9", "6 to 6.9", "7 to 7.9", "8 to 9.9", "10 or more"],
+            "range": ["#FEE0C8", "#FDB08A", "#F57B51", "#DE4A2E", "#B22417", "#7A0E0B"]
+          },
+          "legend": {
+            "symbolType": "square",
+            "symbolSize": 200,
+            "titleFont": "Georgia, 'Times New Roman', serif",
+            "labelFont": "Georgia, 'Times New Roman', serif",
+            "titleColor": "#1B2A30",
+            "labelColor": "#1B2A30",
+            "titleFontSize": 13,
+            "labelFontSize": 12,
+            "titleLimit": 260
+          }
+        },
+        "tooltip": [
+          {"field": "company_label", "type": "nominal", "title": "Company"},
+          {"field": "year_label", "type": "nominal", "title": "Year"},
+          {"field": "leak_per_km_1dp", "type": "quantitative", "format": ".1f", "title": "Leakage per km of mains (m³/day)"},
+          {"field": "leakage", "type": "quantitative", "format": ".1f", "title": "Total leakage (Ml/d)"}
+        ]
+      }
+    }
+  ],
+  "config": {
+    "font": "Georgia, 'Times New Roman', serif"
+  }
+}
