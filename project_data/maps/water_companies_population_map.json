@@ -1,0 +1,274 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": "transparent",
+  "title": {
+    "text": "Who supplies drinking water in England and Wales?",
+    "subtitle": [
+      "17 companies supply drinking water. Population data sourced from (ONS, mid-2025)."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "color": "#1B2A30",
+    "subtitleColor": "#4D5E63",
+    "offset": 14,
+    "font": "Georgia, 'Times New Roman', serif",
+    "subtitleFont": "Georgia, 'Times New Roman', serif"
+  },
+  "hconcat": [
+    {
+      "width": 540,
+      "height": 660,
+      "projection": {
+        "type": "mercator",
+        "center": [
+          -2.4,
+          52.6
+        ],
+        "scale": 3350,
+        "translate": [
+          270,
+          340
+        ]
+      },
+      "layer": [
+        {
+          "data": {
+            "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/CTRY_UK.json",
+            "format": {
+              "type": "topojson",
+              "feature": "geog"
+            }
+          },
+          "mark": {
+            "type": "geoshape",
+            "fill": "#E1E6E5",
+            "stroke": "#C9D1D0",
+            "strokeWidth": 0.5
+          }
+        },
+        {
+          "data": {
+            "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/water_companies_area_served.json",
+            "format": {
+              "type": "topojson",
+              "feature": "water_companies"
+            }
+          },
+          "transform": [
+            {
+              "filter": "datum.properties && !test(/new entrant|NAV/i, datum.properties.CoType)"
+            },
+            {
+              "calculate": "datum.properties.Acronym === 'SWB' && test(/water only/i, datum.properties.CoType) ? 'BRL' : datum.properties.Acronym",
+              "as": "map_code"
+            }
+          ],
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "on": "pointerover",
+                "clear": "pointerout",
+                "fields": [
+                  "map_code"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "geoshape",
+            "stroke": "#FFFFFF",
+            "strokeWidth": 0.8,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "color": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": "#1E4D6B"
+              },
+              "value": "#B9C3C2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 280,
+      "height": 660,
+      "layer": [
+        {
+          "data": {
+            "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/population_data/company_centroids_pop.csv",
+            "format": {
+              "type": "csv",
+              "parse": {
+                "pop_2024": "number",
+                "pop_2025": "number"
+              }
+            }
+          },
+          "transform": [
+            {
+              "calculate": "replace(replace(datum.company, ' (South West region)', ''), ' (Bristol region)', ' (Bristol)')",
+              "as": "display_name"
+            },
+            {
+              "calculate": "datum.company_code",
+              "as": "map_code"
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "sum",
+                  "field": "pop_2025",
+                  "as": "tot"
+                }
+              ]
+            },
+            {
+              "window": [
+                {
+                  "op": "rank",
+                  "as": "rnk"
+                }
+              ],
+              "sort": [
+                {
+                  "field": "pop_2025",
+                  "order": "descending"
+                }
+              ]
+            },
+            {
+              "calculate": "format(datum.pop_2025 / 1000000, '.2f') + ' million residents'",
+              "as": "l2"
+            },
+            {
+              "calculate": "format(100 * datum.pop_2025 / datum.tot, '.1f') + '% of England and Wales'",
+              "as": "l3"
+            },
+            {
+              "calculate": "'Size rank: ' + datum.rnk + ' of 17'",
+              "as": "l4"
+            },
+            {
+              "filter": {
+                "param": "hover",
+                "empty": false
+              }
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "top",
+                "fontSize": 17,
+                "fontWeight": "bold",
+                "color": "#1B2A30",
+                "x": 0,
+                "y": 240
+              },
+              "encoding": {
+                "text": {
+                  "field": "display_name"
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "top",
+                "fontSize": 14,
+                "color": "#1B2A30",
+                "x": 0,
+                "y": 270
+              },
+              "encoding": {
+                "text": {
+                  "field": "l2"
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "top",
+                "fontSize": 13,
+                "color": "#4D5E63",
+                "x": 0,
+                "y": 294
+              },
+              "encoding": {
+                "text": {
+                  "field": "l3"
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "top",
+                "fontSize": 13,
+                "color": "#4D5E63",
+                "x": 0,
+                "y": 316
+              },
+              "encoding": {
+                "text": {
+                  "field": "l4"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "transform": [
+            {
+              "filter": "length(data('hover_store')) === 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 13,
+            "fontStyle": "italic",
+            "color": "#4D5E63",
+            "x": 0,
+            "y": 240,
+            "lineHeight": 18
+          },
+          "encoding": {
+            "text": {
+              "value": [
+                "Hover over a company's",
+                "area to see the population",
+                "size it serves."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, 'Times New Roman', serif"
+  }
+}
