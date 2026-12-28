@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Every Drop Counts: Diving into Water Infrastructure in England and Wales</title>
+  <title>Every Drop Counts: Diving into the Water Network in England and Wales</title>
 
   <!-- Page styles -->
   <link rel="stylesheet" type="text/css" href="Example2.css">
@@ -25,7 +25,7 @@
 
   <!-- ============ HEADER ============ -->
   <header>
-    <h1 class="site-title">Every Drop Counts<span class="title-scope">Diving into Water Infrastructure in England and Wales</span></h1>
+    <h1 class="site-title">Every Drop Counts<span class="title-scope">Diving into the Water Network in England and Wales</span></h1>
     <!-- <p class="byline">Insert name and date here.</p> -->
   </header>
 
@@ -51,11 +51,11 @@
 
       <div class="chart-feature">
         <article class="chart-card">
-          <h3>List out the main companies by name [side by side]</h3>
+          <h3>List out the main companies by name and population size</h3>
           <p class="chart-sub">After privatization, the 10 original Regional Water Authorities (RWAs) privatized.</p>
           <p class="chart-note placeholder-text">Who supplies water where? Water supply areas of the main water companies. Note on the insets/NAVs [here]</p>
           <figure class="chart" id="chart-1"></figure>
-          <p class="source">Source: Stream Platform (cite properly)</p>
+          <p class="source">Source: Stream Platform (cite properly). ONS (cite LSOAs data)</p>
         </article>
       </div>
     </section>
@@ -63,8 +63,8 @@
 
     <!-- ============ SECTION 2: water company boundaries ============ -->
     <section class="band">
-      <h2 id="section-2">Water company performance in England and Wales</h2>
-      <p class="section-intro placeholder-text">Leakage</p>
+      <h2 id="section-2">Water Company Performance</h2>
+      <p class="section-intro placeholder-text">Leakage, Burst Repairs, and Mains Renewals</p>
 
       <div class="chart-feature">
         <article class="chart-card">
@@ -79,7 +79,7 @@
        <!-- The leakage map: one main chart -->
       <div class="chart-feature">
         <article class="chart-card">
-          <p class="chart-note placeholder-text">Given the different sizes of networks, this standardization measure tends to favour long rural networks over dense urban ones. Leakage reporting methods changed in 2017-18, so figures before and after are not fully comparable.</p>
+          <p class="chart-note placeholder-text"></p>
           <figure class="chart" id="chart-leakage-time"></figure>
           <p class="source">Year = start of financial year, i.e. 2024 = 2024-25. Source: Ofwat (more specific)</p>
         </article>
@@ -90,85 +90,102 @@
         <article class="chart-card">
           <h3>Are companies achieving their leakage targets?</h3>
           <p class="chart-sub">Leakage reduction since 2019-20 (3-year average). Choose a company from the menu.</p>
-          <p class="chart-note placeholder-text">Insert text here.</p>
+          <!-- <p class="chart-note placeholder-text">Insert text here.</p> -->
           <figure class="chart" id="chart-leakage-targets"></figure>
           <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
-          <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p>
+          <!-- <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p> -->
         </article>
       </div>
-    </section>
+
+
+       <div class="chart-feature">
+        <article class="chart-card">
+          <h3>Repairs to burst mains increased in 13 of 17 water companies</h3>
+          <p class="chart-sub">Ofwat reporting includes proactive and reactive repairs. Repairs to burst mains per 1,000 km: 2019-20 (hollow) and 2025-26 (filled).</p>
+          <p class="chart-note placeholder-text">Burst data collects proactive and reactive repairs. This is hard to distinguish per company.</p>
+          <figure class="chart" id="chart-5"></figure>
+          <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
+        </article>
+      </div>
+
+
+        <div class="chart-feature">
+        <article class="chart-card">
+            <h3>Are water companies renewing their networks?</h3>
+            <p class="chart-sub">Insert subtitle here.</p>
+            <figure class="chart" id="mains-chart"></figure>
+            <p class="source">Source: insert source here</p>
+        </article>
+        </div>
 
     </section>
+
+
 
 
 
 
     <!-- ============ SECTION 3:  ============ -->
     <section class="band">
-      <h2 id="section-3">Burst Repairs & Water Supply Interruptions</h2>
-      <p class="section-intro placeholder-text">Insert text here. Example of an explained term:
-        <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p>
-
-
-      <div class="chart-feature">
+      <!-- <h2 id="section-3">Burst Repairs & Mains Renewals</h2> -->
+      <!-- <div class="chart-feature">
         <article class="chart-card">
-          <h3>Insert chart title here</h3>
-          <p class="chart-sub">Insert subtitle here.</p>
+          <h3>Repairs to burst mains increased in 13 of 17 water companies</h3>
+          <p class="chart-sub">Ofwat reporting includes proactive and reactive repairs. Repairs to burst mains per 1,000 km: 2019-20 (hollow) and 2025-26 (filled).</p>
           <p class="chart-note placeholder-text">Burst data collects proactive and reactive repairs. This is hard to distinguish per company.</p>
           <figure class="chart" id="chart-5"></figure>
           <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
         </article>
-      </div>
+      </div> -->
       
-      <div class="chart-feature">
+      <!-- <div class="chart-feature">
         <article class="chart-card">
-            <h3>Insert chart title here</h3>
+            <h3>Are water companies renewing their networks?</h3>
             <p class="chart-sub">Insert subtitle here.</p>
-            <figure class="chart" id="wsi-chart"></figure>
+            <figure class="chart" id="mains-chart"></figure>
             <p class="source">Source: insert source here</p>
         </article>
-        </div>
+        </div> -->
 
       <!-- Leakage over time by company: one main chart, below the map -->
-      <div class="chart-feature">
+      <!-- <div class="chart-feature">
         <article class="chart-card">
           <p class="chart-note placeholder-text">Insert text here.</p>
           <figure class="chart" id="chart-company-c"></figure>
           <p class="source">Year = start of financial year. Source: Ofwat</p>
         </article>
-      </div>
-
-        
-      <!-- The leakage map: one main chart -->
-      <div class="chart-feature">
-        <article class="chart-card">
-          <p class="chart-note placeholder-text">Insert text here.</p>
-          <figure class="chart" id="chart-leakage-time"></figure>
-          <p class="source">Source: </p>
-        </article>
-      </div>
-
+    </div> -->
       
 
 
     <!-- ============ SECTION 4 (burst repairs) ============ -->
     <section class="band">
-      <h2 id="section-4">Insert heading here</h2>
-      <p class="section-intro placeholder-text">Insert text here.</p>
+      <h2 id="section-4">Looking Ahead</h2>
+      <p class="section-intro placeholder-text">England Planned Reservoirs</p>
 
       <div class="chart-feature">
         <article class="chart-card">
           <h3>Insert chart title here</h3>
           <p class="chart-sub">Insert subtitle here.</p>
           <p class="chart-note placeholder-text">Insert text here.</p>
-          <figure class="chart" id="chart-5"></figure>
-          <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
+          <figure class="chart" id="planned-reservoirs"></figure>
+          <p class="source">Source: UK Parliament: UIN HL7419</p>
         </article>
       </div>
     </section>
 
 
     <!-- ============ SECTION 5 (placeholders, two side by side) ============ -->
+
+     <!-- The leakage map: one main chart -->
+      <div class="chart-feature">
+        <article class="chart-card">
+          <p class="chart-note placeholder-text"></p>
+          <figure class="chart" id="mains-chart"></figure>
+          <p class="source">Source: </p>
+        </article>
+      </div>
+
     <section class="band">
       <h2 id="section-5">Insert heading here</h2>
       <p class="section-intro placeholder-text">Insert text here.</p>
@@ -179,13 +196,13 @@
           <article class="chart-card">
             <h3>Insert chart title here</h3>
             <p class="chart-sub">Insert subtitle here.</p>
-            <figure class="chart" id="chart-6"></figure>
+            <figure class="chart" id="mains-chart"></figure>
             <p class="source">Source: insert source here</p>
           </article>
           <article class="chart-card">
             <h3>Insert chart title here</h3>
             <p class="chart-sub">Insert subtitle here.</p>
-            <figure class="chart" id="wsi-chart"></figure>
+            <figure class="chart" id="mains-chart"></figure>
             <p class="source">Source: insert source here</p>
           </article>
         </div>
@@ -281,7 +298,7 @@
     // Which chart goes in which box: "box id": "spec file".
     // A box set to null shows a placeholder. When a chart is ready, replace null with its file name.
     const charts = {
-      "chart-1":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/Water_Company_Map.json",
+      "chart-1":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/water_companies_population_map.json",
       "chart-company-map":     "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/watercompanies_lineinteractive.json",
       "chart-company-a":       null,
       "chart-company-b":       null,
@@ -289,8 +306,8 @@
       "chart-company-c":       null,
       "chart-leakage-targets": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_data/leakage_target_chart.json",
       "chart-5":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_bursts/burst_repairs.json",
-      "chart-6":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_bursts/burst_repairs.json",
-      "wsi-chart":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/water_si/wsi_chart.json",
+      "mains-chart":            "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/mains_renewal_rate_data/mains_renewal_company_share.json",
+      "planned-reservoirs":     "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/parliament_reservoirs/planned_reservoir_timeline.json",
     };
 
     // One look for every chart, matching the page: transparent background,
