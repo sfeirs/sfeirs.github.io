@@ -1,0 +1,305 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 560,
+  "height": 320,
+  "title": {
+    "text": "Water company leakage trends have decreased overall since 1992",
+    "subtitle": [
+      "Click a line to add or remove a company. Drag the zoom slider left to focus on smaller companies."
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/standardize_leakage/leakage_wide.csv"
+  },
+  "params": [
+    {
+      "name": "ymax",
+      "value": 1200,
+      "bind": {
+        "input": "range",
+        "min": 40,
+        "max": 1200,
+        "step": 10,
+        "name": "Zoom: show up to (Ml/d) "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "calculate": "trim(datum['Company name'])",
+      "as": "Company name"
+    },
+    {
+      "fold": [
+        "leak_1992",
+        "leak_1993",
+        "leak_1994",
+        "leak_1995",
+        "leak_1996",
+        "leak_1997",
+        "leak_1998",
+        "leak_1999",
+        "leak_2000",
+        "leak_2001",
+        "leak_2002",
+        "leak_2003",
+        "leak_2004",
+        "leak_2005",
+        "leak_2006",
+        "leak_2007",
+        "leak_2008",
+        "leak_2009",
+        "leak_2010",
+        "leak_2011",
+        "leak_2012",
+        "leak_2013",
+        "leak_2014",
+        "leak_2015",
+        "leak_2016",
+        "leak_2017",
+        "leak_2018",
+        "leak_2019",
+        "leak_2020",
+        "leak_2021",
+        "leak_2022",
+        "leak_2023",
+        "leak_2024"
+      ],
+      "as": [
+        "col",
+        "leakage"
+      ]
+    },
+    {
+      "filter": "isValid(datum.leakage)"
+    },
+    {
+      "calculate": "toNumber(substring(datum.col, 5))",
+      "as": "year"
+    },
+    {
+      "calculate": "toNumber(datum.leakage)",
+      "as": "leakage"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          1992,
+          2024
+        ],
+        "nice": false
+      },
+      "axis": {
+        "format": "d"
+      },
+      "title": "Year"
+    },
+    "y": {
+      "field": "leakage",
+      "type": "quantitative",
+      "title": "Leakage (Ml/d)",
+      "scale": {
+        "domain": {
+          "expr": "[0, ymax]"
+        },
+        "nice": false
+      }
+    },
+    "detail": {
+      "field": "Company name",
+      "type": "nominal"
+    },
+    "tooltip": [
+      {
+        "field": "Company name",
+        "type": "nominal",
+        "title": "Company"
+      },
+      {
+        "field": "year",
+        "type": "quantitative",
+        "format": "d",
+        "title": "Year"
+      },
+      {
+        "field": "leakage",
+        "type": "quantitative",
+        "format": ".1f",
+        "title": "Leakage (Ml/d)"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1,
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "value": "#d0d0d0"
+        }
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "Company name"
+            ],
+            "on": "click",
+            "toggle": "true",
+            "clear": false
+          },
+          "bind": "legend",
+          "value": [
+            {
+              "Company name": "Thames Water"
+            },
+            {
+              "Company name": "Severn Trent Water"
+            },
+            {
+              "Company name": "United Utilities"
+            },
+            {
+              "Company name": "Yorkshire Water"
+            },
+            {
+              "Company name": "Anglian Water"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.5,
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "field": "Company name",
+          "type": "nominal",
+          "title": "Company",
+          "scale": {
+            "domain": [
+              "Affinity Water",
+              "Anglian Water",
+              "Bristol Water",
+              "Dŵr Cymru",
+              "Hafren Dyfrdwy",
+              "Northumbrian Water",
+              "Portsmouth Water",
+              "SES Water",
+              "Severn Trent Water",
+              "South East Water",
+              "South Staffordshire Water",
+              "South West Water",
+              "Southern Water",
+              "Thames Water",
+              "United Utilities",
+              "Wessex Water",
+              "Yorkshire Water"
+            ],
+            "range": [
+              "#8C564B",
+              "#C77C02",
+              "#00838F",
+              "#558B2F",
+              "#9E9D24",
+              "#455A64",
+              "#7B6A00",
+              "#AD1457",
+              "#1E4D6B",
+              "#F57C00",
+              "#00695C",
+              "#0277BD",
+              "#4527A0",
+              "#B8321F",
+              "#2E7D32",
+              "#8D6E63",
+              "#6A1B9A"
+            ]
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick",
+            "empty": false,
+            "value": 1
+          },
+          "value": 0
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "param": "pick",
+            "empty": false
+          }
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last_year"
+            }
+          ],
+          "groupby": [
+            "Company name"
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last_year"
+        },
+        {
+          "filter": "datum.leakage <= ymax"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 5,
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "Company name",
+          "type": "nominal"
+        },
+        "color": {
+          "field": "Company name",
+          "type": "nominal",
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 12,
+        "cursor": "pointer",
+        "clip": true
+      },
+      "encoding": {
+        "color": {
+          "value": "transparent"
+        }
+      }
+    }
+  ]
+}
