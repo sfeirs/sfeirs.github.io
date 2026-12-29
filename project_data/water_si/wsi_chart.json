@@ -1,9 +1,8 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "title": {
-    "text": "Ten out of 17 Companies Missed Their Water Supply Interruption (WSI) Target",
-    "subtitle": [
-  "Shown as minutes:seconds over (+) or under (−) each company’s target."
+    "text": "10 out of 17 companies missed their water supply interruption (WSI) target in 2025-26",
+    "subtitle": [ "Shown as minutes:seconds over (+) or under (−) each company’s 2025-26 WSI target."
 ],
     "anchor": "start",
     "fontSize": 17,
@@ -144,7 +143,7 @@
             ]
           },
           "axis": {
-            "title": "Time over (+) or under (−) the target per property, minutes:seconds",
+            "title": "Time over (+) or under (−) the target per company, minutes:seconds",
             "values": [
               -5,
               0,
@@ -317,11 +316,7 @@
     },
     {
       "data": {
-        "values": [
-          {
-            "t": "Ofwat WSI Definition: The length of time customers are without water because of supply interruptions lasting at least three hours. | Measured as the annual average number of minutes lost per customer.| Source: Ofwat, Water Company Operational Performance Report 2025-26 (data report)."
-          }
-        ]
+        "t": null
       },
       "mark": {
         "type": "text",
