@@ -2,9 +2,10 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "background": "transparent",
   "title": {
-    "text": "Who supplies drinking water in England and Wales?",
+    "text": "Thames Water supplies the most people with drinking water in England and Wales",
     "subtitle": [
-      "17 companies supply drinking water. Population data sourced from (ONS, mid-2025)."
+      "Water supply areas for the 17 main companies, ranked by population size served.",
+      "Hover over an area on the map or a name in the list to see population share."
     ],
     "anchor": "start",
     "fontSize": 18,
@@ -17,18 +18,18 @@
   },
   "hconcat": [
     {
-      "width": 540,
-      "height": 660,
+      "width": 600,
+      "height": 740,
       "projection": {
         "type": "mercator",
         "center": [
           -2.4,
           52.6
         ],
-        "scale": 3350,
+        "scale": 3700,
         "translate": [
-          270,
-          340
+          300,
+          380
         ]
       },
       "layer": [
@@ -86,8 +87,7 @@
           "encoding": {
             "color": {
               "condition": {
-                "param": "hover",
-                "empty": false,
+                "test": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))",
                 "value": "#1E4D6B"
               },
               "value": "#B9C3C2"
@@ -97,138 +97,286 @@
       ]
     },
     {
-      "width": 280,
-      "height": 660,
+      "width": 250,
+      "height": 740,
+      "data": {
+        "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/population_data/company_population_panel.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "size_rank": "number",
+            "pop_2025": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "calculate": "datum.company_code",
+          "as": "map_code"
+        },
+        {
+          "calculate": "datum.size_rank - 0.5",
+          "as": "r0"
+        },
+        {
+          "calculate": "datum.size_rank + 0.5",
+          "as": "r1"
+        }
+      ],
       "layer": [
         {
-          "data": {
-            "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/population_data/company_centroids_pop.csv",
-            "format": {
-              "type": "csv",
-              "parse": {
-                "pop_2024": "number",
-                "pop_2025": "number"
-              }
-            }
-          },
           "transform": [
             {
-              "calculate": "replace(replace(datum.company, ' (South West region)', ''), ' (Bristol region)', ' (Bristol)')",
-              "as": "display_name"
-            },
+              "filter": "datum.size_rank === 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "bottom",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#4D5E63",
+            "x": 6,
+            "y": 32
+          },
+          "encoding": {
+            "text": {
+              "value": "Water Companies (by population)"
+            }
+          }
+        },
+        {
+          "transform": [
             {
-              "calculate": "datum.company_code",
-              "as": "map_code"
+              "filter": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "color": "#D6E4E6",
+            "x": 0,
+            "x2": 250
+          },
+          "encoding": {
+            "y": {
+              "field": "r0",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.5,
+                  17.5
+                ],
+                "range": [
+                  40,
+                  448
+                ]
+              },
+              "axis": null
             },
+            "y2": {
+              "field": "r1"
+            }
+          }
+        },
+        {
+          "transform": [
             {
-              "joinaggregate": [
-                {
-                  "op": "sum",
-                  "field": "pop_2025",
-                  "as": "tot"
-                }
-              ]
+              "filter": "!((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 12.5,
+            "color": "#1B2A30",
+            "x": 6
+          },
+          "encoding": {
+            "y": {
+              "field": "size_rank",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.5,
+                  17.5
+                ],
+                "range": [
+                  40,
+                  448
+                ]
+              },
+              "axis": null
             },
+            "text": {
+              "field": "display_name"
+            }
+          }
+        },
+        {
+          "transform": [
             {
-              "window": [
-                {
-                  "op": "rank",
-                  "as": "rnk"
-                }
-              ],
-              "sort": [
-                {
-                  "field": "pop_2025",
-                  "order": "descending"
-                }
-              ]
+              "filter": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 12.5,
+            "fontWeight": "bold",
+            "color": "#1E4D6B",
+            "x": 6
+          },
+          "encoding": {
+            "y": {
+              "field": "size_rank",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.5,
+                  17.5
+                ],
+                "range": [
+                  40,
+                  448
+                ]
+              },
+              "axis": null
             },
+            "text": {
+              "field": "display_name"
+            }
+          }
+        },
+        {
+          "params": [
             {
-              "calculate": "format(datum.pop_2025 / 1000000, '.2f') + ' million residents'",
-              "as": "l2"
-            },
-            {
-              "calculate": "format(100 * datum.pop_2025 / datum.tot, '.1f') + '% of England and Wales'",
-              "as": "l3"
-            },
-            {
-              "calculate": "'Size rank: ' + datum.rnk + ' of 17'",
-              "as": "l4"
-            },
-            {
-              "filter": {
-                "param": "hover",
-                "empty": false
+              "name": "hover_list",
+              "select": {
+                "type": "point",
+                "on": "pointerover",
+                "clear": "pointerout",
+                "fields": [
+                  "map_code"
+                ]
               }
             }
           ],
-          "layer": [
-            {
-              "mark": {
-                "type": "text",
-                "align": "left",
-                "baseline": "top",
-                "fontSize": 17,
-                "fontWeight": "bold",
-                "color": "#1B2A30",
-                "x": 0,
-                "y": 240
+          "mark": {
+            "type": "rect",
+            "color": "#FFFFFF",
+            "opacity": 0.001,
+            "x": 0,
+            "x2": 250,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "y": {
+              "field": "r0",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0.5,
+                  17.5
+                ],
+                "range": [
+                  40,
+                  448
+                ]
               },
-              "encoding": {
-                "text": {
-                  "field": "display_name"
-                }
-              }
+              "axis": null
             },
-            {
-              "mark": {
-                "type": "text",
-                "align": "left",
-                "baseline": "top",
-                "fontSize": 14,
-                "color": "#1B2A30",
-                "x": 0,
-                "y": 270
-              },
-              "encoding": {
-                "text": {
-                  "field": "l2"
-                }
-              }
-            },
-            {
-              "mark": {
-                "type": "text",
-                "align": "left",
-                "baseline": "top",
-                "fontSize": 13,
-                "color": "#4D5E63",
-                "x": 0,
-                "y": 294
-              },
-              "encoding": {
-                "text": {
-                  "field": "l3"
-                }
-              }
-            },
-            {
-              "mark": {
-                "type": "text",
-                "align": "left",
-                "baseline": "top",
-                "fontSize": 13,
-                "color": "#4D5E63",
-                "x": 0,
-                "y": 316
-              },
-              "encoding": {
-                "text": {
-                  "field": "l4"
-                }
-              }
+            "y2": {
+              "field": "r1"
             }
-          ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 17,
+            "fontWeight": "bold",
+            "color": "#1B2A30",
+            "x": 6,
+            "y": 488
+          },
+          "encoding": {
+            "text": {
+              "field": "display_name"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 14,
+            "color": "#1B2A30",
+            "x": 6,
+            "y": 518
+          },
+          "encoding": {
+            "text": {
+              "field": "pop_label"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 13,
+            "color": "#4D5E63",
+            "x": 6,
+            "y": 542
+          },
+          "encoding": {
+            "text": {
+              "field": "share_label"
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "((length(data('hover_store')) > 0 && vlSelectionTest('hover_store', datum)) || (length(data('hover_list_store')) > 0 && vlSelectionTest('hover_list_store', datum)))"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 13,
+            "color": "#4D5E63",
+            "x": 6,
+            "y": 564
+          },
+          "encoding": {
+            "text": {
+              "field": "rank_label"
+            }
+          }
         },
         {
           "data": {
@@ -238,7 +386,7 @@
           },
           "transform": [
             {
-              "filter": "length(data('hover_store')) === 0"
+              "filter": "length(data('hover_store')) === 0 && length(data('hover_list_store')) === 0"
             }
           ],
           "mark": {
@@ -248,16 +396,16 @@
             "fontSize": 13,
             "fontStyle": "italic",
             "color": "#4D5E63",
-            "x": 0,
-            "y": 240,
+            "x": 6,
+            "y": 488,
             "lineHeight": 18
           },
           "encoding": {
             "text": {
               "value": [
-                "Hover over a company's",
-                "area to see the population",
-                "size it serves."
+                "Hover over an area on the map, or a",
+                "company in the list, to see the",
+                "population size it serves."
               ]
             }
           }
