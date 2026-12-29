@@ -6,7 +6,7 @@
   <title>Every Drop Counts: Diving into the Water Network in England and Wales</title>
 
   <!-- Page styles -->
-  <link rel="stylesheet" type="text/css" href="Example2.css">
+  <link rel="stylesheet" type="text/css" href="project.css">
 
   <!-- Vega-Lite, used to draw the charts -->
   <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
@@ -39,34 +39,66 @@
     <section class="band">
       <h2 id="aims">Aims</h2>
       <div class="prose">
-        <p class="placeholder-text">In 1989, the water sector in England and Wales privatized, and the Oftwat regulator was created. </p>
+        <p class="placeholder-text">In 1989, the water sector in England and Wales privatized, and the Ofwat regulator was created. </p>
       </div>
     </section>
 
 
-    <!-- ============ SECTION 1: rainfall ============ -->
+    <!-- ============ SECTION 1: water company boundaries & population ============ -->
     <section class="band">
       <h2 id="section-1">Who supplies the water in England and Wales?</h2>
-      <p class="section-intro placeholder-text">Water company boundaries in England and Wales</p>
+      <p class="section-intro placeholder-text">Water company boundaries and Population Pressures in England and Wales</p>
+
 
       <div class="chart-feature">
         <article class="chart-card">
-          <h3>List out the main companies by name and population size</h3>
-          <p class="chart-sub">After privatization, the 10 original Regional Water Authorities (RWAs) privatized.</p>
-          <p class="chart-note placeholder-text">Who supplies water where? Water supply areas of the main water companies. Note on the insets/NAVs [here]</p>
-          <figure class="chart" id="chart-1"></figure>
-          <p class="source">Source: Stream Platform (cite properly). ONS (cite LSOAs data)</p>
+
+          <h3>Water supply areas of the 17 main water companies and population pressures</h3>
+
+          <p class="chart-sub"></p>
+          
+          <figure class="chart" id="map-pop-chart"></figure>
+          <p class="chart-note placeholder-text">Note: The small white dots on the maps represent small new entrant/independent water companies (sometimes referred to as a NAV). 
+            For the purpose of this analysis, this information has been filtered out to show the main 17 water companies that supply water in England and Wales.</p>
+
+          <p class="source">Source: Stream Platform licensed under the <a href="https://creativecommons.org/licenses/by/4.0/deed.en?googsrc=ai-uk " target="_blank" rel="noopener"> CC BY 4.0 License</a>
+            <br>
+            Source: Office for National Statistics licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
+            <br>
+            Source: Contains OS data © Crown copyright and database right 2026
+        </p>
         </article>
       </div>
     </section>
 
 
-    <!-- ============ SECTION 2: water company boundaries ============ -->
+    <!-- ============ SECTION 2: water company performance ============ -->
     <section class="band">
-      <h2 id="section-2">Water Company Performance</h2>
+      <h2 id="section-2">How are water companies performing?</h2>
       <p class="section-intro placeholder-text">Leakage, Burst Repairs, and Mains Renewals</p>
 
+       <!-- Leakage targets: one main chart -->
       <div class="chart-feature">
+        <article class="chart-card">
+          <!-- <h3>Are companies achieving their leakage targets?</h3>
+          <p class="chart-sub">Leakage reduction since 2019-20 (3-year average). Choose a company from the menu.</p> -->
+          <!-- <p class="chart-note placeholder-text">Insert text here.</p> -->
+          <figure class="chart" id="chart-leakage-targets"></figure>
+          <br>
+          <p class="chart-note placeholder-text">Note: Northumbrian Water reports 2 regions for leakage : Northern region and Essex & Suffolk region. 
+            South Staffs Water reports 2 regions for leakage: South Staffordshire region and Cambridge region. For leakage, both regions must meet their target to pass the performance commitment overall.  
+            Bristol Water is now part of South West Water, but reported separately in the Ofwat data report.
+        </p>
+          <p class="source">Source: Ofwat, <a href="https://www.ofwat.gov.uk/regulated-companies/company-obligations/outcomes/water-company-operational-performance-report-wcopr-2025-26/?googsrc=ai-uk" target="_blank" rel="noopener"> Water Company Operational Performance Report 2025-26</a>
+           
+            <br>
+            The OPR data report 2025-26 is licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
+          </p>
+          <!-- <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p> -->
+        </article>
+      </div>
+
+      <!-- <div class="chart-feature">
         <article class="chart-card">
           <h3>Leakage (Ml/d) per water company over time</h3>
           <p class="chart-sub">Water supply areas of the main water companies</p>
@@ -74,7 +106,7 @@
           <figure class="chart" id="chart-company-map"></figure>
           <p class="source">Year = start of financial year, i.e. 2024 = 2024-25. Source: Ofwat (more specific)</p>
         </article>
-      </div>
+      </div> -->
 
        <!-- The leakage map: one main chart -->
       <div class="chart-feature">
@@ -85,17 +117,7 @@
         </article>
       </div>
 
-      <!-- Leakage targets: one main chart -->
-      <div class="chart-feature">
-        <article class="chart-card">
-          <h3>Are companies achieving their leakage targets?</h3>
-          <p class="chart-sub">Leakage reduction since 2019-20 (3-year average). Choose a company from the menu.</p>
-          <!-- <p class="chart-note placeholder-text">Insert text here.</p> -->
-          <figure class="chart" id="chart-leakage-targets"></figure>
-          <p class="source">Source: Ofwat, Water Company Operational Performance Report 2025-26</p>
-          <!-- <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p> -->
-        </article>
-      </div>
+     
 
 
        <div class="chart-feature">
@@ -169,7 +191,11 @@
           <p class="chart-sub">Insert subtitle here.</p>
           <p class="chart-note placeholder-text">Insert text here.</p>
           <figure class="chart" id="planned-reservoirs"></figure>
-          <p class="source">Source: UK Parliament: UIN HL7419</p>
+          <p class="source">Source: UK Parliament: UIN HL7419
+            <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/parliament_reservoirs/planned_reservoirs_HL7419.csv" target="_blank" rel="noopener">planned_reservoirs_HL7419.csv</a>
+            <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/parliament_reservoirs/parliament_reservoirs_api.ipynb" target="_blank" rel="noopener">Coding Notebook</a>
+          </p>
+          
         </article>
       </div>
     </section>
@@ -298,7 +324,7 @@
     // Which chart goes in which box: "box id": "spec file".
     // A box set to null shows a placeholder. When a chart is ready, replace null with its file name.
     const charts = {
-      "chart-1":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/water_companies_population_map.json",
+      "map-pop-chart":         "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/maps/water_companies_population_map.json",
       "chart-company-map":     "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/watercompanies_lineinteractive.json",
       "chart-company-a":       null,
       "chart-company-b":       null,
