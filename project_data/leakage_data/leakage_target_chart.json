@@ -1,6 +1,21 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "background": null,
+  "title": {
+    "text": "12 out of 19 areas fail to reach Ofwat leakage targets in 2025-26",
+    "subtitle": [
+      "Leakage reduction since 2019-20 (3-year average); points below the 2019-20 level line means less leakage.",
+      "Dashed line: Ofwat's targets set up to 2029-30. Choose a company from the dropdown menu below.",
+      "19 areas report leakage within 17 companies (see Note section below)."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "color": "#1B2A30",
+    "subtitleColor": "#4D5E63",
+    "offset": 40,
+    "font": "Georgia, 'Times New Roman', serif",
+    "subtitleFont": "Georgia, 'Times New Roman', serif"
+  },
   "params": [
     {
       "name": "company",
@@ -12,6 +27,7 @@
           "Anglian Water",
           "Dŵr Cymru",
           "Hafren Dyfrdwy",
+          "Northumbrian Water (Essex & Suffolk region)",
           "Northumbrian Water (Northern region)",
           "Portsmouth Water",
           "SES Water",
@@ -27,7 +43,28 @@
           "Wessex Water",
           "Yorkshire Water"
         ],
-        "name": "Company: "
+        "name": "Company: ",
+        "labels": [
+          "Affinity Water",
+          "Anglian Water",
+          "Dŵr Cymru",
+          "Hafren Dyfrdwy",
+          "Northumbrian (Essex & Suffolk)",
+          "Northumbrian (Northern)",
+          "Portsmouth Water",
+          "SES Water",
+          "Severn Trent Water",
+          "South East Water",
+          "South Staffs (Cambridge)",
+          "South Staffs (South Staffordshire)",
+          "South West Water (Bristol)",
+          "South West Water",
+          "Southern Water",
+          "Thames Water",
+          "United Utilities",
+          "Wessex Water",
+          "Yorkshire Water"
+        ]
       }
     }
   ],
@@ -41,20 +78,255 @@
       }
     }
   },
-  "vconcat": [
+  "width": 620,
+  "height": 340,
+  "layer": [
     {
-      "width": 620,
-      "height": 330,
-      "transform": [],
+      "data": {
+        "values": [
+          {
+            "x": 2025,
+            "x2": 2030.4
+          }
+        ]
+      },
+      "mark": {
+        "type": "rect",
+        "color": "#C9DADB",
+        "opacity": 0.45
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "x2": {
+          "field": "x2"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 2021.8,
+            "t": "ACTUAL"
+          },
+          {
+            "x": 2027.7,
+            "t": "TARGETS"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "top",
+        "dy": 8,
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "color": "#4D5E63",
+        "letterSpacing": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 0
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "color": "#4D5E63",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 2030.3,
+            "y": 0.8,
+            "t": "2019-20 level"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "fontSize": 10.5,
+        "fontStyle": "italic",
+        "color": "#4D5E63"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 8,
+        "opacity": 0.35
+      },
       "encoding": {
         "x": {
           "field": "year",
           "type": "quantitative",
           "scale": {
             "domain": [
-              2018.7,
-              2030
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Actual",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
             ]
+          }
+        },
+        "y2": {
+          "field": "Target"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.gap > 0",
+            "value": "#B8321F"
+          },
+          "value": "#2E7D3F"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company && datum.type === 'Target'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#4D6670",
+        "strokeDash": [
+          5,
+          4
+        ],
+        "strokeWidth": 2,
+        "point": {
+          "size": 36,
+          "color": "#4D6670"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
           },
           "axis": {
             "title": null,
@@ -69,702 +341,1002 @@
               2029
             ],
             "grid": false,
-            "labelExpr": "datum.value + '-' + substring(toString(datum.value + 1), 2)",
-            "labelAngle": 0
+            "labelAngle": 0,
+            "labelExpr": "datum.value + '-' + substring(toString(datum.value + 1), 2)"
           }
         },
         "y": {
-          "field": "reduction",
+          "field": "change",
           "type": "quantitative",
           "scale": {
             "domain": [
-              -20,
-              45
+              -45,
+              25
             ]
           },
           "axis": {
-            "title": null,
+            "title": "Change in leakage since 2019-20 (lower = less leakage)",
+            "titleFontWeight": "normal",
+            "titleColor": "#4D5E63",
+            "titlePadding": 10,
             "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'",
-            "gridColor": "#CFE0DF"
+            "gridColor": "#CFE0DF",
+            "values": [
+              -40,
+              -30,
+              -20,
+              -10,
+              0,
+              10,
+              20
+            ]
           }
+        },
+        "tooltip": [
+          {
+            "field": "year_label",
+            "title": "Year"
+          },
+          {
+            "field": "change",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Target: % less leakage than 2019-20"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company && datum.type === 'Actual'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#1E4D6B",
+        "strokeWidth": 3.5,
+        "point": {
+          "size": 70,
+          "color": "#1E4D6B",
+          "filled": true
         }
       },
-      "layer": [
-        {
-          "data": {
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "axis": {
+            "title": null,
             "values": [
-              {
-                "x": 2025,
-                "x2": 2030
-              }
+              2019,
+              2022,
+              2024,
+              2025,
+              2026,
+              2027,
+              2028,
+              2029
+            ],
+            "grid": false,
+            "labelAngle": 0,
+            "labelExpr": "datum.value + '-' + substring(toString(datum.value + 1), 2)"
+          }
+        },
+        "y": {
+          "field": "change",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
             ]
           },
-          "mark": {
-            "type": "rect",
-            "color": "#ffffff",
-            "opacity": 0.55
-          },
-          "encoding": {
-            "x": {
-              "field": "x",
-              "type": "quantitative"
-            },
-            "x2": {
-              "field": "x2"
-            },
-            "y": null
-          }
-        },
-        {
-          "data": {
+          "axis": {
+            "title": "Change in leakage since 2019-20 (lower = less leakage)",
+            "titleFontWeight": "normal",
+            "titleColor": "#4D5E63",
+            "titlePadding": 10,
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'",
+            "gridColor": "#CFE0DF",
             "values": [
-              {
-                "x": 2025.15,
-                "t": "TARGETS"
-              }
+              -40,
+              -30,
+              -20,
+              -10,
+              0,
+              10,
+              20
             ]
-          },
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "top",
-            "dy": 6,
-            "fontSize": 10,
-            "fontWeight": "bold",
-            "color": "#3F4F55",
-            "letterSpacing": 1
-          },
-          "encoding": {
-            "x": {
-              "field": "x",
-              "type": "quantitative"
-            },
-            "y": {
-              "value": 0
-            },
-            "text": {
-              "field": "t"
-            }
           }
         },
-        {
-          "data": {
-            "values": [
-              {
-                "x": 2018.85,
-                "t": "ACTUAL"
-              }
-            ]
+        "tooltip": [
+          {
+            "field": "year_label",
+            "title": "Year"
           },
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "baseline": "top",
-            "dy": 6,
-            "fontSize": 10,
-            "fontWeight": "bold",
-            "color": "#3F4F55",
-            "letterSpacing": 1
-          },
-          "encoding": {
-            "x": {
-              "field": "x",
-              "type": "quantitative"
-            },
-            "y": {
-              "value": 0
-            },
-            "text": {
-              "field": "t"
-            }
+          {
+            "field": "change",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Actual: % less leakage than 2019-20"
           }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
         },
         {
-          "data": {
-            "values": [
-              {}
-            ]
-          },
-          "mark": {
-            "type": "rule",
-            "color": "#8FA6AA"
-          },
-          "encoding": {
-            "y": {
-              "datum": 0
-            },
-            "x": null
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.type === 'Actual' && !(datum.company === company)"
-            }
-          ],
-          "mark": {
-            "type": "line",
-            "color": "#A9BFC3",
-            "strokeWidth": 1,
-            "opacity": 0.55
-          },
-          "encoding": {
-            "detail": {
-              "field": "company"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "filter": "datum.year === 2025"
-            },
-            {
-              "pivot": "type",
-              "value": "reduction",
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "isValid(datum.Actual) && isValid(datum.Target)"
-            },
-            {
-              "calculate": "datum.Target - datum.Actual",
-              "as": "gap"
-            },
-            {
-              "calculate": "datum.gap > 0 ? 'In 2025-26: ' + format(datum.gap, '.1f') + ' percentage points behind target' : 'In 2025-26: ' + format(-datum.gap, '.1f') + ' percentage points ahead of target'",
-              "as": "gap_label"
-            }
-          ],
-          "layer": [
-            {
-              "mark": {
-                "type": "rule",
-                "strokeWidth": 8,
-                "opacity": 0.65
-              },
-              "encoding": {
-                "y": {
-                  "field": "Actual",
-                  "type": "quantitative"
-                },
-                "y2": {
-                  "field": "Target"
-                },
-                "color": {
-                  "condition": {
-                    "test": "datum.gap > 0",
-                    "value": "#C8361F"
-                  },
-                  "value": "#2F8F46"
-                }
-              }
-            },
-            {
-              "mark": {
-                "type": "text",
-                "align": "left",
-                "baseline": "top",
-                "fontSize": 13,
-                "fontWeight": "bold"
-              },
-              "encoding": {
-                "y": {
-                  "value": -14
-                },
-                "text": {
-                  "field": "gap_label"
-                },
-                "color": {
-                  "condition": {
-                    "test": "datum.gap > 0",
-                    "value": "#B8321F"
-                  },
-                  "value": "#2E7D3F"
-                },
-                "x": {
-                  "value": 0
-                }
-              }
-            }
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year",
+            "year_label"
           ]
         },
         {
-          "transform": [
-            {
-              "filter": "datum.company === company && datum.type === 'Target'"
-            }
-          ],
-          "mark": {
-            "type": "line",
-            "color": "#4D6670",
-            "strokeDash": [
-              5,
-              4
-            ],
-            "strokeWidth": 2,
-            "point": {
-              "size": 36,
-              "color": "#4D6670"
-            }
-          },
-          "encoding": {
-            "tooltip": [
-              {
-                "field": "year_label",
-                "title": "Year"
-              },
-              {
-                "field": "reduction",
-                "title": "Target reduction (%)"
-              }
-            ]
-          }
+          "calculate": "(datum.Actual > 0 ? '+' : '') + format(datum.Actual, '.1f') + '%'",
+          "as": "alab"
         },
         {
-          "transform": [
-            {
-              "filter": "datum.company === company && datum.type === 'Target' && datum.year === 2029"
-            },
-            {
-              "calculate": "'Target ' + (datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "align": "left",
-            "dx": 8,
-            "fontSize": 11,
-            "color": "#2E3F45"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
+          "calculate": "isValid(datum.Target) ? (datum.Target > 0 ? '+' : '') + format(datum.Target, '.1f') + '%' : null",
+          "as": "tlab"
         },
         {
-          "transform": [
-            {
-              "filter": "datum.company === company && datum.type === 'Actual'"
-            }
-          ],
-          "mark": {
-            "type": "line",
-            "color": "#1E4D6B",
-            "strokeWidth": 3.5,
-            "point": {
-              "size": 70,
-              "color": "#1E4D6B",
-              "filled": true
-            }
-          },
-          "encoding": {
-            "tooltip": [
-              {
-                "field": "year_label",
-                "title": "Year"
-              },
-              {
-                "field": "reduction",
-                "title": "Actual reduction (%)"
-              }
-            ]
-          }
+          "calculate": "isValid(datum.Target) && isValid(datum.Actual) && datum.Actual < datum.Target ? 16 : -14",
+          "as": "ady"
         },
         {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Actual' && datum.year > 2019 && !(datum.year === 2025 && datum.reduction < datum.top)"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 12,
-            "fontWeight": "bold",
-            "dy": -14,
-            "color": "#E6F3F2",
-            "stroke": "#E6F3F2",
-            "strokeWidth": 4,
-            "strokeJoin": "round"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
+          "filter": "datum.year === 2029 && isValid(datum.Target)"
         },
         {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Actual' && datum.year > 2019 && !(datum.year === 2025 && datum.reduction < datum.top)"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 12,
-            "fontWeight": "bold",
-            "dy": -14,
-            "color": "#1E4D6B"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Actual' && datum.year === 2025 && datum.reduction < datum.top"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 12,
-            "fontWeight": "bold",
-            "dy": 17,
-            "color": "#E6F3F2",
-            "stroke": "#E6F3F2",
-            "strokeWidth": 4,
-            "strokeJoin": "round"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Actual' && datum.year === 2025 && datum.reduction < datum.top"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 12,
-            "fontWeight": "bold",
-            "dy": 17,
-            "color": "#1E4D6B"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Target' && datum.year === 2025 && !(datum.year === 2025 && datum.reduction < datum.top)"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 11,
-            "dy": -13,
-            "color": "#E6F3F2",
-            "stroke": "#E6F3F2",
-            "strokeWidth": 4,
-            "strokeJoin": "round"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Target' && datum.year === 2025 && !(datum.year === 2025 && datum.reduction < datum.top)"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 11,
-            "dy": -13,
-            "color": "#2E3F45"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Target' && datum.year === 2025 && datum.reduction < datum.top"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 11,
-            "dy": 16,
-            "color": "#E6F3F2",
-            "stroke": "#E6F3F2",
-            "strokeWidth": 4,
-            "strokeJoin": "round"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
-        },
-        {
-          "transform": [
-            {
-              "filter": "datum.company === company"
-            },
-            {
-              "joinaggregate": [
-                {
-                  "op": "max",
-                  "field": "reduction",
-                  "as": "top"
-                }
-              ],
-              "groupby": [
-                "company",
-                "year"
-              ]
-            },
-            {
-              "filter": "datum.type === 'Target' && datum.year === 2025 && datum.reduction < datum.top"
-            },
-            {
-              "calculate": "(datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
-              "as": "lab"
-            }
-          ],
-          "mark": {
-            "type": "text",
-            "fontSize": 11,
-            "dy": 16,
-            "color": "#2E3F45"
-          },
-          "encoding": {
-            "text": {
-              "field": "lab"
-            }
-          }
+          "calculate": "datum.year === 2029 ? '2029-30 target: ' + datum.tlab : datum.tlab",
+          "as": "tl"
         }
-      ]
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "dy": 18,
+        "color": "#E6F3F2",
+        "stroke": "#E6F3F2",
+        "strokeWidth": 4,
+        "strokeJoin": "round",
+        "align": "right",
+        "dx": 6
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Target",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "tl"
+        }
+      }
     },
     {
-      "data": {
-        "values": [
-          {
-            "line": "Each point is a 3-year average (2025-26 = average of 2023-24, 2024-25 and 2025-26).",
-            "i": 1
-          },
-          {
-            "line": "The report shows the % reduction in leakage from 2019-20 (the baseline), i.e. 2019-20 is 0%.",
-            "i": 2
-          },
-          {
-            "line": "Above 0 = less leakage compared to 2019-20; below 0 = more. Grey lines represent other companies for comparison.",
-            "i": 3
-          },
-          {
-            "line": "Source: Ofwat, Water Company Operational Performance Report 2025-26 (data report).",
-            "i": 4
-          }
-        ]
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year",
+            "year_label"
+          ]
+        },
+        {
+          "calculate": "(datum.Actual > 0 ? '+' : '') + format(datum.Actual, '.1f') + '%'",
+          "as": "alab"
+        },
+        {
+          "calculate": "isValid(datum.Target) ? (datum.Target > 0 ? '+' : '') + format(datum.Target, '.1f') + '%' : null",
+          "as": "tlab"
+        },
+        {
+          "calculate": "isValid(datum.Target) && isValid(datum.Actual) && datum.Actual < datum.Target ? 16 : -14",
+          "as": "ady"
+        },
+        {
+          "filter": "datum.year === 2029 && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.year === 2029 ? '2029-30 target: ' + datum.tlab : datum.tlab",
+          "as": "tl"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "dy": 18,
+        "color": "#2E3F45",
+        "align": "right",
+        "dx": 6
       },
-      "transform": [],
-      "width": 620,
-      "height": 80,
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Target",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "tl"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "datum.gap > 0 ? 'In 2025-26: ' + format(datum.gap, '.1f') + ' percentage points behind target' : 'In 2025-26: ' + format(-datum.gap, '.1f') + ' percentage points ahead of target'",
+          "as": "line2"
+        }
+      ],
       "mark": {
         "type": "text",
         "align": "left",
         "baseline": "top",
-        "fontSize": 11
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "x": 0,
+        "y": -30
       },
       "encoding": {
-        "x": {
-          "value": 0
-        },
-        "y": {
-          "field": "i",
-          "type": "ordinal",
-          "axis": null
-        },
         "text": {
-          "field": "line"
+          "field": "line2"
         },
         "color": {
           "condition": {
-            "test": "datum.i === 4",
-            "value": "#5F7479"
+            "test": "datum.gap > 0",
+            "value": "#B8321F"
           },
-          "value": "#2E3F45"
+          "value": "#2E7D3F"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        }
+      ],
+      "mark": {
+        "type": "point",
+        "size": 420,
+        "filled": false,
+        "strokeWidth": 3,
+        "opacity": 0.7
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Actual",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.gap > 0",
+            "value": "#B8321F"
+          },
+          "value": "#2E7D3F"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Actual ' + (datum.Actual > 0 ? '+' : '') + format(datum.Actual, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "datum.Actual >= datum.Target"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "bottom",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#E6F3F2",
+        "stroke": "#E6F3F2",
+        "strokeWidth": 4,
+        "strokeJoin": "round",
+        "dy": -20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Actual",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Actual ' + (datum.Actual > 0 ? '+' : '') + format(datum.Actual, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "!(datum.Actual >= datum.Target)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "top",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#E6F3F2",
+        "stroke": "#E6F3F2",
+        "strokeWidth": 4,
+        "strokeJoin": "round",
+        "dy": 20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Actual",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Actual ' + (datum.Actual > 0 ? '+' : '') + format(datum.Actual, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "datum.Actual >= datum.Target"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "bottom",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#1E4D6B",
+        "dy": -20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Actual",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Actual ' + (datum.Actual > 0 ? '+' : '') + format(datum.Actual, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "!(datum.Actual >= datum.Target)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "top",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#1E4D6B",
+        "dy": 20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Actual",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Target ' + (datum.Target > 0 ? '+' : '') + format(datum.Target, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "datum.Target > datum.Actual"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "bottom",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "color": "#E6F3F2",
+        "stroke": "#E6F3F2",
+        "strokeWidth": 4,
+        "strokeJoin": "round",
+        "dy": -20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Target",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Target ' + (datum.Target > 0 ? '+' : '') + format(datum.Target, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "!(datum.Target > datum.Actual)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "top",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "color": "#E6F3F2",
+        "stroke": "#E6F3F2",
+        "strokeWidth": 4,
+        "strokeJoin": "round",
+        "dy": 20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Target",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Target ' + (datum.Target > 0 ? '+' : '') + format(datum.Target, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "datum.Target > datum.Actual"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "bottom",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "color": "#2E3F45",
+        "dy": -20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Target",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.company === company"
+        },
+        {
+          "filter": "datum.year === 2025"
+        },
+        {
+          "pivot": "type",
+          "value": "change",
+          "groupby": [
+            "company",
+            "year"
+          ]
+        },
+        {
+          "filter": "isValid(datum.Actual) && isValid(datum.Target)"
+        },
+        {
+          "calculate": "datum.Actual - datum.Target",
+          "as": "gap"
+        },
+        {
+          "calculate": "(datum.Actual <= 0 ? 'Leakage down ' + format(-datum.Actual, '.1f') + '%' : 'Leakage up ' + format(datum.Actual, '.1f') + '%') + ' since 2019-20, against a target to cut it by ' + format(-datum.Target, '.1f') + '%'",
+          "as": "line1"
+        },
+        {
+          "calculate": "'Target ' + (datum.Target > 0 ? '+' : '') + format(datum.Target, '.1f') + '%'",
+          "as": "t"
+        },
+        {
+          "filter": "!(datum.Target > datum.Actual)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "dx": 0,
+        "baseline": "top",
+        "fontSize": 12,
+        "fontWeight": "normal",
+        "color": "#2E3F45",
+        "dy": 20
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              2018.6,
+              2030.4
+            ],
+            "nice": false,
+            "zero": false
+          }
+        },
+        "y": {
+          "field": "Target",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -45,
+              25
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
         }
       }
     }
   ],
-  "spacing": 28,
   "config": {
     "view": {
       "stroke": null
     },
-    "font": "Georgia, serif",
+    "font": "Georgia, 'Times New Roman', serif",
     "axis": {
       "labelColor": "#33454B",
       "labelFontSize": 12,
-      "gridColor": "#CFE0DF",
-      "domainColor": "#6B7F84",
-      "tickColor": "#6B7F84"
+      "domain": false,
+      "ticks": false
     }
-  }
+  },
+  "transform": [
+    {
+      "calculate": "-datum.reduction",
+      "as": "change"
+    }
+  ]
 }
