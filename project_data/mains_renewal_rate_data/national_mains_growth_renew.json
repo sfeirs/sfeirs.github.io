@@ -16,7 +16,7 @@
     "subtitleFont": "Georgia, 'Times New Roman', serif"
   },
   "data": {
-    "url": "national_mains_growth_renewal.csv",
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/mains_renewal_rate_data/national_mains_growth_renewal.csv",
     "format": {
       "type": "csv",
       "parse": {
