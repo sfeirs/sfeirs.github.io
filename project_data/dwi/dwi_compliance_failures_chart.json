@@ -1,0 +1,413 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": null,
+  "title": {
+    "text": "Top 50 water quality events in England: Structural failures were the most common cause, 2025",
+    "subtitle": [
+      "Each square is one of the top 50 drinking water quality events in England, 2025.",
+      "Red boxes show structural failures at service reservoirs. Hover for each event."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "color": "#1B2A30",
+    "subtitleColor": "#4D5E63",
+    "offset": 14,
+    "font": "Georgia, 'Times New Roman', serif",
+    "subtitleFont": "Georgia, 'Times New Roman', serif"
+  },
+  "data": {
+    "url": "dwi_compliance_failures_events.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "ERI": "number",
+        "service_reservoir": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.service_reservoir",
+      "as": "hl_n"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "pos"
+        }
+      ],
+      "groupby": [
+        "cat"
+      ],
+      "sort": [
+        {
+          "field": "hl_n",
+          "order": "descending"
+        },
+        {
+          "field": "ERI",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "count",
+          "as": "cat_n"
+        }
+      ],
+      "groupby": [
+        "cat"
+      ]
+    },
+    {
+      "calculate": "datum.cat === 'Other – no cause found' ? -3 : datum.cat === 'Other – cause found' ? -2 : datum.cat === 'Deliberate Sabotage' ? -1 : datum.cat_n",
+      "as": "cat_sort"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "eid"
+        }
+      ]
+    },
+    {
+      "calculate": "split(replace(replace(datum['Event name'], / [–-] /g, '\\n'), /([^\\n]{1,28})(\\s+|$)/g, '$1\\n'), '\\n')",
+      "as": "title_lines"
+    },
+    {
+      "calculate": "split(datum.cause_main + (datum.cause_detail ? '\\n' + replace(datum.cause_detail, /([^\\n]{1,40})(\\s+|$)/g, '$1\\n') : ''), '\\n')",
+      "as": "cause_lines"
+    },
+    {
+      "calculate": "10 + 20 * (length(datum.title_lines) - (peek(datum.title_lines) === '' ? 1 : 0)) + 6",
+      "as": "y_company"
+    },
+    {
+      "calculate": "datum.y_company + 24",
+      "as": "y_cause"
+    },
+    {
+      "calculate": "datum.y_cause + 18 * (length(datum.cause_lines) - (peek(datum.cause_lines) === '' ? 1 : 0)) + 6",
+      "as": "y_eri"
+    },
+    {
+      "calculate": "datum.y_eri + 22",
+      "as": "y_note"
+    }
+  ],
+  "hconcat": [
+    {
+      "width": {
+        "step": 26
+      },
+      "height": {
+        "step": 26
+      },
+      "encoding": {
+        "y": {
+          "field": "cat",
+          "type": "nominal",
+          "sort": {
+            "field": "cat_sort",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "labelFontSize": 12.5,
+            "labelColor": "#1B2A30",
+            "labelLimit": 260,
+            "domain": false,
+            "ticks": false,
+            "labelPadding": 10
+          }
+        }
+      },
+      "layer": [
+        {
+          "params": [
+            {
+              "name": "pick",
+              "select": {
+                "type": "point",
+                "on": "pointerover",
+                "clear": "pointerout",
+                "fields": [
+                  "eid"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "square",
+            "size": 340,
+            "filled": true,
+            "opacity": 1,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "x": {
+              "field": "pos",
+              "type": "ordinal",
+              "axis": null
+            },
+            "color": {
+              "condition": {
+                "test": "datum.service_reservoir === 1",
+                "value": "#B8321F"
+              },
+              "value": "#1E4D6B"
+            },
+            "stroke": {
+              "condition": {
+                "param": "pick",
+                "empty": false,
+                "value": "#1B2A30"
+              },
+              "value": null
+            },
+            "strokeWidth": {
+              "value": 2.5
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "datum.pos === datum.cat_n"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 16,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#1B2A30",
+            "baseline": "middle"
+          },
+          "encoding": {
+            "x": {
+              "field": "pos",
+              "type": "ordinal"
+            },
+            "text": {
+              "field": "cat_n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 300,
+      "height": 338,
+      "layer": [
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "pick",
+                "empty": false
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 15,
+            "fontWeight": "bold",
+            "color": "#1B2A30",
+            "x": 0,
+            "limit": 300,
+            "lineHeight": 20
+          },
+          "encoding": {
+            "text": {
+              "field": "title_lines"
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "pick",
+                "empty": false
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 13,
+            "fontWeight": "normal",
+            "color": "#1B2A30",
+            "x": 0,
+            "limit": 300
+          },
+          "encoding": {
+            "text": {
+              "field": "company"
+            },
+            "y": {
+              "field": "y_company",
+              "type": "quantitative",
+              "scale": null
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "pick",
+                "empty": false
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 12.5,
+            "fontWeight": "normal",
+            "color": "#4D5E63",
+            "x": 0,
+            "limit": 300,
+            "lineHeight": 18
+          },
+          "encoding": {
+            "text": {
+              "field": "cause_lines"
+            },
+            "y": {
+              "field": "y_cause",
+              "type": "quantitative",
+              "scale": null
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "pick",
+                "empty": false
+              }
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 12.5,
+            "fontWeight": "normal",
+            "color": "#4D5E63",
+            "x": 0,
+            "limit": 300
+          },
+          "encoding": {
+            "text": {
+              "field": "eri_label"
+            },
+            "y": {
+              "field": "y_eri",
+              "type": "quantitative",
+              "scale": null
+            }
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": {
+                "param": "pick",
+                "empty": false
+              }
+            },
+            {
+              "filter": "datum.service_reservoir === 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 12.5,
+            "fontWeight": "bold",
+            "color": "#B8321F",
+            "x": 0,
+            "limit": 300
+          },
+          "encoding": {
+            "text": {
+              "value": "Failure at a service reservoir"
+            },
+            "y": {
+              "field": "y_note",
+              "type": "quantitative",
+              "scale": null
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {}
+            ]
+          },
+          "transform": [
+            {
+              "filter": "length(data('pick_store')) === 0"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 13,
+            "fontStyle": "italic",
+            "color": "#4D5E63",
+            "x": 0,
+            "lineHeight": 18
+          },
+          "encoding": {
+            "text": {
+              "value": [
+                "Hover over a square to see",
+                "the event, the company and",
+                "its recorded cause."
+              ]
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "spacing": 36,
+  "padding": {
+    "left": 14,
+    "right": 10,
+    "top": 5,
+    "bottom": 5
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, 'Times New Roman', serif"
+  }
+}
