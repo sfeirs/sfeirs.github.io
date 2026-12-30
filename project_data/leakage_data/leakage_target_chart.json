@@ -69,7 +69,7 @@
     }
   ],
   "data": {
-    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_data/leakage_targets.csv",
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_data/leakage_targets_final_long.csv",
     "format": {
       "type": "csv",
       "parse": {
