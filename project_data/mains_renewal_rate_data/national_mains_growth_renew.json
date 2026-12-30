@@ -1,0 +1,255 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Potable mains network has grown faster than it has been renewed in England and Wales",
+    "subtitle": [
+      "Total length of water mains each year (net network growth) compared to length of existing mains renewed.",
+      "Hover over points for details."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "color": "#1B2A30",
+    "subtitleColor": "#4D5E63",
+    "offset": 14,
+    "font": "Georgia, 'Times New Roman', serif",
+    "subtitleFont": "Georgia, 'Times New Roman', serif"
+  },
+  "data": {
+    "url": "national_mains_growth_renewal.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "km_renewed": "number",
+        "growth_km": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.year >= 2012"
+    }
+  ],
+  "width": 620,
+  "height": 300,
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2012,
+          2025.6
+        ],
+        "nice": false
+      },
+      "axis": {
+        "values": [
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "labelExpr": "datum.value + '-' + substring(toString(datum.value + 1), 2)",
+        "labelAngle": -45,
+        "grid": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "area",
+        "opacity": 0.12,
+        "color": "#9DAEB0"
+      },
+      "encoding": {
+        "y": {
+          "field": "km_renewed",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "growth_km"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#9DAEB0",
+        "strokeWidth": 3,
+        "point": {
+          "filled": true,
+          "size": 36,
+          "color": "#9DAEB0"
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "growth_km",
+          "type": "quantitative",
+          "title": "Km per year",
+          "scale": {
+            "domain": [
+              0,
+              1800
+            ]
+          },
+          "axis": {
+            "format": ",d",
+            "grid": true,
+            "gridColor": "#CFE0DF"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#1E4D6B",
+        "strokeWidth": 3,
+        "point": {
+          "filled": true,
+          "size": 36,
+          "color": "#1E4D6B"
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "km_renewed",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year === 2025"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#1E4D6B",
+            "baseline": "middle"
+          },
+          "encoding": {
+            "y": {
+              "field": "km_renewed",
+              "type": "quantitative"
+            },
+            "text": {
+              "value": "Renewed mains"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 8,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#7C8E90",
+            "baseline": "middle"
+          },
+          "encoding": {
+            "y": {
+              "field": "growth_km",
+              "type": "quantitative"
+            },
+            "text": {
+              "value": "Network growth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "params": [
+        {
+          "name": "hov",
+          "select": {
+            "type": "point",
+            "on": "pointerover",
+            "clear": "pointerout",
+            "nearest": true,
+            "fields": [
+              "year"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#4D5E63",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "opacity": {
+          "condition": {
+            "param": "hov",
+            "empty": false,
+            "value": 0.6
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "year_label",
+            "title": "Year"
+          },
+          {
+            "field": "growth_km",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Network growth (km)"
+          },
+          {
+            "field": "km_renewed",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Renewed mains (km)"
+          }
+        ]
+      }
+    }
+  ],
+  "padding": {
+    "left": 10,
+    "right": 110,
+    "top": 5,
+    "bottom": 5
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, 'Times New Roman', serif",
+    "axis": {
+      "labelColor": "#33454B",
+      "titleColor": "#4D5E63",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12,
+      "domain": false,
+      "ticks": false
+    }
+  }
+}
