@@ -17,7 +17,7 @@
     "subtitleFont": "Georgia, 'Times New Roman', serif"
   },
   "data": {
-    "url": "dwi_compliance_failures_events.csv",
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_compliance_failures_events.csv",
     "format": {
       "type": "csv",
       "parse": {
