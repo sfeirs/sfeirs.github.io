@@ -1,0 +1,15 @@
+company_code,company,tanks_in_date,tanks_overdue,overdue_pct,country,total_tanks
+ANH,Anglian Water,732,52,6.63,England,784
+BRL,South West Water (Bristol),181,0,0.0,England,181
+NES,Northumbrian Water,518,7,1.33,England,525
+PRT,Portsmouth Water,34,3,8.11,England,37
+SES,SES Water,68,4,5.56,England,72
+SEW,South East Water,310,35,10.14,England,345
+SRN,Southern Water,330,5,1.49,England,335
+SVE,Severn Trent Water,797,37,4.44,England,834
+SWB,South West Water,483,16,3.21,England,499
+TMS,Thames Water,644,18,2.72,England,662
+UUW,United Utilities,639,5,0.78,England,644
+WSX,Wessex Water,560,5,0.88,England,565
+HDD,Hafren Dyfrdwy,112,7,5.88,Wales,119
+WSH,Dŵr Cymru,692,1,0.14,Wales,693
