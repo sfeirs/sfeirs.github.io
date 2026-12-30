@@ -1,0 +1,146 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "The percentage of tanks overdue for inspection in England and Wales, 2025",
+    "subtitle": [
+      "Percentage of each company's service reservoirs and treated water tanks not inspected within ten years." ,
+      "Hover over each bar for more information."
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 13,
+    "color": "#1B2A30",
+    "subtitleColor": "#4D5E63",
+    "offset": 14,
+    "font": "Georgia, 'Times New Roman', serif",
+    "subtitleFont": "Georgia, 'Times New Roman', serif"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_tank_inspections_2025.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "tanks_overdue": "number",
+        "total_tanks": "number",
+        "overdue_pct": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "format(datum.overdue_pct, '.1f') + '%'",
+      "as": "lab"
+    }
+  ],
+  "width": 420,
+  "height": {
+    "step": 24
+  },
+  "encoding": {
+    "y": {
+      "field": "company",
+      "type": "nominal",
+      "sort": {
+        "field": "overdue_pct",
+        "op": "max",
+        "order": "descending"
+      },
+      "axis": {
+        "title": null,
+        "labelFontSize": 12.5,
+        "labelColor": "#1B2A30",
+        "labelLimit": 240
+      }
+    },
+    "tooltip": [
+      {
+        "field": "company",
+        "title": "Company"
+      },
+      {
+        "field": "lab",
+        "title": "Tanks overdue (%)"
+      },
+      {
+        "field": "tanks_overdue",
+        "title": "Tanks overdue"
+      },
+      {
+        "field": "total_tanks",
+        "title": "Total tanks"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.62
+        },
+        "color": "#B8321F",
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "overdue_pct",
+          "type": "quantitative",
+          "title": "Percentage of tanks overdue for inspection (%)",
+          "scale": {
+            "domain": [
+              0,
+              12
+            ]
+          },
+          "axis": {
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelExpr": "datum.value + '%'",
+            "grid": true,
+            "gridColor": "#CFE0DF"
+          }
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 12,
+        "baseline": "middle",
+        "color": "#1B2A30"
+      },
+      "encoding": {
+        "x": {
+          "field": "overdue_pct",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, 'Times New Roman', serif",
+    "axis": {
+      "labelColor": "#33454B",
+      "titleColor": "#4D5E63",
+      "titleFontWeight": "normal",
+      "titleFontSize": 12,
+      "domain": false,
+      "ticks": false
+    }
+  }
+}
