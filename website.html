@@ -158,6 +158,42 @@
 
     <section id = "cc8">
         <h2> CC8. Big Data. Extracting a story from millions of prices</h2>
+        <div class="chart-grid">
+            <article class="chart-card">
+                <figure id="Location14"></figure>
+
+                <aside class="method-note">
+                    <h3>Steps:</h3>
+                    <ol>
+                    <li><strong>Filtered</strong> London cafes starting from year 2017 – 2026.</li>
+                    <li><strong>Checked</strong> spelling to include misspelled items/ check that each item was classified as a drink.</li>
+                    <li><strong>Summed</strong> the counts of cafes offering each drink (at least once) per year (True ==1/False ==0).</li>
+                    <li><strong>Divided</strong> the number of cafes offering the drink per year by the total number of cafes per year.</li>
+                    </ol>
+                    <p class="method-caveat">Source: LSE Growth Lab, AutoCPI (menu photos)</p>
+                </aside>
+
+                
+            </article>
+            
+            
+            <article class="chart-card">
+                <figure id="Location15"></figure> 
+                <aside class="method-note">
+                    <h3>Steps:</h3>
+                    <ol>
+                    <li><strong>Filtered</strong> bakery items in London in/after 2018.</li>
+                    <li><strong>Searched</strong> sticky toffee pudding (STP) items in London, filtering items as desserts.</li>
+                    <li><strong>Found</strong> Pub & bar had more STP dessert items compared to Bakery & dessert, so focused on Pub & bar instead.</li>
+                    <li><strong>Calculated</strong> the median price of STP per year for each pub.</li>
+                    <li><strong>Then</strong> calculated the median price across all pubs from 2018-2026 to show the price trend.</li>
+                    </ol>
+                    <p class="method-caveat">Source: LSE Growth Lab, AutoCPI (menu photos)</p>
+                </aside>
+            </article>
+        </div>
+        
+
         
    
   
@@ -217,6 +253,8 @@
         vegaEmbed('#Location11', "cc5map.json");
         vegaEmbed('#Location12', "RaisedReservoirsWales.json");
         vegaEmbed('#Location13', "RaisedReservoirsWales_Chloropleth.json");
+        vegaEmbed('#Location14', "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc8/cc8_matcha_chart.json");
+        vegaEmbed('#Location15', "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc8/cc8_stp_chart.json");
 
         vegaEmbed("#Location16", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/ofwat_leakage_interactivedata.json");
         vegaEmbed("#Location17", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/watercompanies_lineinteractive.json");
