@@ -1,0 +1,68 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 560,
+  "height": 320,
+  "title": {
+    "text": "The Rise of Matcha in London Cafés",
+    "subtitle": ["Percentage of cafés with at least one matcha drink on the menu, by year.",
+                 "Each café is counted once per year. *2026: covers Jan to 9 July 2026."],
+    "anchor": "start", "fontSize": 16, "subtitleColor": "#555", "offset": 10
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc8/matcha_spread.csv",
+    "format": {"parse": {"year": "number", "share": "number",
+                         "venues_total": "number", "venues_with": "number"}}
+  },
+  "encoding": {
+    "x": {"field": "year", "type": "quantitative",
+          "scale": {"nice": false},
+          "axis": {"format": "d", "tickMinStep": 1,
+                   "labelExpr": "datum.value == 2026 ? '2026*' : datum.label"},
+          "title": null},
+    "y": {"field": "share", "type": "quantitative",
+          "axis": {"format": "%"}, "title": "Percentage of cafés"},
+    "color": {"field": "drink", "type": "nominal", "legend": null,
+              "scale": {"domain": ["Matcha", "Cappuccino", "Cortado", "Cold brew"],
+                        "range": ["#3a8f4d", "#a3a3a3", "#a3a3a3", "#a3a3a3"]}},
+    "detail": {"field": "drink", "type": "nominal"}
+  },
+  "layer": [
+    {
+      "mark": {"type": "line", "interpolate": "monotone"},
+      "encoding": {
+        "strokeWidth": {"condition": {"test": "datum.drink == 'Matcha'", "value": 3.5}, "value": 1.6}
+      }
+    },
+    {
+      "mark": {"type": "point", "filled": true},
+      "encoding": {
+        "size": {"condition": {"test": "datum.drink == 'Matcha'", "value": 55}, "value": 20},
+        "tooltip": [
+          {"field": "drink", "title": "Drink"},
+          {"field": "year_label", "title": "Year"},
+          {"field": "share", "format": ".1%", "title": "Share of cafés"},
+          {"field": "venues_with", "title": "Cafés listing it"},
+          {"field": "venues_total", "title": "Cafés in data that year"}
+        ]
+      }
+    },
+    {
+      "transform": [
+        {"joinaggregate": [{"op": "max", "field": "year", "as": "last_year"}], "groupby": ["drink"]},
+        {"filter": "datum.year == datum.last_year"},
+        {"calculate": "datum.drink + ' ' + format(datum.share, '.0%')", "as": "label"}
+      ],
+      "mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 11},
+      "encoding": {
+        "text": {"field": "label"},
+        "fontWeight": {"condition": {"test": "datum.drink == 'Matcha'", "value": "bold"}, "value": "normal"}
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelFontSize": 11, "titleFontSize": 12, "labelColor": "#444", "titleColor": "#444",
+             "gridColor": "#eee", "domainColor": "#999", "tickColor": "#999"},
+    "font": "Helvetica, Arial, sans-serif"
+  }
+}

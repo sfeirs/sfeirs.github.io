@@ -1,0 +1,64 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 560,
+  "height": 320,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "title": {
+    "text": "Sticky Toffee Pudding prices increase across London pubs",
+    "subtitle": ["Bars show 25th to 75th percentile range of pubs. The white line shows the median price.",
+                 "Each pub counted once per year. *2026 (lighter bar) covers Jan to 9 July 2026." ,
+                 "Source: LSE Growth Lab, AutoCPI (menu photos)"],
+    "anchor": "start", "fontSize": 16, "subtitleColor": "#555"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc8/sticky_toffee_trend.csv",
+    "format": {"parse": {"year": "number", "median_price": "number", "p25": "number",
+                         "p75": "number", "venues": "number"}}
+  },
+  "encoding": {
+    "x": {"field": "year_label", "type": "ordinal", "sort": {"field": "year"},
+          "axis": {"labelAngle": 0, "labelExpr": "datum.value == '2026 (Jan–Jul)' ? '2026*' : datum.label"},
+          "title": null}
+  },
+  "layer": [
+    {
+      "description": "Range bar from the cheaper quarter to the pricier quarter of pubs.",
+      "mark": {"type": "bar", "cornerRadius": 4, "width": {"band": 0.45}},
+      "encoding": {
+        "y": {"field": "p25", "type": "quantitative", "scale": {"domain": [4.5, 9]},
+              "axis": {"labelExpr": "'£' + format(datum.value, '.2f')", "tickCount": 6},
+              "title": null},
+        "y2": {"field": "p75"},
+        "color": {"condition": {"test": "datum.year == 2026", "value": "#e3c9ae"}, "value": "#c79a6b"},
+        "tooltip": [
+          {"field": "year_label", "title": "Year"},
+          {"field": "p25", "type": "quantitative", "format": ".2f", "title": "Cheaper quarter (£)"},
+          {"field": "median_price", "type": "quantitative", "format": ".2f", "title": "Median (£)"},
+          {"field": "p75", "type": "quantitative", "format": ".2f", "title": "Pricier quarter (£)"},
+          {"field": "venues", "type": "quantitative", "title": "Pubs"}
+        ]
+      }
+    },
+    {
+      "description": "Median marked as a white tick across each bar.",
+      "mark": {"type": "tick", "color": "white", "thickness": 3, "bandSize": 22},
+      "encoding": {
+        "y": {"field": "median_price", "type": "quantitative"}
+      }
+    },
+    {
+      "description": "Median price label beside each bar.",
+      "mark": {"type": "text", "align": "left", "dx": 16, "fontSize": 11, "fontWeight": "bold",
+               "color": "#5a3a1a"},
+      "encoding": {
+        "y": {"field": "median_price", "type": "quantitative"},
+        "text": {"field": "median_price", "type": "quantitative", "format": ".2f"}
+      }
+    }
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"labelColor": "#444", "titleColor": "#444", "gridColor": "#eee", "domainColor": "#999"},
+    "font": "Helvetica, Arial, sans-serif"
+  }
+}
