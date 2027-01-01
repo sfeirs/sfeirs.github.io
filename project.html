@@ -25,7 +25,7 @@
 
   <!-- ============ HEADER ============ -->
   <header>
-    <h1 class="site-title">Every Drop Counts<span class="title-scope">Diving into the Water Network in England and Wales</span></h1>
+    <h1 class="site-title">Every Drop Counts<span class="title-scope">Diving into the Water Supply Network in England and Wales</span></h1>
     <!-- <p class="byline">Insert name and date here.</p> -->
   </header>
 
@@ -45,22 +45,19 @@
       </div>
       <p>
         This projects aims to highlight the following questions:
+        <ul>
         <li>Who supplies the water in England in Wales? What is the population size that each company serves?</li>
         <li>How well are private water companies achieving performance commitment targets, specifically looking at leakage reduction? </li>
         <li>Are companies renewing their potable mains network? What does this look like over time?</li> 
         <li>Are companies maintaining water supply assets? What have been reported compliance risks for the drinking water supply?</li>
         <li>What measures are being taken for future water supply?</li>
-    </p>
 
-    <p>
-        Definitions:
-        <li>Leakage</li>
-        <li>Mains Renewals</li>
-        <li>Service Reservoirs</li>
+        </ul>
+        
     </p>
     </section>
-
-
+    
+ 
     <!-- ============ SECTION 1: water company boundaries & population ============ -->
     <section class="band">
       <h2 id="section-1">Who supplies the water in England and Wales?</h2>
@@ -75,15 +72,33 @@
           <p class="chart-sub"></p>
           
           <figure class="chart" id="map-pop-chart"></figure>
-          <p class="chart-note placeholder-text">Note: The small white dots on the maps represent small new entrant/independent water companies (sometimes referred to as a NAV). 
-            For the purpose of this analysis, this information has been filtered out to show the main 17 water companies that supply water in England and Wales.</p>
+          <!-- <p class="chart-note placeholder-text">Note: The small white dots on the maps represent small new entrant/independent water companies (sometimes referred to as a NAV). 
+            These have been filtered out to show the main 17 water companies that supply water in England and Wales.</p> -->
 
+            <!-- <p class="source">
+                Note:
+                <class="rep-sources">
+                    </li> This map shows water supply areas only. The AreaType was filtered to include companies that are "water supply area". Populations are assigned from the boundaries of the drinking water supply networks of these companies.
+                    The population measure does not include company sewerage areas.</li>
+                </ol>
+              
+            </p> -->
+
+            <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li>The small white dots on the maps represent new entrant/independent water companies. 
+                    These have been filtered out to show the main 17 water companies that supply water in England and Wales.</li>
+                <li>This map shows water supply areas only. Populations are assigned using the boundaries of each company’s drinking water supply network, and do not include sewerage areas.</li>
+            </ol>
+            </div>
+<!-- 
           <p class="source">Source: Stream Platform licensed under the <a href="https://creativecommons.org/licenses/by/4.0/deed.en?googsrc=ai-uk " target="_blank" rel="noopener"> CC BY 4.0 License</a>
             <br>
             Source: Office for National Statistics licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
             <br>
             Source: Contains OS data © Crown copyright and database right 2026
-        </p>
+        </p> -->
         </article>
       </div>
     </section>
@@ -102,14 +117,22 @@
           <!-- <p class="chart-note placeholder-text">Insert text here.</p> -->
           <figure class="chart" id="chart-leakage-targets"></figure>
           <br>
-          <p class="chart-note placeholder-text">Note: Northumbrian Water reports 2 regions for leakage : Northern region and Essex & Suffolk region. 
+          <!-- <p class="chart-note placeholder-text">Note: Northumbrian Water reports 2 regions for leakage : Northern region and Essex & Suffolk region. 
             South Staffs Water reports 2 regions for leakage: South Staffordshire region and Cambridge region. For leakage, both regions must meet their target to pass the performance commitment overall.  
             Bristol Water is now part of South West Water, but reported separately in the Ofwat data report.
-        </p>
-          <p class="source">Source: Ofwat, <a href="https://www.ofwat.gov.uk/regulated-companies/company-obligations/outcomes/water-company-operational-performance-report-wcopr-2025-26/?googsrc=ai-uk" target="_blank" rel="noopener"> Water Company Operational Performance Report 2025-26</a>
+        </p> -->
+
+         <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li>Northumbrian Water reports 2 regions for leakage : Northern region and Essex & Suffolk region. 
+            South Staffs Water reports 2 regions for leakage: South Staffordshire region and Cambridge region. For leakage, both regions must meet their target to pass the performance commitment overall.  
+            Bristol Water is now part of South West Water, but reported separately in the Ofwat data report.</li>
+            </ol>
+            </div>
+          <p class="source">Source: Ofwat, <a href="https://www.ofwat.gov.uk/regulated-companies/company-obligations/outcomes/water-company-operational-performance-report-wcopr-2025-26/?googsrc=ai-uk" target="_blank" rel="noopener"> Water Company Operational Performance Report 2025-26</a>;
            
-            <br>
-            The OPR data report 2025-26 is licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
+            Open License: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
           </p>
           <!-- <button class="term" type="button">3-year average<span class="tip" role="tooltip">Insert a short definition here.</span></button>.</p> -->
         </article>
@@ -130,6 +153,12 @@
         <article class="chart-card">
           <p class="chart-note placeholder-text"></p>
           <figure class="chart" id="chart-leakage-time"></figure>
+          <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li>insert notes.</li>
+            </ol>
+            </div>
           <p class="source">Year = start of financial year, i.e. 2024 = 2024-25. Source: Ofwat (more specific)</p>
         </article>
       </div>
@@ -174,6 +203,12 @@
             <!-- <h3>Are water companies renewing their networks?</h3> -->
             <!-- <p class="chart-sub">Insert subtitle here.</p> -->
             <figure class="chart" id="mains-chart"></figure>
+            <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li>insert notes.</li>
+            </ol>
+            </div>
             <p class="source">Source: Ofwat, <a href="https://www.ofwat.gov.uk/regulated-companies/company-obligations/outcomes/water-company-operational-performance-report-wcopr-2025-26/?googsrc=ai-uk" target="_blank" rel="noopener"> Water Company Operational Performance Report 2025-26</a>
             <br>
             The OPR data report 2025-26 is licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
@@ -196,7 +231,13 @@
           <!-- <h3>Insert chart title here</h3> -->
           <!-- <p class="chart-sub">Insert subtitle here.</p> -->
           <figure class="chart" id="dwi-compliance-fails"></figure>
-          <p class="chart-note placeholder-text">Notes:</p>
+          <!-- <p class="chart-note placeholder-text">Notes:</p> -->
+          <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li> insert notes.</li>
+            </ol>
+            </div>
           <p class="source">Source: 
             DWI Drinking Water 2025 Report available under <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
             <a href="" target="_blank" rel="noopener">link</a>
@@ -211,6 +252,12 @@
           <!-- <p class="chart-sub">Insert subtitle here.</p> -->
           <figure class="chart" id="asset-health-chart"></figure>
           <p class="chart-note placeholder-text">Notes:</p>
+          <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li>notes.</li>
+            </ol>
+            </div>
           <p class="source">Source: 
             DWI Drinking Water 2025 Report available under <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
             <a href="" target="_blank" rel="noopener">link</a>
@@ -234,7 +281,13 @@
           <!-- <h3>Insert chart title here</h3>
           <p class="chart-sub">Insert subtitle here.</p> -->
           <figure class="chart" id="planned-reservoirs"></figure>
-          <p class="chart-note placeholder-text">Insert text here.</p>
+          <!-- <p class="chart-note placeholder-text">Insert text here.</p> -->
+           <div class="chart-notes">
+            <span class="chart-notes-label">Notes</span>
+            <ol>
+                <li>North Suffolk Reservoir is developing under Northumbrian Water, but trading as Essex & Suffolk water <a href="https://www.watermagazine.co.uk/2026/09/14/ofwat-backs-north-suffolk-reservoir-progress-towards-gate-b/">(Water Magazine, 2026)</a></li>
+            </ol>
+            </div>
           <p class="source">Source: UK Parliament: UIN HL7419
             <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/parliament_reservoirs/planned_reservoirs_HL7419.csv" target="_blank" rel="noopener">planned_reservoirs_HL7419.csv</a>
             <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/parliament_reservoirs/parliament_reservoirs_api.ipynb" target="_blank" rel="noopener">Coding Notebook</a>
@@ -299,23 +352,50 @@
         </div>
       </div>
     </section> -->
-
+   
 
     <!-- ============ DATA ============ -->
     <section class="band">
       <h2 id="data">Data</h2>
       <div class="prose">
+
         <h3>Sources</h3>
-        <p class="placeholder-text">Insert text here.</p>
+        <ol class="sources">
+            <li><a href="https://www.streamwaterdata.co.uk/datasets/ef5f5968a9ee449d8373baf8be7237ea/about ">Water Company Boundaries</a> <span>Stream Water Data Platform</span> <span class="access">GeoJSON download</span>
+            <!-- <details class="rep">
+                <summary>Replication notes</summary>
+                <ul>
+                <li>Data: <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/maps/water_companies_area_served.json">Water company boundaries</a></li>
+                <li>GeoJSON download was converted to TopoJSON using Mapshaper</li>
+                <li>Filtering out the independent water companies from the map boundary file was done in the <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/maps/water_companies_population_map.json">water_companies_population_map.json</a> file. 
+                    This was done to keep the original data of all water company boundaries from the TopoJSON file.</li>
+                <li>Output: <a href="LINK">FILE?</a></li>
+                </ul>
+            </details> -->
+            </li>
 
-        <h3>How the data was accessed</h3>
-        <p class="placeholder-text">Insert text here.</p>
+            <li><a href="https://www.data.gov.uk/dataset/fd25915d-e22e-4de5-b868-a7c69d20c2de/2021-lower-layer-super-output-area-population-weighted-centroid">2021 LSOA population weighted centroid</a> <span>National Data Library/Office of National Statistics (ONS)</span> <span class="access">Excel download</span></li>
+            <li><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimatesnationalstatistics">Lower layer Super Output Area population estimates (Accredited official statistics)</a> <span>Office of National Statistics (ONS)</span> <span class="access">Excel download</span></li>
+            <li><a href="https://www.ofwat.gov.uk/publication/data-for-the-water-company-operational-performance-report-2025-26/">Water Company Operational Performance Report 2025-26 </a><span>Ofwat (the Water Services Regulation Authority)</span><span class="access">Excel download</span></li>
+            <li><a href=" https://www.ofwat.gov.uk/publication/leakage-dataset-november-2025/ ">Leakage Dataset - November 2025 </a> <span>Ofwat (the Water Services Regulation Authority)</span><span class="access">Excel download</span></li>
+            <li><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/asset-health-and-service-reservoir-integrity/">Asset health & service reservoir integrity, England 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+            <li><a href=" https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-wales/asset-health/">Asset health, Wales 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+            <li><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-c-compliance-failures-and-events/">Annex C – Compliance failures and events, England 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+            <li><a href="https://questions-statements.parliament.uk/written-questions/detail/2025-05-13/hl7419#">Written question HL7419: Reservoirs: Construction</a> <span>UK Parliament, answered 21 May 2025</span><span class="access">Written Questions API</span></li>
+            <!-- <li><a href="LINK">TITLE</a> <span>· SOURCE</span></li> -->
 
-        <h3>Automation and replication</h3>
-        <p class="placeholder-text">Insert text here.</p>
+        </ol>
+
+
+
+       
+        <!-- <h3>How the data was accessed</h3>
+        <p class="placeholder-text">Insert text here.</p> -->
+        
+
+    
       </div>
     </section>
-
 
     <!-- ============ TOOLS ============ -->
     <section class="band">
@@ -338,18 +418,40 @@
 
         <h3>Limitations and next steps</h3>
         <p class="placeholder-text">Insert text here.</p>
+
       </div>
+
+    <section id="citations">
+        <h2>Citations</h2>
+        <ol class="citations">
+            <li>Water Magazine. (2026). <i>Ofwat backs north Suffolk reservoir progress towards gate B</i>. [online] Available at: <a href="https://www.watermagazine.co.uk/2026/09/14/ofwat-backs-north-suffolk-reservoir-progress-towards-gate-b/" target="_blank" rel="noopener">https://www.watermagazine.co.uk/2026/09/14/ofwat-backs-north-suffolk-reservoir-progress-towards-gate-b/</a> [Accessed 1 Jan. 2027].</li>
+
+            <!-- <li>Author/Organisation. (Year). <i>Title</i>. [online] Available at: <a href="URL" target="_blank" rel="noopener">URL</a> [Accessed day Mon. year].</li> -->
+        </ol>
+    </section>
 
       <details class="about">
         <summary>About this data</summary>
-        <p>Insert text here.</p>
+        <ul>
+            <li>Stream Platform licensed under the <a href="https://creativecommons.org/licenses/by/4.0/deed.en?googsrc=ai-uk " target="_blank" rel="noopener"> CC BY 4.0 License</a></li>
+            <li>Office for National Statistics licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a> ; Contains OS data © Crown copyright and database right 2026</li>
+        </ul>
       </details>
+    </section>
+
+   
     </section>
 
   </main>
 
   <footer>
     <p>Insert sources here.</p>
+     <p class="source">Contains information from the following sources:
+            <p>Stream Platform licensed under the <a href="https://creativecommons.org/licenses/by/4.0/deed.en?googsrc=ai-uk " target="_blank" rel="noopener"> CC BY 4.0 License</a></p>
+            <p>Office for National Statistics licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a> ; Contains OS data © Crown copyright and database right 2026</p>
+        
+       
+        </p>
 
     <!-- Your links: replace the two web addresses with your own profiles -->
     <div class="footer-links">

@@ -482,6 +482,36 @@ figure.chart.vega-embed {
   color: var(--focus);
 }
 
+/* ---------- Numbered notes under a chart ---------- */
+.chart-notes {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;          /* smaller text */
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.chart-notes ol,
+.chart-notes li {
+  font-size: 0.75rem;          /* makes sure the notes stay small */
+}
+
+.chart-notes-label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.chart-notes ol {
+  margin: 4px 0 0;
+  padding-left: 1.3em;
+}
+
+.chart-notes li {
+  margin-bottom: 2px;
+}
+
 
 /* ---------- 10. "About this data" and footer ---------- */
 details.about {
@@ -578,3 +608,202 @@ footer {
   }
 }
 
+/* ---------- Data sources design: a simple numbered list ---------- */
+.sources { margin: 0; padding-left: 1.4em; }
+.sources li { margin-bottom: 10px; padding-left: 4px; }
+.sources li::marker { color: var(--ink-soft); }   /* softer numbers */
+.sources a { color: var(--aegean); }
+.sources a:hover { color: var(--focus); }
+.sources span { color: var(--ink-soft); }          /* the publisher */
+.sources a { text-decoration: none; }
+.sources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.sources li > span:not(.access) {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.95rem;
+}
+
+/* A small tag showing how each source was accessed */
+.sources .access {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--aegean);
+  vertical-align: 2px;          /* lines the tag up with the text */
+}
+/* A small tag showing how each source was accessed (works anywhere) */
+/* .access {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--aegean);
+  vertical-align: 2px;
+} */
+/* Replication notes under each source: closed by default */
+.sources details.rep {
+  margin-top: 4px;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.sources details.rep summary {
+  cursor: pointer;
+  width: max-content;
+  color: var(--aegean);
+}
+
+.sources details.rep ul {
+  margin: 6px 0 4px;
+  padding-left: 18px;
+}
+
+.sources details.rep li {
+  margin-bottom: 2px;
+}
+
+
+/* Underline links inside the replication notes */
+details.rep a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+details.rep a:hover {
+  color: var(--focus);
+}
+
+/* A lightly shaded box behind each replication notes panel */
+details.rep {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(142, 201, 204, 0.18);;    /* a very light Aegean tint */
+  border: 1px solid rgba(30, 77, 107, 0.12);
+}
+
+details.rep[open] {
+  padding-bottom: 12px;                    /* a little more room when it's open */
+}
+
+details.rep ul {
+  margin: 8px 0 0;
+}
+
+/* ---------- Sections inside the replication notes ---------- */
+.rep-label {
+  margin: 18px 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.rep-sources,
+.rep-steps,
+.rep-notes {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.95rem;
+}
+
+.rep-sources li,
+.rep-steps li,
+.rep-notes li {
+  margin-bottom: 8px;
+}
+
+.rep-sources span {
+  color: var(--ink-soft);
+}
+
+.rep-note {
+  display: block;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.rep-table th {
+  width: 170px;
+}
+
+/* ---------- Cleaner files table in the replication notes ---------- */
+details.rep .rep-table {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+details.rep .rep-table th,
+details.rep .rep-table td {
+  padding: 9px 0;
+  vertical-align: top;
+  border-top: 1px solid rgba(30, 77, 107, 0.12);   /* a thin line between rows */
+}
+
+details.rep .rep-table tr:first-child th,
+details.rep .rep-table tr:first-child td {
+  border-top: 0;
+}
+
+/* The labels: small, quiet capitals, always on one line */
+details.rep .rep-table th {
+  width: 120px;
+  padding-right: 16px;
+  font-family: var(--font-label, inherit);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+details.rep .rep-table td {
+  color: var(--ink);
+}
+
+.rep-summary {
+  margin: 12px 0 4px;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ---------- Citations ---------- */
+.citations {
+  list-style: none;            /* no numbers: Harvard lists are alphabetical */
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.citations li {
+  margin-bottom: 12px;
+  padding-left: 2em;           /* the hanging indent */
+  text-indent: -2em;
+}
+
+.citations a {
+  color: var(--aegean);
+  word-break: break-all;       /* long web addresses wrap instead of overflowing */
+}
+
+.citations a:hover {
+  color: var(--focus);
+}
