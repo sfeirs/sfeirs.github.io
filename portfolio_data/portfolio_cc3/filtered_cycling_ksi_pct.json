@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "padding": 20,
+  "title": {
+    "text": "London saw the largest increase in serious cyclist injuries",
+    "subtitle": "Percentage change in cyclists killed or seriously injured (KSI, adjusted), 2017 to 2025",
+    "anchor": "start", "fontSize": 22, "fontWeight": 600, "subtitleFontSize": 14, "offset": 16,
+    "color": "#2A211C", "subtitleColor": "#2A211C", "subtitleFontWeight": 400
+  },
+  "data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc3/filtered_cyclists_ksi.csv"},
+  "width": 420,
+  "height": 380,
+  "transform": [
+    {"fold": ["2017", "2018", "2019", "2020", "2021",
+              "2022 \\[note 3\\]", "2023 \\[note 3\\]", "2024", "2025"],
+     "as": ["year", "casualties"]},
+    {"calculate": "slice(datum.year, 0, 4)", "as": "year"},
+    {"filter": "datum.year == '2017' || datum.year == '2025'"},
+    {"aggregate": [{"op": "sum", "field": "casualties", "as": "total"}],
+     "groupby": ["Region or Country", "year"]},
+    {"pivot": "year", "value": "total", "groupby": ["Region or Country"]},
+    {"calculate": "(datum['2025'] - datum['2017']) / datum['2017']", "as": "change"}
+  ],
+  "encoding": {
+    "y": {"field": "Region or Country", "type": "nominal", "title": null,
+          "sort": {"field": "change", "op": "max", "order": "descending"}}
+  },
+  "layer": [
+    {"mark": {"type": "rule", "color": "#C96A4A", "strokeDash": [3, 3]},
+     "encoding": {"x": {"datum": 0}, "y": null}},
+    {"mark": {"type": "rule", "strokeWidth": 2},
+     "encoding": {
+       "x": {"field": "change", "type": "quantitative",
+             "title": "Change in KSI, 2017 to 2025", "axis": {"format": "+.0%"}},
+       "x2": {"datum": 0},
+       "color": {"condition": {"test": "datum['Region or Country'] == 'London'", "value": "#B8321F"},
+                 "value": "#8EC9CC"}}},
+    {"mark": {"type": "point", "filled": true, "size": 130, "opacity": 1,
+              "stroke": "#FBF7F0", "strokeWidth": 2},
+     "encoding": {
+       "x": {"field": "change", "type": "quantitative"},
+       "color": {"condition": {"test": "datum['Region or Country'] == 'London'", "value": "#B8321F"},
+                 "value": "#8EC9CC"},
+       "tooltip": [
+         {"field": "Region or Country", "type": "nominal", "title": "Region"},
+         {"field": "2017", "type": "quantitative", "title": "KSI 2017", "format": ",.0f"},
+         {"field": "2025", "type": "quantitative", "title": "KSI 2025", "format": ",.0f"},
+         {"field": "change", "type": "quantitative", "title": "Change", "format": "+.1%"}]}}
+  ],
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"titleColor": "#2A211C", "labelColor": "#2A211C",
+             "domainColor": "#C96A4A", "tickColor": "#C96A4A", "gridColor": "#E6F3F2"}
+  }
+}
