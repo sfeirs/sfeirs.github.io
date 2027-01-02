@@ -8,7 +8,7 @@
     "color": "#2A211C", "subtitleColor": "#2A211C", "subtitleFontWeight": 400
   },
   "data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc3/filtered_cyclists_ksi.csv"},
-  "width": 600,
+  "width": 450,
   "height": 480,
   "transform": [
     {"fold": ["2017", "2018", "2019", "2020", "2021",
