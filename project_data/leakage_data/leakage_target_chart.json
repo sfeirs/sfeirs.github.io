@@ -1,21 +1,5 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "title": {
-    "text": "12 out of 19 areas fail to reach Ofwat leakage targets in 2025-26",
-    "subtitle": [
-      "Leakage reduction since 2019-20 (3-year average); points below the 2019-20 level line means less leakage.",
-      "Dashed line: Ofwat's targets set up to 2029-30. Choose a company from the dropdown menu below.",
-      "19 areas report leakage within 17 companies (see Note section below)."
-    ],
-    "anchor": "start",
-    "fontSize": 18,
-    "subtitleFontSize": 13,
-    "color": "#1B2A30",
-    "subtitleColor": "#4D5E63",
-    "offset": 40,
-    "font": "Georgia, 'Times New Roman', serif",
-    "subtitleFont": "Georgia, 'Times New Roman', serif"
-  },
   "params": [
     {
       "name": "company",
@@ -355,7 +339,7 @@
             ]
           },
           "axis": {
-            "title": "Change in leakage since 2019-20 (lower = less leakage)",
+            "title": "Change in leakage since 2019-20 (below 0 = less leakage)",
             "titleFontWeight": "normal",
             "titleColor": "#4D5E63",
             "titlePadding": 10,
@@ -390,7 +374,11 @@
       "transform": [
         {
           "filter": "datum.company === company && datum.type === 'Actual'"
-        }
+        },
+        {
+      "calculate": "datum.year === 2019 ? 'Baseline year (leakage measured from here)' : (datum.reduction > 0 ? '+' : '') + format(datum.reduction, '.1f') + '%'",
+      "as": "tip_value"
+    }
       ],
       "mark": {
         "type": "line",
@@ -441,7 +429,7 @@
             ]
           },
           "axis": {
-            "title": "Change in leakage since 2019-20 (lower = less leakage)",
+            "title": "Change in leakage since 2019-20 (below 0 = less leakage)",
             "titleFontWeight": "normal",
             "titleColor": "#4D5E63",
             "titlePadding": 10,
@@ -459,16 +447,13 @@
           }
         },
         "tooltip": [
+
           {
             "field": "year_label",
             "title": "Year"
           },
-          {
-            "field": "change",
-            "type": "quantitative",
-            "format": ".1f",
-            "title": "Actual: % less leakage than 2019-20"
-          }
+        
+          {"field": "tip_value", "title": "Change since 2019-20"}
         ]
       }
     },
