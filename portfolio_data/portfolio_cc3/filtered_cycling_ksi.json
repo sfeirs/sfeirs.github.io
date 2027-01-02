@@ -1,0 +1,44 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "padding": 20,
+  "title": {
+    "text": "Serious cyclist injuries in London have risen since 2017",
+    "subtitle": "Cyclists killed or seriously injured (KSI, adjusted), 2017 to 2025",
+    "anchor": "start", "fontSize": 22, "fontWeight": 600, "subtitleFontSize": 14, "offset": 16,
+    "color": "#2A211C", "subtitleColor": "#2A211C", "subtitleFontWeight": 400
+  },
+  "data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc3/filtered_cyclists_ksi.csv"},
+  "width": 500,
+  "height": 380,
+  "transform": [
+    {"filter": "datum['Region or Country'] == 'London'"},
+    {"fold": ["2017","2018","2019","2020","2021",
+              "2022 \\[note 3\\]","2023 \\[note 3\\]","2024","2025"],
+     "as": ["year", "casualties"]},
+    {"calculate": "slice(datum.year, 0, 4)", "as": "year"},
+    {"aggregate": [{"op": "sum", "field": "casualties", "as": "ksi"}],
+     "groupby": ["year"]}
+  ],
+  "mark": {
+    "type": "line", "strokeWidth": 3, "color": "#B8321F",
+    "point": {"size": 80, "color": "#B8321F", "stroke": "#FBF7F0", "strokeWidth": 2}
+  },
+ "encoding": {
+  "x": {"field": "year", "type": "ordinal", "title": "Year",
+        "axis": {"grid": false, "labelAngle": 0}},
+  "y": {"field": "ksi", "type": "quantitative",
+        "title": "Cyclists killed or seriously injured",
+        "scale": {"zero": true}},
+  "tooltip": [
+  {"field": "year", "type": "ordinal", "title": "Year"},
+  {"field": "ksi", "type": "quantitative", "title": "Cyclists KSI", "format": ",.0f"}
+]
+},
+  "config": {
+    "view": {"stroke": null},
+    "axis": {
+      "titleColor": "#2A211C", "labelColor": "#2A211C",
+      "domainColor": "#C96A4A", "tickColor": "#C96A4A", "gridColor": "#E6F3F2"
+    }
+  }
+}
