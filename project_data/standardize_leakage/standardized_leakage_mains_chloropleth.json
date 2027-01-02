@@ -2,14 +2,6 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
   "width": 650,
   "height": 800,
-  "title": {
-    "text": "Thames Water leaks the most water per km of mains in England and Wales",
-    "subtitle": [
-      "Annual average leakage in cubic metres per km of mains per day, which accounts for network size.",
-      "Use the slider below to change the year."
-    ],
-    "anchor": "start"
-  },
   "params": [
     {"name": "yr", "value": 2024, "bind": {"input": "range", "min": 2011, "max": 2024, "step": 1, "name": "Year: "}}
   ],
