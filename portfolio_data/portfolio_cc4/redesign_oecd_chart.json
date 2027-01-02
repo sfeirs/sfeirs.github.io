@@ -1,0 +1,268 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": [
+      "Percentage of OECD countries reporting each mechanism to support service standards"
+    ],
+    "subtitle": "Comparison years: 2023 and 2025",
+    "anchor": "start",
+    "fontSize": 18,
+    "fontWeight": 600,
+    "subtitleFontSize": 13,
+    "offset": 14
+  },
+  "width": 600,
+  "height": 260,
+  "data": {
+    "values": [
+      {
+        "category": "Legal and regulatory framework",
+        "group": "2023",
+        "value": 40
+      },
+      {
+        "category": "Legal and regulatory framework",
+        "group": "2025",
+        "value": 71
+      },
+      {
+        "category": "Awareness raising",
+        "group": "2023",
+        "value": 51
+      },
+      {
+        "category": "Awareness raising",
+        "group": "2025",
+        "value": 63
+      },
+      {
+        "category": "Digital skills development",
+        "group": "2023",
+        "value": 41
+      },
+      {
+        "category": "Digital skills development",
+        "group": "2025",
+        "value": 59
+      },
+      {
+        "category": "Approval or funding of new projects",
+        "group": "2023",
+        "value": 41
+      },
+      {
+        "category": "Approval or funding of new projects",
+        "group": "2025",
+        "value": 55
+      }
+    ]
+  },
+  "encoding": {
+    "y": {
+      "field": "category",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "Legal and regulatory framework",
+        "Awareness raising",
+        "Digital skills development",
+        "Approval or funding of new projects"
+      ],
+      "axis": {
+        "labelFontSize": 13,
+        "labelLimit": 0,
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "pivot": "group",
+          "value": "value",
+          "groupby": [
+            "category"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "color": "#d9cfc4"
+      },
+      "encoding": {
+        "x": {
+          "field": "2023",
+          "type": "quantitative",
+          "title": [
+            "Note: Country coverage differs between years. 2025 data not available for Germany and the United States.",
+            "2023 data not available for Germany, Greece, Slovak Republic, Switzerland and the United States.",
+            "Source: OECD (2025) Survey on Digital Government 3.0."
+          ],
+          "axis": {
+            "labelExpr": "datum.value + '%'",
+            "values": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ],
+            "grid": true,
+            "domain": false,
+            "titleAnchor": "start",
+            "titleAlign": "left",
+            "titleFontWeight": "normal",
+            "titleFontSize": 11,
+            "titleColor": "#555555",
+            "titlePadding": 16,
+            "titleLineHeight": 16
+          }
+        },
+        "x2": {
+          "field": "2025"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "size": 180,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "value",
+          "type": "quantitative",
+          "title": [
+            "Note: Country coverage differs between years. 2025 data not available for Germany and the United States.",
+            "2023 data not available for Germany, Greece, Slovak Republic, Switzerland and the United States.",
+            "Source: OECD (2025) Survey on Digital Government 3.0."
+          ],
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "labelExpr": "datum.value + '%'",
+            "values": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ],
+            "grid": true,
+            "domain": false,
+            "titleAnchor": "start",
+            "titleAlign": "left",
+            "titleFontWeight": "normal",
+            "titleFontSize": 11,
+            "titleColor": "#555555",
+            "titlePadding": 16,
+            "titleLineHeight": 16
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "2023",
+              "2025"
+            ],
+            "range": [
+              "#C98F62",
+              "#B8321F"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "labelFontSize": 13
+          }
+        },
+        "tooltip": [
+          {
+            "field": "category",
+            "type": "nominal",
+            "title": "Mechanism"
+          },
+          {
+            "field": "group",
+            "type": "nominal",
+            "title": "Year"
+          },
+          {
+            "field": "value",
+            "type": "quantitative",
+            "title": "Countries (%)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.group == '2025'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "fontSize": 12,
+        "fontWeight": 600,
+        "color": "#B8321F"
+      },
+      "encoding": {
+        "x": {
+          "field": "value",
+          "type": "quantitative",
+          "title": [
+            "Note: Country coverage differs between years. 2025 data not available for Germany and the United States.",
+            "2023 data not available for Germany, Greece, Slovak Republic, Switzerland and the United States.",
+            "Source: OECD (2025) Survey on Digital Government 3.0."
+          ],
+          "axis": {
+            "labelExpr": "datum.value + '%'",
+            "values": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ],
+            "grid": true,
+            "domain": false,
+            "titleAnchor": "start",
+            "titleAlign": "left",
+            "titleFontWeight": "normal",
+            "titleFontSize": 11,
+            "titleColor": "#555555",
+            "titlePadding": 16,
+            "titleLineHeight": 16
+          }
+        },
+        "text": {
+          "field": "value",
+          "type": "quantitative",
+          "format": ".0f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}
