@@ -1,0 +1,268 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "width": 600,
+  "height": {
+    "step": 30
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_tank_inspections_2024_2025.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "overdue_pct_2024": "number",
+        "overdue_pct_2025": "number",
+        "pct_point_change": "number",
+        "tanks_overdue_2024": "number",
+        "tanks_overdue_2025": "number",
+        "total_tanks_2024": "number",
+        "total_tanks_2025": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "(datum.pct_point_change > 0 ? '+' : datum.pct_point_change < 0 ? '−' : '') + format(abs(datum.pct_point_change), '.1f') + ' pts'",
+      "as": "change_label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "company",
+      "type": "nominal",
+      "sort": {
+        "field": "pct_point_change",
+        "order": "ascending"
+      },
+      "axis": {
+        "title": null,
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 13,
+        "labelPadding": 10,
+        "labelLimit": 240
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 3,
+        "opacity": 0.55
+      },
+      "encoding": {
+        "x": {
+          "field": "overdue_pct_2024",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              18
+            ]
+          },
+          "axis": {
+            "title": "Percentage of service reservoirs and tanks overdue for inspection (%)",
+            "grid": true,
+            "labelExpr": "datum.value + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16,
+              18
+            ]
+          }
+        },
+        "x2": {
+          "field": "overdue_pct_2025"
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Improved",
+              "Worse",
+              "No change"
+            ],
+            "range": [
+              "#1E4D6B",
+              "#B8321F",
+              "#8FA6AA"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 80,
+        "fill": "#E6F3F2",
+        "stroke": "#6B7F84",
+        "strokeWidth": 1.8,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "overdue_pct_2024",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
+          },
+          {
+            "field": "overdue_pct_2024",
+            "title": "Overdue, 2024 report (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "overdue_pct_2025",
+            "title": "Overdue, 2025 report (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "tanks_overdue_2024",
+            "title": "Tanks overdue, 2024"
+          },
+          {
+            "field": "tanks_overdue_2025",
+            "title": "Tanks overdue, 2025"
+          },
+          {
+            "field": "pct_point_change",
+            "title": "Change (percentage points)",
+            "format": "+.2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 95,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "overdue_pct_2025",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Improved",
+              "Worse",
+              "No change"
+            ],
+            "range": [
+              "#1E4D6B",
+              "#B8321F",
+              "#8FA6AA"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "direction": "horizontal",
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {
+            "field": "company",
+            "title": "Company"
+          },
+          {
+            "field": "overdue_pct_2024",
+            "title": "Overdue, 2024 report (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "overdue_pct_2025",
+            "title": "Overdue, 2025 report (%)",
+            "format": ".2f"
+          },
+          {
+            "field": "tanks_overdue_2024",
+            "title": "Tanks overdue, 2024"
+          },
+          {
+            "field": "tanks_overdue_2025",
+            "title": "Tanks overdue, 2025"
+          },
+          {
+            "field": "pct_point_change",
+            "title": "Change (percentage points)",
+            "format": "+.2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "datum": 18.2,
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "change_label"
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Improved",
+              "Worse",
+              "No change"
+            ],
+            "range": [
+              "#1E4D6B",
+              "#B8321F",
+              "#6B7F84"
+            ]
+          },
+          "legend": null
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Georgia, serif",
+    "axis": {
+      "labelColor": "#33454B",
+      "gridColor": "#CFE0DF",
+      "domainColor": "#6B7F84",
+      "tickColor": "#6B7F84",
+      "titleColor": "#33454B",
+      "titleFontWeight": "normal",
+      "labelFontSize": 12
+    },
+    "legend": {
+      "labelColor": "#1B2A30"
+    }
+  }
+}
