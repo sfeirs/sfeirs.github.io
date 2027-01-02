@@ -1,21 +1,5 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "background": null,
-  "title": {
-    "text": "Top 50 water quality events in England: Structural failures were the most common cause, 2025",
-    "subtitle": [
-      "Each square is one of the top 50 drinking water quality events in England, 2025.",
-      "Red boxes show structural failures at service reservoirs. Hover for each event."
-    ],
-    "anchor": "start",
-    "fontSize": 18,
-    "subtitleFontSize": 13,
-    "color": "#1B2A30",
-    "subtitleColor": "#4D5E63",
-    "offset": 14,
-    "font": "Georgia, 'Times New Roman', serif",
-    "subtitleFont": "Georgia, 'Times New Roman', serif"
-  },
   "data": {
     "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_compliance_failures_events.csv",
     "format": {
