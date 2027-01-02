@@ -958,3 +958,14 @@ details.rep .rep-table td {
   font-size: 0.95rem;
   color: var(--ink-soft);
 }
+
+.chart-card .chart-subtitle {
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  line-height: 1.4;              /* tighter spacing between the two lines */
+  color: var(--ink-soft);
+}
+
+.chart-card .chart-subtitle span {
+  display: block;                /* each sentence starts on its own line */
+}

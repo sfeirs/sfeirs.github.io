@@ -65,8 +65,12 @@
 
       <div class="chart-feature">
             <article class="chart-card">
-            <h3 class="chart-title">Thames Water supplies the most people with drinking water in England and Wales</h3>
-            <p class="chart-subtitle">Water supply areas for the 17 main companies, ranked by population size served. Hover over an area on the map or a name in the list to see population share.</p>
+            <h3 class="chart-title">Thames Water supplies the largest population with drinking water</h3>
+            <p class="chart-subtitle">
+                <span>Water supply areas for the 17 main companies, ranked by population size served. </span>
+                <span>Hover over an area on the map or a name in the list to see population share.</span>
+           
+                </p>
 
         <figure class="chart" id="map-pop-chart"></figure>
 
@@ -108,14 +112,17 @@
     <!-- ============ SECTION 2: water company performance ============ -->
     <section class="band">
       <h2 id="section-2">How are water companies performing?</h2>
-      <!-- <p class="section-intro placeholder-text">Leakage</p> -->
 
        <!-- Leakage targets: one main chart -->
       <div class="chart-feature">
         <article class="chart-card">
          <h3 class="chart-title">12 out of 19 areas fail to reach Ofwat leakage targets in 2025-26</h3>
-         <p class="chart-subtitle">Leakage reduction since 2019-20 (3-year average); points below the 2019-20 level line means less leakage.
-            Dashed line: Ofwat's targets set up to 2029-30. Choose a company from the dropdown menu below.19 areas report leakage within 17 companies (see Note section below)</p>
+         <p class="chart-subtitle">
+            <span>Leakage reduction since 2019-20 (3-year average); points below the 2019-20 level line means less leakage.</span>
+            <span>19 areas report leakage within 17 companies (see Note section below)</span>
+            <span>Dashed line: Ofwat's targets set up to 2029-30. Choose a company from the dropdown menu below. </span>
+            
+            </p>
 
           <figure class="chart" id="chart-leakage-targets"></figure>
 
@@ -159,9 +166,11 @@
        <!-- The leakage map: one main chart -->
       <div class="chart-feature">
         <article class="chart-card">
-        <h3 class="chart-title">Thames Water leaks the most water per km of mains in England and Wales</h3>
-         <p class="chart-subtitle">Annual average leakage in cubic metres per km of mains per day, which accounts for network size. 
-            Use the slider below to change the year.</p>
+        <h3 class="chart-title">Thames Water leaks the most per km of mains</h3>
+         <p class="chart-subtitle">
+            <span>Annual average leakage in cubic metres per km of mains per day to account for network size.</span>
+            <span>Use the slider below to change the year.</span>
+            </p>
 
           <figure class="chart" id="chart-leakage-time"></figure>
             <div class="chart-note placeholder-text notes-small">
@@ -255,11 +264,58 @@
       <h2 id="section-4">Asset Health & Service Reservoirs</h2>
       <!-- <p class="section-intro placeholder-text">Drinking Water Inspectorate (DWI)</p> -->
 
+<div class="chart-feature">
+        <article class="chart-card">
+          <!-- <h3>Insert chart title here</h3> -->
+          <!-- <p class="chart-sub">Insert subtitle here.</p> -->
+           <h3 class="chart-title">9 of 14 companies reduced their percentage of overdue tank inspections</h3>
+            <p class="chart-subtitle">
+                <span>Percentage of service reservoirs and treated water tanks not inspected within 10 years.</span>
+                <span>Open circle = 2024, filled circle = 2025; blue = improved, red = worse.</span>
+                </p>
+
+          <figure class="chart" id="asset-health-chart-24-25"></figure>
+
+
+          <div class="chart-note placeholder-text notes-small">
+            <b>Notes:</b>
+            <ul>
+                <li>An overdue tank is classified as overdue ("at risk" in 2024 DWI report) if it hasn't been inspected within the maximum advised interval of 10 years.</li>
+               <li>Affinity Water and Yorkshire Water were not included in 2025 report, so they are excluded from the analysis. Only the companies present in both years are shown.</li>
+               <li>Hafren Dyfrdwy had 7 overdue tanks both years. The small change results from one extra tank in its total 2025</li>
+               <li>Asset health & service reservoir integrity, England 2024 (DWI) report contains both England and Welsh companies</li>
+            </ul>
+            </div>
+
+        <div class="chart-notes">
+            <p class="chart-meta">
+            <span><b>Sources:</b> Asset health & service reservoir integrity, England 2024 (DWI)<a class="fn" href="#src-6"> [6]</a>
+            ; </span> Asset health & service reservoir integrity, England 2025 (DWI) <a class="fn" href="#src-7">[7]</a> ; </span> Asset health, Wales 2025 (DWI) <a class="fn" href="#src-8">[8]</a>
+            </p> 
+            <p class="chart-meta">
+                <b>Replication:</b> <a href="">Chart ADD</a> </p>
+            </p>
+        </div>
+
+
+          
+            <!-- DWI Drinking Water 2025 Report available under <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener"> Open Government Licence v.3.0</a>
+            <a href="" target="_blank" rel="noopener">link</a> -->
+      
+          
+        </article>
+      </div>
+
+
+
+
       <div class="chart-feature">
         <article class="chart-card">
-            <h3 class="chart-title">Structural failures were most common cause of Top 50 water quality events in England, 2025</h3>
-            <p class="chart-subtitle">Each square is one of the top 50 drinking water quality events in England, 2025.
-                Red boxes show structural failures at service reservoirs. Hover for each event.</p>
+            <h3 class="chart-title">Structural failures caused most of the top 50 water quality events in 2025</h3>
+            <p class="chart-subtitle">
+                <span>Each square is one of the top 50 water quality events, England only, 2025.</span>
+                <span>Red boxes show structural failures at service reservoirs. </span>
+                <span>Hover for each event.</span>
 
           <!-- <h3>Insert chart title here</h3> -->
           <!-- <p class="chart-sub">Insert subtitle here.</p> -->
@@ -277,7 +333,7 @@
 
         <div class="chart-notes">
             <p class="chart-meta">
-            <span><b>Sources:</b> Annex C – Compliance failures and events, England 2025 (DWI)<a class="fn" href="#src-8"> [8]</a></span>
+            <span><b>Sources:</b> Annex C – Compliance failures and events, England 2025 (DWI)<a class="fn" href="#src-9"> [9]</a></span>
             </p> 
             <p class="chart-meta">
                 <b>Replication:</b> <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/chart_replication.md#chart-5-structural-failures-were-the-most-common-cause-of-top-50-water-quality-events-in-england-2025">Chart 5</a> </p>
@@ -286,11 +342,11 @@
         </article>
       </div>
 
-      <div class="chart-feature">
+      <!-- <div class="chart-feature">
         <article class="chart-card">
-          <!-- <h3>Insert chart title here</h3> -->
+           <h3>Insert chart title here</h3> -->
           <!-- <p class="chart-sub">Insert subtitle here.</p> -->
-           <h3 class="chart-title">The percentage of tanks overdue for inspection in England and Wales, 2025</h3>
+           <!-- <h3 class="chart-title">The percentage of tanks overdue for inspection in England and Wales, 2025</h3>
             <p class="chart-subtitle">Percentage of each company's service reservoirs and treated water tanks not inspected within ten years. Hover over each bar for more information.</p>
 
           <figure class="chart" id="asset-health-chart"></figure>
@@ -306,13 +362,13 @@
 
         <div class="chart-notes">
             <p class="chart-meta">
-            <span><b>Sources:</b> Asset health & service reservoir integrity, England 2025 (DWI)<a class="fn" href="#src-6"> [6]</a>
-            ; </span> Asset health, Wales 2025 (DWI) <a class="fn" href="#src-7">[7]</a>
+            <span><b>Sources:</b> Asset health & service reservoir integrity, England 2025 (DWI)<a class="fn" href="#src-7"> [7]</a>
+            ; </span> Asset health, Wales 2025 (DWI) <a class="fn" href="#src-8">[8]</a>
             </p> 
             <p class="chart-meta">
                 <b>Replication:</b> <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/chart_replication.md#chart-6-the-percentage-of-tanks-overdue-for-inspection-in-england-and-wales-2025">Chart 6</a> </p>
             </p>
-        </div>
+        </div> -->
 
 
           
@@ -320,8 +376,8 @@
             <a href="" target="_blank" rel="noopener">link</a> -->
       
           
-        </article>
-      </div>
+        <!-- </article>
+      </div>  -->
 
     </section>
 
@@ -352,7 +408,7 @@
 
              <div class="chart-notes">
             <p class="chart-meta">
-            <span><b>Sources:</b> Written question HL7419: Reservoirs: Construction<a class="fn" href="#src-9"> [9]</a></span> 
+            <span><b>Sources:</b> Written question HL7419: Reservoirs: Construction<a class="fn" href="#src-10"> [10]</a></span> 
             </p> 
             <p class="chart-meta">
                 <b>Replication:</b> <a href="https://github.com/sfeirs/sfeirs.github.io/blob/main/chart_replication.md#chart-7-most-planned-reservoirs-will-not-arrive-until-after-2035">Chart 7</a> </p>
@@ -443,10 +499,14 @@
             <li id = "src-3"><a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimatesnationalstatistics">Lower layer Super Output Area population estimates (Accredited official statistics)</a> <span>Office of National Statistics (ONS)</span> <span class="access">Excel download</span></li>
             <li id = "src-4"><a href="https://www.ofwat.gov.uk/publication/data-for-the-water-company-operational-performance-report-2025-26/">Water Company Operational Performance Report 2025-26 </a><span>Ofwat (the Water Services Regulation Authority)</span><span class="access">Excel download</span></li>
             <li id = "src-5"><a href=" https://www.ofwat.gov.uk/publication/leakage-dataset-november-2025/ ">Leakage Dataset - November 2025 </a> <span>Ofwat (the Water Services Regulation Authority)</span><span class="access">Excel download</span></li>
-            <li id = "src-6"><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/asset-health-and-service-reservoir-integrity/">Asset health & service reservoir integrity, England 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
-            <li id = "src-7"><a href=" https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-wales/asset-health/">Asset health, Wales 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
-            <li id = "src-8"><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-c-compliance-failures-and-events/">Annex C – Compliance failures and events, England 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
-            <li id = "src-9"><a href="https://questions-statements.parliament.uk/written-questions/detail/2025-05-13/hl7419#">Written question HL7419: Reservoirs: Construction</a> <span>UK Parliament, answered 21 May 2025</span><span class="access">Written Questions API</span></li>
+            
+            
+            <li id = "src-6"><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2024/drinking-water-2024-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/asset-health-and-service-reservoir-integrity/">Asset health & service reservoir integrity, England 2024</a><span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+           
+            <li id = "src-7"><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/asset-health-and-service-reservoir-integrity/">Asset health & service reservoir integrity, England 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+            <li id = "src-8"><a href=" https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-wales/asset-health/">Asset health, Wales 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+            <li id = "src-9"><a href="https://www.dwi.gov.uk/what-we-do/annual-report/drinking-water-2025/drinking-water-2025-summary-of-the-chief-inspectors-report-for-drinking-water-in-england/annex-c-compliance-failures-and-events/">Annex C – Compliance failures and events, England 2025</a> <span> Drinking Water Inspectorate (DWI)</span><span class="access">HTML table</span></li>
+            <li id = "src-10"><a href="https://questions-statements.parliament.uk/written-questions/detail/2025-05-13/hl7419#">Written question HL7419: Reservoirs: Construction</a> <span>UK Parliament, answered 21 May 2025</span><span class="access">Written Questions API</span></li>
             <!-- <li><a href="LINK">TITLE</a> <span>· SOURCE</span></li> -->
 
         </ol>
@@ -557,10 +617,10 @@
     "chart-leakage-targets": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_data/leakage_target_chart.json",
     "chart-leakage-time":    "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/standardize_leakage/standardized_leakage_mains_chloropleth.json",
     "mains-chart": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/mains_renewal_rate_data/national_mains_growth_renew.json",
+    "asset-health-chart-24-25": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_tank_inspections_2024_25.json",
     "dwi-compliance-fails":    "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_compliance_failures_chart.json",
     "asset-health-chart":     "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/dwi/dwi_asset_health_chart.json",
-    //   "chart-5":               "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/leakage_bursts/burst_repairs.json",
-      "planned-reservoirs":     "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/parliament_reservoirs/planned_reservoir_timeline.json",
+    "planned-reservoirs":     "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/parliament_reservoirs/planned_reservoir_timeline.json",
     };
 
     // One look for every chart, matching the page: transparent background,
