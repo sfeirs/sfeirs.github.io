@@ -8,8 +8,8 @@
     "color": "#2A211C", "subtitleColor": "#2A211C", "subtitleFontWeight": 400
   },
   "data": {"url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc3/filtered_cyclists_ksi.csv"},
-  "width": "container",
-  "height": 380,
+  "width": 600,
+  "height": 480,
   "transform": [
     {"fold": ["2017", "2018", "2019", "2020", "2021",
               "2022 \\[note 3\\]", "2023 \\[note 3\\]", "2024", "2025"],
