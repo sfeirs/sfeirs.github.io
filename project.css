@@ -24,6 +24,36 @@
   --column:     1100px;   /* the centred column charts sit in */
 }
 
+/* =========================================================
+   Standard chart size: change these two numbers to resize every chart
+   ========================================================= */
+:root {
+  --chart-width: 900px;    /* the width of every chart (and its notes) */
+  --chart-height: 420px;   /* the height of every chart's plot area */
+}
+
+
+/* Each chart block is the same width, centred on the page */
+.chart-feature .chart-card {
+  max-width: var(--chart-width);
+  margin: 0 auto;
+}
+
+/* The chart fills the block */
+.chart-card figure.chart,
+.chart-card figure.chart.vega-embed {
+  width: 100%;
+  min-height: 0;
+}
+
+/* Notes and sources line up with the chart's edges */
+.chart-card .chart-note,
+.chart-card .source {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
 
 /* ---------- 2. Page and text ---------- */
 *, *::before, *::after {
@@ -444,6 +474,29 @@ figure.chart.vega-embed {
   min-height: clamp(340px, 55vh, 520px);
 }
 
+/* Sources and data & code: one line each, the same style */
+.chart-notes .chart-meta {
+  margin: 0 0 2px;
+}
+
+.chart-notes .chart-meta b {
+  color: var(--ink);
+}
+
+.chart-notes .chart-meta a {
+  color: var(--aegean);
+  text-underline-offset: 3px;
+}
+
+.chart-notes .chart-meta a:hover {
+  color: var(--focus);
+}
+
+.chart-notes .fn {
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .source {
   margin: 12px 0 0;
   padding-top: 8px;
@@ -512,6 +565,22 @@ figure.chart.vega-embed {
   margin-bottom: 2px;
 }
 
+/* The notes take the chart's exact width and left edge */
+.chart-wrap {
+  display: table;                 /* shrinks to the width of the chart */
+  margin: 0 auto;                 /* centres the chart and notes together */
+}
+
+.chart-wrap figure.chart,
+.chart-wrap figure.chart.vega-embed {
+  width: auto;                    /* lets the box shrink to the chart, instead of the full page */
+  min-height: 0;
+} 
+
+.chart-wrap .chart-notes {
+  display: table-caption;         /* the notes match the chart's width… */
+  caption-side: bottom;           /* …and sit underneath it */
+}
 
 /* ---------- 10. "About this data" and footer ---------- */
 details.about {
@@ -806,4 +875,86 @@ details.rep .rep-table td {
 
 .citations a:hover {
   color: var(--focus);
+}
+
+/* Footnote numbers under the charts */
+.source sup a,
+.source .fn {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--aegean);
+  text-decoration: none;
+}
+
+.source .fn {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  text-align: center;
+}
+
+.source sup a:hover,
+.source .fn:hover {
+  color: var(--focus);
+}
+
+/* When a footnote link is clicked, briefly highlight that source */
+.sources li:target {
+  background: rgba(227, 162, 59, 0.18);     /* a soft saffron */
+  border-radius: 6px;
+  transition: background-color 0.6s;
+}
+
+/* Leave a little room at the top, so the source isn't hidden under the edge */
+.sources li {
+  scroll-margin-top: 80px;
+}
+
+
+/* Notes styled like the Sources line */
+.chart-note.notes-small {
+  font-size: 0.85rem;            /* the same size as the sources */
+  font-style: normal;            /* no italics */
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.chart-note.notes-small::before {
+  display: none;                 /* removes the saffron line above */
+}
+
+.chart-note.notes-small b {
+  color: var(--ink);             /* dark bold label, like "Sources:" */
+}
+
+.chart-note.notes-small ul {
+  margin: 2px 0 0;
+  padding-left: 1.2em;
+}
+
+.chart-note.notes-small li {
+  margin-bottom: 2px;
+}
+
+/* Chart titles and subtitles: in the same column as the section headings */
+.chart-card .chart-title,
+.chart-card .chart-subtitle {
+  max-width: var(--title-width, 760px);
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+.chart-card .chart-title {
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+}
+
+.chart-card .chart-subtitle {
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
