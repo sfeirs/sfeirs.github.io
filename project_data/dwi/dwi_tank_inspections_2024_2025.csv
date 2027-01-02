@@ -1,0 +1,15 @@
+company_code,company,country,total_tanks_2025,tanks_overdue_2025,overdue_pct_2025,total_tanks_2024,tanks_overdue_2024,overdue_pct_2024,overdue_change,pct_point_change,direction
+PRT,Portsmouth Water,England,37,3,8.11,35,6,17.14,-3,-9.03,Improved
+SRN,Southern Water,England,335,5,1.49,336,21,6.25,-16,-4.76,Improved
+SWB,South West Water,England,499,16,3.21,500,25,5.0,-9,-1.79,Improved
+SEW,South East Water,England,345,35,10.14,322,38,11.8,-3,-1.66,Improved
+UUW,United Utilities,England,644,5,0.78,641,13,2.03,-8,-1.25,Improved
+NES,Northumbrian Water,England,525,7,1.33,526,13,2.47,-6,-1.14,Improved
+WSX,Wessex Water,England,565,5,0.88,566,9,1.59,-4,-0.71,Improved
+TMS,Thames Water,England,662,18,2.72,659,22,3.34,-4,-0.62,Improved
+HDD,Hafren Dyfrdwy,Wales,119,7,5.88,118,7,5.93,0,-0.05,Improved
+BRL,South West Water (Bristol),England,181,0,0.0,187,0,0.0,0,0.0,No change
+WSH,Dŵr Cymru,Wales,693,1,0.14,696,0,0.0,1,0.14,Worse
+SES,SES Water,England,72,4,5.56,75,3,4.0,1,1.56,Worse
+SVE,Severn Trent Water,England,834,37,4.44,868,25,2.88,12,1.56,Worse
+ANH,Anglian Water,England,784,52,6.63,776,35,4.51,17,2.12,Worse
