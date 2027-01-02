@@ -1,20 +1,5 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "title": {
-    "text": "Potable mains network has grown faster than it has been renewed in England and Wales",
-    "subtitle": [
-      "Total length of water mains each year (net network growth) compared to length of existing mains renewed.",
-      "Hover over points for details."
-    ],
-    "anchor": "start",
-    "fontSize": 18,
-    "subtitleFontSize": 13,
-    "color": "#1B2A30",
-    "subtitleColor": "#4D5E63",
-    "offset": 14,
-    "font": "Georgia, 'Times New Roman', serif",
-    "subtitleFont": "Georgia, 'Times New Roman', serif"
-  },
   "data": {
     "url": "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/project_data/mains_renewal_rate_data/national_mains_growth_renewal.csv",
     "format": {
@@ -176,7 +161,7 @@
               "type": "quantitative"
             },
             "text": {
-              "value": "Network growth"
+              "value": "Net network growth"
             }
           }
         }
@@ -217,16 +202,17 @@
             "title": "Year"
           },
           {
-            "field": "growth_km",
-            "type": "quantitative",
-            "format": ",.0f",
-            "title": "Network growth (km)"
-          },
-          {
             "field": "km_renewed",
             "type": "quantitative",
             "format": ",.0f",
             "title": "Renewed mains (km)"
+            
+          },
+          {
+           "field": "growth_km",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Net network growth (km)"
           }
         ]
       }
