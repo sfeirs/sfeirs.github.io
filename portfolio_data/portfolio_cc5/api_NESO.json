@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "padding": 20,
+  "title": {
+    "text": ["Carbon intensity factors on Great Britain's electricity grid"],
+    "subtitle": "Carbon intensity factor by fuel type (gCO2/kWh). Source: NESO Carbon Intensity API",
+    "anchor": "start", "fontSize": 22, "fontWeight": 600, "subtitleFontSize": 14, "offset": 16,
+    "color": "#2A211C", "subtitleColor": "#2A211C", "subtitleFontWeight": 400
+  },
+  "width": 650,
+  "height": 500,
+  "autosize": {"type": "fit", "contains": "padding"},
+  "data": {
+    "url": "https://api.carbonintensity.org.uk/intensity/factors?format=json",
+    "format": {"property": "data"}
+  },
+  "transform": [
+    {"fold": ["Biomass", "Coal", "Dutch Imports", "French Imports", "Gas (Combined Cycle)",
+              "Gas (Open Cycle)", "Hydro", "Irish Imports", "Nuclear", "Oil", "Other",
+              "Pumped Storage", "Solar", "Wind"],
+     "as": ["fuel", "gco2"]}
+  ],
+  "mark": {"type": "bar", "cornerRadiusEnd": 3},
+  "encoding": {
+    "y": {"field": "fuel", "type": "nominal", "title": null, "sort": "-x"},
+    "x": {"field": "gco2", "type": "quantitative", "title": "Grams of CO2 (gCO2) per kilowatt-hour (kWh)"},
+    "color": {
+  "field": "gco2", "type": "quantitative", "legend": null,
+  "scale": {"range": ["#1E4D6B", "#8EC9CC", "#E3A23B", "#C96A4A", "#B8321F", "#2A211C"]}
+},
+    "tooltip": [
+      {"field": "fuel", "type": "nominal", "title": "Fuel"},
+      {"field": "gco2", "type": "quantitative", "title": "gCO2 per kWh"}
+    ]
+  },
+  "config": {
+    "view": {"stroke": null},
+    "axis": {"titleColor": "#2A211C", "labelColor": "#2A211C",
+             "domainColor": "#C96A4A", "tickColor": "#C96A4A", "gridColor": "#E6F3F2"}
+  }
+}
