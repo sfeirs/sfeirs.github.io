@@ -66,23 +66,55 @@
  
     <section id = "cc3">
         <h2>CC3. Policy debate. Use a visualisation in policy commentary</h2>
-        
-        <p>Policy debate topic: Road Safety for cyclists in London.</p>
-        <p>
-            Data sourced from: <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-statistics-data-tables#geographical-breakdowns-ras04">UK Road Safety Statistics</a>,
-            table RAS0403, sheet Road_user_type. The metric is "KSI (adjusted)" (killed or seriously injured), with London as the region, from 2017.
-        </p>
-        <article class="chart-card">
-            <figure id="Location6"></figure>
-        </article>
-        <p>As shown in this graph, there has been a significant increase in cyclists being killed or seriously injured in London.</p>
- 
-        <p>Reported road casualties by road user type, comparing regions across Great Britain, 10 years up to 2025.</p>
-        <div class="chart-grid">
+
+            <h3>Policy debate topic: Looking at Road Safety for cyclists in London.</h3>
+       
+            <div class="chart-grid">
+            <article class="chart-card">
+                <figure id="Location6"></figure>
+                    
+            </article>
             <article class="chart-card">
                 <figure id="Location7"></figure>
+
             </article>
+
+            <aside class="method-note">
+                <h3>Comments:
+                </h3>
+                <h4>
+                    These 2 graphs highlight an increase in cyclists being killed or seriously injured (KSI) in London.
+                    The first chart shows a gradual increase in KSIs from 684 in 2017 to 1,200 2025. 
+                    The second chart shows the percentage increase +75% of KSIs is highest in London compared
+                    to other areas in Great Britain. These charts highlight counts of injuries, not risk. 
+                    Increases in this measure could be influenced by more people are cycling in London over the years, or the fact that are more bikers in London compared to other areas.
+                    However, these charts also highlight the policy question: given this increase in KSIs, how can cycling in London be made safer?
+                </h4>
+
+               <h3>Notes:</h3>
+                    <ol>
+                    <li><strong>Data:</strong> <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-statistics-data-tables#geographical-breakdowns-ras04">UK Road Safety Statistics</a></li>
+                    <li><strong>Download:</strong> RAS0403: Local authority (ODS, 1.49 MB)</li>
+                    <li><strong>Excel sheet</strong> Road_user_type</li>
+                    <li>The metric is "KSI (adjusted)" (killed or seriously injured), with London as the region, from 2017.</li>
+                    </ol>
+                    
+            </aside>
+
         </div>
+            <!-- <article class="chart-card">
+            <figure id="Location6"></figure>
+            <aside class="method-note">
+                    <h3>Notes:</h3>
+                    <ol>
+                    <li><strong>Data:</strong> <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-statistics-data-tables#geographical-breakdowns-ras04">UK Road Safety Statistics</a></li>
+                    <li><strong>Download:</strong> RAS0403: Local authority (ODS, 1.49 MB)</li>
+                    <li><strong>Excel sheet</strong>Road_user_type</li>
+                    <li>The metric is "KSI (adjusted)" (killed or seriously injured), with London as the region, from 2017.</li>
+                    </ol>
+                </aside>
+        </article> -->
+           
     </section>
  
  
@@ -106,46 +138,46 @@
     </section>
 
     <section id = "cc5">
+
         <h2>CC5. Accessing data: (1) API, (2) Scraper</h2>
+
         <h3>API TASK:</h3>
+
         <div class="chart-grid">
             <article class="chart-card">
                 <figure id="Location10"></figure>
-            </article>
+                <aside class="method-note">
+                <h3>Base URL: https://api.carbonintensity.org.uk/</h3>
+                <ol>
+                    <li>Elements needed to call the data: intensity/factors</li>
+                    <li>The data is returned as a ?format=json</li>
+                    <li>Full URL used: "https://api.carbonintensity.org.uk/intensity/factors?format=json"</li>
+                    <li><a href="https://api.carbonintensity.org.uk/intensity/factors?format=json">FULL API URL LINKED</a></li>
+                </ol>
+                    
+            </aside>
+
         </div>
-        
-        <figcaption>
-            <h4>The base URL:</h4> 
-            <p>https://api.worldbank.org/v2/</p>
-           
-            <h4>Elements needed to call the data: </h4>
-            <ol>
-                <li>country code: MW (for Malawi)</li>
-                <li>indicator code: SH.H2O.SMDW.ZS</li>
-            </ol>
-            <h4>Describe the data that is returned:</h4>
-            <p>The data is returned as a ?format=json</p>
 
-            <h4>Full URL used:</h4>
-            <p>"https://api.worldbank.org/v2/country/MW/indicator/SH.H2O.SMDW.ZS?format=json"</p>
-             <a href="https://api.worldbank.org/v2/country/MW/indicator/SH.H2O.SMDW.ZS?format=json">FULL API URL LINKED</a>
-        
-        
-            </figcaption>
-        <h3>SCRAPER TASK:</h3>
-        <!-- <div class="chart-card">
-            <figure id = "Location11"> </figure>
-        </div> -->
-        <figure id = "Location11"> </figure>
-        <br>
-        <a href="https://colab.research.google.com/drive/1PUJ5TYVg13KRUWi5O3szvV0xBp0cF9Re?usp=sharing">Google Collab Code</a>
-        <p>
-        The source used for this data is from World Population Review: <a href = https://worldpopulationreview.com/country-rankings/water-stress-by-country >World Population Review</a>
-        <br>
+                
 
-        This data provided the score and baseline of each country. Some countries had no score but were placed in the Category: 1 - Low (10%). To avoid assuming a country's water stress level without a score, I have filtered countries that did not have a score to appear as gray areas on the map. 
-    </p>
 
+                    
+
+            <figure id="Location11"></figure>
+
+                <aside class="method-note">
+                <h3>Notes:</h3>
+                <ol>
+                    <li>Notebook:<a href="https://colab.research.google.com/drive/1PUJ5TYVg13KRUWi5O3szvV0xBp0cF9Re?usp=sharing"> Google Collab Code</a></li>
+                    <li>Source:<a href = https://worldpopulationreview.com/country-rankings/water-stress-by-country > World Population Review</a></li>
+                    <li>This data provided the score and baseline of each country. Some countries had no score but were placed in the Category: 1 - Low (10%). 
+                        To avoid assuming a country's water stress level without a score, I have filtered countries that did not have a score to appear as gray areas on the map.</li>
+                </ol>
+            </aside>
+            </article>
+                
+                
     </section>
 
 
@@ -166,12 +198,18 @@
         <div class="chart-grid">
             <article class="chart-card">
                 <figure id="Location12"></figure>
+                    
+                </aside>
             </article>
             <article class="chart-card">
                 <figure id="Location13"></figure>
+
             </article>
+
+         <p class="method-caveat">Source: <a href="https://datamap.gov.wales/layers/geonode:nrw_large_raised_reservoirs_registered_information#download-metadata-section">Large Raised Reservoir (Registered information)</a></p>
+
         </div>
-        <h4>put source!</h4>
+       
        
     </section>
 
@@ -264,11 +302,11 @@
         vegaEmbed("#Location3", "https://raw.githubusercontent.com/RDeconomist/RDeconomist.github.io/refs/heads/main/charts/library/chartBar4.json",style);
         vegaEmbed("#Location4", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/chart2.json");
         vegaEmbed("#Location5", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/brazilgdp.json");
-        vegaEmbed("#Location6", "cyclist_ksi.json",style);
-        vegaEmbed("#Location7", "percent_change_ksi.json",style);
+        vegaEmbed("#Location6", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc3/filtered_cycling_ksi.json");
+        vegaEmbed("#Location7", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc3/filtered_cycling_ksi_pct.json");
         vegaEmbed("#Location8", "recreate_chart.json");
         vegaEmbed("#Location9", "task4_newchart.json");
-        vegaEmbed("#Location10", "api.json", style);
+        vegaEmbed("#Location10", "https://raw.githubusercontent.com/sfeirs/sfeirs.github.io/refs/heads/main/portfolio_data/portfolio_cc5/api_NESO.json");
         vegaEmbed('#Location11', "cc5map.json");
         vegaEmbed('#Location12', "RaisedReservoirsWales.json");
         vegaEmbed('#Location13', "RaisedReservoirsWales_Chloropleth.json");
