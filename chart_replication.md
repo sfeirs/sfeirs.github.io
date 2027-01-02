@@ -61,7 +61,7 @@ Summary: *Intentions are to show the growth of the Total length of potable mains
 - CSV: [national_mains_growth_renewal.csv](https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/mains_renewal_rate_data/national_mains_growth_renewal.csv)
 - Chart: [national_mains_growth_renew.json](https://github.com/sfeirs/sfeirs.github.io/blob/main/project_data/mains_renewal_rate_data/national_mains_growth_renew.json) (Vega-Lite)
 ##### Notes
-- Network growth: calculated by taking the sum of the Total length of potable mains, km table per year for the total size of the network nationally. Then, calculated the difference between each year to see total national network growth for each period (this is why the first figure is 2012-13).
+- Net network growth: calculated by taking the sum of the Total length of potable mains, km table per year for the total size of the network nationally. Then, calculated the difference between each year to see total national network growth for each period (this is why the first figure is 2012-13).
 - Renewed: totaled the length of potable mains renewed (excludes relining), km table for all companies, per year.
 - From the data provided, I assume the renewals refer to replacing existing mains, not adding to total length of the network. The change in network length from the Total length of potable mains, km table, shows new mains that were added to grow the network size 
 
