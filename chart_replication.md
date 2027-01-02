@@ -66,7 +66,7 @@ Summary: *Intentions are to show the growth of the Total length of potable mains
 - From the data provided, I assume the renewals refer to replacing existing mains, not adding to total length of the network. The change in network length from the Total length of potable mains, km table, shows new mains that were added to grow the network size 
 
 
-#### **Chart 5: Structural failures were the most common cause in Top 50 water quality events in England, 2025**
+#### **Chart 5: Structural failures were the most common cause of Top 50 water quality events in England, 2025**
 
 Summary: *Highlight the most common cause of events reported in Top 50 water quality events, 2025*
 ##### Sources
